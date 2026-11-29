@@ -1,0 +1,39 @@
+/* 2026.11.29 휴대폰 아래 고정 빠른 메뉴(mquick.js 가 만듦). PC(901px 이상)에서는 보이지 않음 */
+.skq { display: none; }
+@media (max-width: 900px) {
+  .skq {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 990;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
+    margin: 0; padding: 7px 10px calc(7px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.97); border-top: 1px solid #e5eaf2;
+    box-shadow: 0 -8px 20px -14px rgba(15, 23, 42, 0.3);
+    -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px);
+    font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    transition: transform 0.25s ease;
+  }
+  .skq.is-hide, .skq.is-typing { transform: translateY(115%); }
+  .skq a, .skq a:link, .skq a:visited {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    min-height: 52px; margin: 0; padding: 4px 2px; border-radius: 14px;
+    color: #334155; background: transparent; text-decoration: none;
+    font-size: 12px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; white-space: nowrap;
+    -webkit-tap-highlight-color: transparent; transition: background 0.2s, transform 0.15s;
+  }
+  .skq a span { display: block; color: inherit; font: inherit; }
+  .skq a svg { display: block; width: 22px; height: 22px; fill: none; stroke: #175df6; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .skq a[aria-current="page"] { color: #175df6; background: #ebf2ff; }
+  .skq a.skq-chat, .skq a.skq-chat:link, .skq a.skq-chat:visited { color: #fff; background: #175df6; box-shadow: 0 10px 18px -12px #175df6; }
+  .skq a.skq-chat svg { stroke: #fff; }
+  .skq a:active { transform: scale(0.96); }
+  .skq--cc a svg { stroke: #0b7a4b; }
+  .skq--cc a[aria-current="page"] { color: #0b7a4b; background: #eaf7f0; }
+  .skq--cc a.skq-chat, .skq--cc a.skq-chat:link, .skq--cc a.skq-chat:visited { background: #0b7a4b; box-shadow: 0 10px 18px -12px #0b7a4b; }
+  .skq--cc a.skq-chat svg { stroke: #fff; }
+  html.skq-on body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 340px) {
+  .skq a, .skq a:link, .skq a:visited { font-size: 11px; letter-spacing: -0.04em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skq, .skq a { transition: none; }
+}

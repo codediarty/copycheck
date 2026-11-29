@@ -53,3 +53,111 @@
    상품명 아래 판매가 줄만 숨김(총 상품금액 · 결제 금액은 그대로). 상품 번호는 머리의 canonical 주소로 구별, 아임웹이 style 을 머리로 옮겨 첫 화면부터 적용 */
 html:has(link[rel="canonical"]:is([href$="/shop_view/?idx=185"], [href$="/shop_view/?idx=186"], [href$="/shop_view/?idx=187"], [href$="/shop_view/?idx=188"], [href$="/shop_view/?idx=189"], [href$="/shop_view/?idx=190"], [href$="/shop_view/?idx=191"], [href$="/shop_view/?idx=192"], [href$="/shop_view/?idx=193"], [href$="/shop_view/?idx=194"], [href$="/shop_view/?idx=195"], [href$="/shop_view/?idx=196"], [href$="/shop_view/?idx=197"], [href$="/shop_view/?idx=198"], [href$="/shop_view/?idx=199"], [href$="/shop_view/?idx=200"], [href$="/shop_view/?idx=201"], [href$="/shop_view/?idx=202"], [href$="/shop_view/?idx=203"], [href$="/shop_view/?idx=204"], [href$="/shop_view/?idx=205"], [href$="/shop_view/?idx=206"], [href$="/shop_view/?idx=207"], [href$="/shop_view/?idx=208"], [href$="/shop_view/?idx=209"], [href$="/shop_view/?idx=210"], [href$="/shop_view/?idx=211"], [href$="/shop_view/?idx=212"], [href$="/shop_view/?idx=213"], [href$="/shop_view/?idx=214"], [href$="/shop_view/?idx=215"], [href$="/shop_view/?idx=216"], [href$="/shop_view/?idx=217"], [href$="/shop_view/?idx=218"], [href$="/shop_view/?idx=219"], [href$="/shop_view/?idx=220"], [href$="/shop_view/?idx=221"], [href$="/shop_view/?idx=222"], [href$="/shop_view/?idx=223"], [href$="/shop_view/?idx=224"], [href$="/shop_view/?idx=225"], [href$="/shop_view/?idx=226"], [href$="/shop_view/?idx=227"], [href$="/shop_view/?idx=228"], [href$="/shop_view/?idx=229"], [href$="/shop_view/?idx=230"], [href$="/shop_view/?idx=231"], [href$="/shop_view/?idx=232"], [href$="/shop_view/?idx=233"], [href$="/shop_view/?idx=234"], [href$="/shop_view/?idx=235"], [href$="/shop_view/?idx=236"], [href$="/shop_view/?idx=237"], [href$="/shop_view/?idx=238"], [href$="/shop_view/?idx=239"], [href$="/shop_view/?idx=240"], [href$="/shop_view/?idx=241"], [href$="/shop_view/?idx=242"], [href$="/shop_view/?idx=243"], [href$="/shop_view/?idx=244"])) #prod_goods_form .pay_detail .pay_number { display: none !important; }
 </style>
+<style>
+.skq{display: none !important}@media (max-width: 900px){.skq{position: fixed !important;left: 0 !important;right: 0 !important;bottom: 0 !important;z-index: 990 !important;display: grid !important;grid-template-columns: repeat(4, minmax(0, 1fr)) !important;gap: 6px !important;margin: 0 !important;padding: 7px 10px calc(7px + env(safe-area-inset-bottom)) !important;background: rgba(255, 255, 255, 0.97) !important;border-top: 1px solid #e5eaf2 !important;box-shadow: 0 -8px 20px -14px rgba(15, 23, 42, 0.3) !important;-webkit-backdrop-filter: saturate(1.4) blur(10px) !important;backdrop-filter: saturate(1.4) blur(10px) !important;font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif !important;transition: transform 0.25s ease !important}.skq.is-hide, .skq.is-typing{transform: translateY(115%) !important}.skq a, .skq a:link, .skq a:visited{display: flex !important;flex-direction: column !important;align-items: center !important;justify-content: center !important;gap: 4px !important;min-height: 52px !important;margin: 0 !important;padding: 4px 2px !important;border-radius: 14px !important;color: #334155 !important;background: transparent !important;text-decoration: none !important;font-size: 12px !important;font-weight: 700 !important;line-height: 1.15 !important;letter-spacing: -0.02em !important;white-space: nowrap !important;-webkit-tap-highlight-color: transparent !important;transition: background 0.2s, transform 0.15s !important}.skq a span{display: block !important;color: inherit !important;font: inherit !important}.skq a svg{display: block !important;width: 22px !important;height: 22px !important;fill: none !important;stroke: #175df6 !important;stroke-width: 1.9 !important;stroke-linecap: round !important;stroke-linejoin: round !important}.skq a[aria-current="page"]{color: #175df6 !important;background: #ebf2ff !important}.skq a.skq-chat, .skq a.skq-chat:link, .skq a.skq-chat:visited{color: #fff !important;background: #175df6 !important;box-shadow: 0 10px 18px -12px #175df6 !important}.skq a.skq-chat svg{stroke: #fff !important}.skq a:active{transform: scale(0.96) !important}.skq--cc a svg{stroke: #0b7a4b !important}.skq--cc a[aria-current="page"]{color: #0b7a4b !important;background: #eaf7f0 !important}.skq--cc a.skq-chat, .skq--cc a.skq-chat:link, .skq--cc a.skq-chat:visited{background: #0b7a4b !important;box-shadow: 0 10px 18px -12px #0b7a4b !important}.skq--cc a.skq-chat svg{stroke: #fff !important}html.skq-on body{padding-bottom: calc(68px + env(safe-area-inset-bottom)) !important}}@media (max-width: 340px){.skq a, .skq a:link, .skq a:visited{font-size: 11px !important;letter-spacing: -0.04em !important}}@media (prefers-reduced-motion: reduce){.skq, .skq a{transition: none !important}}
+</style>
+<script>
+(function () {
+if (window.__SKQ__) return;
+window.__SKQ__ = 1;
+var W = window, D = document, path = location.pathname || '/';
+var MQ = W.matchMedia ? W.matchMedia('(max-width: 900px)') : null;
+function isMobile() { return MQ ? MQ.matches : W.innerWidth <= 900; }
+function openGroups() {
+var m = D.getElementById('sgkMobileMenu');
+if (!m) return false;
+if (m.getAttribute('data-skq')) return true;
+m.setAttribute('data-skq', '1');
+var lis = m.querySelectorAll('.sgk-hd__mobile-menu > li');
+for (var i = 0; i < lis.length; i++) {
+if (lis[i].querySelector('.sgk-hd__m-toggle')) lis[i].classList.add('is-open');
+}
+return true;
+}
+if (!openGroups()) {
+var tries = 0, tm = setInterval(function () { if (openGroups() || ++tries > 20) clearInterval(tm); }, 250);
+}
+function headH() {
+var h = D.getElementById('sgkHeader');
+return h ? h.getBoundingClientRect().height : 0;
+}
+function goTo(id, smooth) {
+var el = D.getElementById(id);
+if (!el) return false;
+var y = el.getBoundingClientRect().top + (W.pageYOffset || D.documentElement.scrollTop) - headH() - 12;
+try { W.scrollTo({ top: Math.max(0, y), behavior: smooth ? 'smooth' : 'auto' }); } catch (e) { W.scrollTo(0, Math.max(0, y)); }
+return true;
+}
+var PAYS = { spcPay: 1, ccpPay: 1 };
+var h0 = (location.hash || '').slice(1);
+if (PAYS[h0]) {
+setTimeout(function () { goTo(h0); }, 400);
+setTimeout(function () { goTo(h0); }, 1400);
+}
+if (/^\/(shop_|login|site_join|backpg|827489292|admin)/.test(path)) return;
+var CC = /^\/(ai-detector|ai-humanizer|copyclean-pricing|copyclean-inquiry|ai-similarity)(\/|$)/.test(path);
+var CHAT = 'https:\/\/skcdesk.channel.io\/home';
+var IC = {
+check: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/>',
+match: '<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="m16 11 2 2 4-4"/>',
+pay: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/>',
+chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/>'
+};
+var items = [
+['check', 'AI 무료검사', '/ai-detector', /^\/ai-detector(\/|$)/],
+['match', '전문가 매칭', '/expert-matching', /^\/expert-matching(\/|$)/],
+['pay', '바로 결제', CC ? '/copyclean-pricing#ccpPay' : '/pricing#spcPay', /^\/(pricing|copyclean-pricing)(\/|$)/],
+['chat', '채팅 상담', CHAT, null]
+];
+var nav = D.createElement('nav');
+nav.className = 'skq' + (CC ? ' skq--cc' : '');
+nav.setAttribute('aria-label', '빠른 메뉴');
+var html = '';
+for (var i = 0; i < items.length; i++) {
+var it = items[i], cur = it[3] && it[3].test(path);
+html += '<a href="' + it[2] + '" class="skq-' + it[0] + '"' + (cur ? ' aria-current="page"' : '') +
+(it[0] === 'chat' ? ' target="_blank" rel="noopener"' : '') +
+'><svg viewBox="0 0 24 24" aria-hidden="true">' + IC[it[0]] + '</svg><span>' + it[1] + '</span></a>';
+}
+nav.innerHTML = html;
+D.body.appendChild(nav);
+D.documentElement.classList.add('skq-on');
+var payA = nav.querySelector('.skq-pay');
+payA.addEventListener('click', function (e) {
+var id = (payA.getAttribute('href') || '').split('#')[1];
+var samePage = (payA.getAttribute('href') || '').split('#')[0] === path;
+if (samePage && id && D.getElementById(id)) { e.preventDefault(); goTo(id, true); }
+});
+function chReady() { return typeof W.ChannelIO === 'function' && !!D.getElementById('ch-plugin'); }
+nav.querySelector('.skq-chat').addEventListener('click', function (e) {
+if (!chReady()) return;
+e.preventDefault();
+try { W.ChannelIO('showMessenger'); } catch (x) { W.open(CHAT, '_blank'); }
+});
+function chHide() { if (isMobile() && chReady()) { try { W.ChannelIO('hideChannelButton'); } catch (x) { } } }
+function chShow() { if (chReady()) { try { W.ChannelIO('showChannelButton'); } catch (x) { } } }
+var waits = [300, 1200, 2500, 5000, 9000, 15000];
+for (var k = 0; k < waits.length; k++) setTimeout(chHide, waits[k]);
+if (typeof W.ChannelIO === 'function') {
+try {
+W.ChannelIO('onShowMessenger', function () { nav.classList.add('is-hide'); });
+W.ChannelIO('onHideMessenger', function () { nav.classList.remove('is-hide'); chHide(); });
+} catch (x) { }
+}
+if (MQ) {
+var onMQ = function () { if (isMobile()) chHide(); else chShow(); };
+if (MQ.addEventListener) MQ.addEventListener('change', onMQ); else if (MQ.addListener) MQ.addListener(onMQ);
+}
+var typing = /^(INPUT|TEXTAREA|SELECT)$/;
+D.addEventListener('focusin', function (e) {
+var t = e.target;
+if (t && (typing.test(t.tagName) || t.isContentEditable) && !(t.type === 'checkbox' || t.type === 'radio' || t.type === 'button' || t.type === 'submit')) nav.classList.add('is-typing');
+});
+D.addEventListener('focusout', function () {
+setTimeout(function () {
+var a = D.activeElement;
+if (!a || !(typing.test(a.tagName) || a.isContentEditable)) nav.classList.remove('is-typing');
+}, 60);
+});
+})();
+</script>

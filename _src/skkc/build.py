@@ -666,9 +666,21 @@ def build_kc_prod():
     return {"det": len(det_code), "det_sha": sha(det_code), "hum": len(hum_code), "hum_sha": sha(hum_code), "js_ver": ver, "textin_ver": tver}
 
 
+# ── 2026.11.29 사이트 전체 바닥 칸 코드 위젯(w202611287b0c001873df0, 바닥 칸 s202607089e4a30d088029) ──
+# 11.28 내용(mobile_fix.css)은 글자 하나 바꾸지 않고 앞에 그대로 두고, 휴대폰 빠른 메뉴 · 햄버거 메뉴 펼침(mquick.css · mquick.js)을 뒤에 덧붙임
+def build_mobile():
+    css = open(os.path.join(SRC, "mobile_fix.css"), encoding="utf-8").read()
+    qcss = minify(importantize(open(os.path.join(SRC, "mquick.css"), encoding="utf-8").read()))
+    qjs = skp_js(open(os.path.join(SRC, "mquick.js"), encoding="utf-8").read())
+    code = "<style>\n%s</style>\n<style>\n%s\n</style>\n<script>\n%s\n</script>\n" % (css, qcss, qjs)
+    open(os.path.join(DIST, "mobile_fix_widget.html"), "w", encoding="utf-8").write(code)
+    return len(code)
+
+
 if __name__ == "__main__":
     print("detector", build_detector(), "detector_more", build_detector_more(), "inquiry", build_inquiry(), "pricing", build_pricing(), "pricing_tc", build_pricing_tc(), "academic", build_academic(), "humanizer", build_humanizer())
     print("hero", build_hero())
     print("skp", build_skp())
     print("kc_demo", build_kc_demo())
     print("kc_prod", build_kc_prod())
+    print("mobile", build_mobile())
