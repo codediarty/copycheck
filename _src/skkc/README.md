@@ -12,6 +12,7 @@
 - `src/humanizer.css`, `src/humanizer.html`: /ai-humanizer 전체 쪽
 - `src/header_paybadge_20261129.html`: 사이트 머리 칸(#sgkHeader, 아임웹 SEO 공통 코드 세 번째 칸)에 넣은 '안전결제 시스템' 배지 CSS · HTML 과 넣은 자리 · 되돌리는 법(2026.11.29). 머리 칸 원본은 저장소가 아니라 아임웹 공통 코드에 있음
 - `src/header_wide_20261129.html`: 같은 머리 칸의 가로 여백(넓은 화면에서 로고 · 마이페이지를 첫 화면 큰 배너 글 줄에 맞춤, 2026.11.29)
+- `src/header_heroclip_20261129.html`: 같은 칸에 넣은 첫 화면 큰 배너 옆으로 밀림 막기(윈도 스크롤 막대 폭만큼 넘치던 것, 2026.11.29)
 - `python3 build.py` → `dist/ai-detector_widget.html`, `dist/ai-detector_more_widget.html`, `dist/copyclean-inquiry_widget.html`, `dist/copyclean-pricing_widget.html`, `dist/academic-info_widget.html`, `dist/ai-humanizer_widget.html` (아임웹 디자인 모드 → 코드 설정에 그대로 넣음)
 - `backup/`: 바꾸기 전 /ai-detector 코드 위젯 원본(되돌릴 때 그대로 붙여 넣기)
 - CSS 는 보통으로 쓰고, 빌드할 때 아임웹 기본 CSS 에 지지 않게 `!important` 를 붙임
