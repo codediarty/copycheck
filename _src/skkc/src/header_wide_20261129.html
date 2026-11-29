@@ -1,0 +1,30 @@
+<!-- 2026.11.29 20:1x 성균관컨설팅 머리 칸 가로 여백(대표 20:03 '화면 크기에 따라 가로 위치 비율이 맞게')
+  자리: header_paybadge_20261129.html 과 같은 편집 칸(아임웹 SEO 공통 코드 세 번째 칸), 머리 칸 <style> 의 닫는 </style> 바로 앞
+        (안전결제 배지 CSS 다음, 바꾸기 전 글자 위치 10743) <- 아래 [CSS] 942자
+  바꾸기 전 21,615자 SHA-256 37db5589924eab77... / 바꾼 뒤 22,557자 5a9a95225531d62e...
+  되돌리기: 이 덩어리만 지우고 저장(바꾸기 전 글은 localStorage 'sgk_seo_header_code_backup_20261129b' 에도 있음)
+  결과(라이브, 왼쪽 로고 x / 첫 화면 큰 배너 글 x): 1280 52.5/56.5 · 1300 57.5/57.5 · 1366 60.8/60.8 · 1440 64.5/64.5 · 1600 이상 72.5/72.5,
+        마이페이지 오른쪽 여백도 같은 값, 메뉴는 로고 칸과 마이페이지 사이 가운데(양쪽 간격 같음), 메뉴 글자 한 줄.
+        901~1199px(아임웹이 화면을 줄이는 폭) · 900px 아래 휴대폰은 예전 그대로 -->
+
+<!-- [CSS] -->
+<style>
+  /* ====== 머리 칸 가로 여백 (2026.11.29 추가) ======
+     넓은 화면에서도 로고 · 마이페이지가 화면 폭에 맞춰 퍼지게(예전 최대 폭 1400px 풂).
+     양옆 여백 = 첫 화면 큰 배너 글과 같은 min(5vw, 80px). 메뉴 자리가 모자라면 여백을 줄임(최소 24px).
+     1200px · 1160px 은 로고 칸 + 메뉴 + 마이페이지 폭이라, 위 메뉴를 더하면 다시 재야 함. */
+  @media (min-width: 901px) {
+    .sgk-hd__inner {
+      max-width: none;
+      padding-left: clamp(24px, min(calc(min(5vw, 80px) - (100vw - 100%) / 2), calc((100% - 1200px) / 2)), 80px);
+      padding-right: clamp(24px, min(calc(min(5vw, 80px) - (100vw - 100%) / 2), calc((100% - 1200px) / 2)), 80px);
+    }
+  }
+  @media (min-width: 1200px) and (max-width: 1365px) {
+    .sgk-hd__nav-link { padding-left: 14px; padding-right: 14px; }
+    .sgk-hd__inner {
+      padding-left: clamp(24px, min(calc(min(5vw, 80px) - (100vw - 100%) / 2), calc((100% - 1160px) / 2)), 80px);
+      padding-right: clamp(24px, min(calc(min(5vw, 80px) - (100vw - 100%) / 2), calc((100% - 1160px) / 2)), 80px);
+    }
+  }
+</style>
