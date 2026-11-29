@@ -1,5 +1,7 @@
 /* 2026.11.29 대표: '폰으로 하면 햄버거 버튼을 또 누르고 그 안에서 또 누르고 3번인가? 계속 눌러야 하는 불편함 … 편의성이 떨어지고 구매전환이 떨어져'.
-   1) 휴대폰 햄버거 메뉴의 묶음 다섯 개를 처음부터 펼쳐 둠(누르면 접히는 것은 그대로). 어느 쪽이든 두 번에 감.
+   1) 휴대폰 햄버거 메뉴에서 '컨설팅 의뢰' · '카피클린' 두 묶음만 처음부터 펼쳐 둠(누르면 접히는 것은 그대로). 결제 · 상담 쪽이 두 번에 감.
+      18:03 대표 '마이페이지는 뜨지 말고, 산학연 연구소 · 컨설팅 분야는 펼치지 말고(다 펼치면 너무 길어서), 컨설팅 의뢰 · 카피클린만 펼쳐줘, 카피클린은 붙이는 게 나으면 그렇게'.
+      마이페이지 칸은 휴대폰 메뉴에서만 숨김(mquick.css, 지우지 않음). 머리글 · 휴대폰 메뉴의 '카피 클린' 글자는 '카피클린'으로 보이게 바꿈.
    2) 휴대폰(900px 이하) 아래 고정 빠른 메뉴 4칸: AI 무료검사 · 전문가 매칭 · 바로 결제 · 채팅 상담. 한 번에 감.
       바로 결제는 카피클린 쪽에서는 /copyclean-pricing 결제 칸, 그 밖에서는 /pricing 결제 칸(크레딧 고르는 곳)으로 바로 내려감.
       채팅 상담은 쪽 안 채널톡 창을 엶. 휴대폰에서만 채널톡 동그란 단추를 숨김(같은 상담을 아래 칸에서 열기 때문, PC 는 그대로).
@@ -13,6 +15,16 @@
   var MQ = W.matchMedia ? W.matchMedia('(max-width: 900px)') : null;
   function isMobile() { return MQ ? MQ.matches : W.innerWidth <= 900; }
 
+  function fixNames() {
+    var roots = [D.getElementById('sgkHeader'), D.getElementById('sgkMobileMenu')];
+    for (var r = 0; r < roots.length; r++) {
+      if (!roots[r] || !D.createTreeWalker) continue;
+      var tw = D.createTreeWalker(roots[r], 4, null, false), n;
+      while ((n = tw.nextNode())) {
+        if (/카피 클린/.test(n.nodeValue || '')) n.nodeValue = n.nodeValue.replace(/카피 클린/g, '카피클린');
+      }
+    }
+  }
   function openGroups() {
     var m = D.getElementById('sgkMobileMenu');
     if (!m) return false;
@@ -20,8 +32,10 @@
     m.setAttribute('data-skq', '1');
     var lis = m.querySelectorAll('.sgk-hd__mobile-menu > li');
     for (var i = 0; i < lis.length; i++) {
-      if (lis[i].querySelector('.sgk-hd__m-toggle')) lis[i].classList.add('is-open');
+      var tg = lis[i].querySelector('.sgk-hd__m-toggle');
+      if (tg && /컨설팅\s*의뢰|카피\s*클린/.test(tg.textContent || '')) lis[i].classList.add('is-open');
     }
+    fixNames();
     return true;
   }
   if (!openGroups()) {

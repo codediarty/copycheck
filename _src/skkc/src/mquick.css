@@ -1,4 +1,6 @@
 /* 2026.11.29 휴대폰 아래 고정 빠른 메뉴(mquick.js 가 만듦). PC(901px 이상)에서는 보이지 않음 */
+/* 18:03 대표 '모바일에서 햄버거 누를 때 마이페이지는 뜨지 말고': 휴대폰 메뉴의 마이페이지 칸만 숨김(지우지 않음, PC 머리글은 그대로) */
+#sgkMobileMenu .sgk-hd__mobile-account { display: none; }
 .skq { display: none; }
 @media (max-width: 900px) {
   .skq {
