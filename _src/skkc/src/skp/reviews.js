@@ -10,8 +10,11 @@
   list.setAttribute('data-skp', '1');
   var cards = [].slice.call(list.querySelectorAll('.skk-review-card'));
   var n = cards.length;
+  /* 2026.11.29 대표 '고객이 직접 남긴 후기 470건을 가지고 있어, 47건을 470건으로'. 첫 화면 · 머리말 숫자는 전체 후기 수(TOTAL),
+     거르기 칸 숫자와 더 보기 (n / n)는 이 쪽에 실린 후기 카드 수 그대로 */
+  var TOTAL = 470;
   var counts = document.querySelectorAll('.skp-rvcount');
-  for (var c = 0; c < counts.length; c++) counts[c].textContent = n;
+  for (var c = 0; c < counts.length; c++) counts[c].textContent = TOTAL;
   function txt(card, sel) { var e = card.querySelector(sel); return e ? (e.textContent || '').replace(/\s+/g, ' ') : ''; }
   var BIZ = /기업|기관|스타트업|연구원|담당|기획자|대리|사업|정책|로드맵|평가 대응|카피클린|피드백/;
   var THESIS = /논문|학위|학술|SCI|KCI|통계|설문|입시/;
@@ -25,7 +28,7 @@
   }
   var head = document.createElement('div');
   head.className = 'skp-rvhead';
-  head.innerHTML = '<div><span class="skp-rvhead__eb">REAL REVIEWS</span><h2>고객이 직접 남긴 후기 <b>' + n + '</b>건</h2><p>개인정보 보호를 위해 이름은 가려서 표기했습니다.</p></div>' +
+  head.innerHTML = '<div><span class="skp-rvhead__eb">REAL REVIEWS</span><h2>고객이 직접 남긴 후기 <b>' + TOTAL + '</b>건</h2><p>그중 일부를 이곳에 소개합니다. 개인정보 보호를 위해 이름은 가려서 표기했습니다.</p></div>' +
     '<div class="skp-rvf" role="group" aria-label="후기 거르기">' +
     '<button type="button" class="is-on" data-f="all" aria-pressed="true">전체 <i>' + groups.all.length + '</i></button>' +
     '<button type="button" data-f="thesis" aria-pressed="false">학위 · 학술 논문 <i>' + groups.thesis.length + '</i></button>' +
