@@ -94,6 +94,15 @@ if (PAYS[h0]) {
 setTimeout(function () { goTo(h0); }, 400);
 setTimeout(function () { goTo(h0); }, 1400);
 }
+D.addEventListener('click', function (e) {
+var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+if (!a) return;
+var m = (a.getAttribute('href') || '').match(/^(\/[^#]*)?#(spcPay|ccpPay)$/);
+if (!m || (m[1] && m[1] !== path) || !D.getElementById(m[2])) return;
+e.preventDefault();
+e.stopPropagation();
+goTo(m[2], true);
+}, true);
 if (/^\/(shop_|login|site_join|backpg|827489292|admin)/.test(path)) return;
 var CC = /^\/(ai-detector|ai-humanizer|copyclean-pricing|copyclean-inquiry|ai-similarity)(\/|$)/.test(path);
 var CHAT = 'https:\/\/skcdesk.channel.io\/home';
@@ -122,12 +131,6 @@ html += '<a href="' + it[2] + '" class="skq-' + it[0] + '"' + (cur ? ' aria-curr
 nav.innerHTML = html;
 D.body.appendChild(nav);
 D.documentElement.classList.add('skq-on');
-var payA = nav.querySelector('.skq-pay');
-payA.addEventListener('click', function (e) {
-var id = (payA.getAttribute('href') || '').split('#')[1];
-var samePage = (payA.getAttribute('href') || '').split('#')[0] === path;
-if (samePage && id && D.getElementById(id)) { e.preventDefault(); goTo(id, true); }
-});
 function chReady() { return typeof W.ChannelIO === 'function' && !!D.getElementById('ch-plugin'); }
 nav.querySelector('.skq-chat').addEventListener('click', function (e) {
 if (!chReady()) return;

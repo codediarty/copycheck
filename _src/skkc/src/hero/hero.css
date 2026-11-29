@@ -61,3 +61,14 @@
   .shp .shp-card { padding: 20px 18px 14px; }
   .shp .shp-chk { gap: 8px 14px; }
 }
+
+/* 2026.11.29 대표 '결제도 더 간단하게': 첫 화면에서 결제 칸(크레딧 고르는 곳)으로 바로 내려가는 단추 */
+.shp .shp-go { display: inline-flex; align-items: center; gap: 12px; margin-top: 22px; height: 54px; padding: 0 8px 0 22px; border-radius: 999px; background: #175df6; color: #ffffff; font-size: 16px; font-weight: 800; line-height: 1; white-space: nowrap; box-shadow: 0 14px 28px -14px #175df6; transition: background .2s, transform .2s; }
+.shp .shp-go i { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: #ffffff; }
+.shp .shp-go i svg { width: 18px; height: 18px; fill: none; stroke: #175df6; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.shp .shp-go:hover { background: #0f4fd6; color: #ffffff; transform: translateY(-2px); }
+.shp .shp-sub { display: block; margin-top: 10px; font-size: 13.5px; font-weight: 600; line-height: 1.6; color: #64748b; }
+.shp .shp-sub a { color: #175df6; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 480px) {
+  .shp .shp-go { display: flex; width: 100%; justify-content: space-between; font-size: 15.5px; }
+}

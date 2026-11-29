@@ -3,7 +3,7 @@
    2) 휴대폰(900px 이하) 아래 고정 빠른 메뉴 4칸: AI 무료검사 · 전문가 매칭 · 바로 결제 · 채팅 상담. 한 번에 감.
       바로 결제는 카피클린 쪽에서는 /copyclean-pricing 결제 칸, 그 밖에서는 /pricing 결제 칸(크레딧 고르는 곳)으로 바로 내려감.
       채팅 상담은 쪽 안 채널톡 창을 엶. 휴대폰에서만 채널톡 동그란 단추를 숨김(같은 상담을 아래 칸에서 열기 때문, PC 는 그대로).
-   3) 결제 칸 주소(#spcPay · #ccpPay)로 들어오면 고정 머리글에 가리지 않게 자리를 맞춤.
+   3) 결제 칸 주소(#spcPay · #ccpPay)로 들어오거나 같은 쪽에서 그 링크를 누르면 고정 머리글에 가리지 않게 자리를 맞춤(PC 도).
    상품 · 주문서 · 장바구니 · 결제 완료 · 로그인 쪽에는 빠른 메뉴를 띄우지 않음(아임웹 구매 단추, 형제 사이트 손님 결제 화면과 겹치지 않게).
    원래 머리글 · 메뉴 코드는 하나도 바꾸지 않음. 이 부분을 빼면 예전 그대로. */
 (function () {
@@ -46,6 +46,17 @@
     setTimeout(function () { goTo(h0); }, 1400);
   }
 
+  /* 같은 쪽의 결제 칸 링크(#spcPay · #ccpPay, 첫 화면 단추 · 아래 빠른 메뉴)는 아임웹 # 처리보다 먼저 받아 머리글 아래에 맞춰 내려감 */
+  D.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var m = (a.getAttribute('href') || '').match(/^(\/[^#]*)?#(spcPay|ccpPay)$/);
+    if (!m || (m[1] && m[1] !== path) || !D.getElementById(m[2])) return;
+    e.preventDefault();
+    e.stopPropagation();
+    goTo(m[2], true);
+  }, true);
+
   if (/^\/(shop_|login|site_join|backpg|827489292|admin)/.test(path)) return;
 
   var CC = /^\/(ai-detector|ai-humanizer|copyclean-pricing|copyclean-inquiry|ai-similarity)(\/|$)/.test(path);
@@ -75,13 +86,6 @@
   nav.innerHTML = html;
   D.body.appendChild(nav);
   D.documentElement.classList.add('skq-on');
-
-  var payA = nav.querySelector('.skq-pay');
-  payA.addEventListener('click', function (e) {
-    var id = (payA.getAttribute('href') || '').split('#')[1];
-    var samePage = (payA.getAttribute('href') || '').split('#')[0] === path;
-    if (samePage && id && D.getElementById(id)) { e.preventDefault(); goTo(id, true); }
-  });
 
   function chReady() { return typeof W.ChannelIO === 'function' && !!D.getElementById('ch-plugin'); }
   nav.querySelector('.skq-chat').addEventListener('click', function (e) {
