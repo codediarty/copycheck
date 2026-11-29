@@ -1,0 +1,44 @@
+<!-- 2026.11.29 성균관컨설팅 머리 칸 '안전결제 시스템' 배지(대표 19:46 요청)
+  자리: 아임웹 관리자 > 환경 설정 > SEO(/admin/config/seo, iframe /_/config-seo/) > 공통 코드 삽입,
+        세 번째 편집 칸(맨 위가 <meta name="naver-site-verification" ...> 로 시작, 머리 칸 #sgkHeader 전체가 들어 있음)
+  바꾸기 전 20,305자 SHA-256 290c43fecc206f3d... / 바꾼 뒤 21,615자 37db5589924eab77...
+  넣은 곳 1: 머리 칸 <style> 의 닫는 </style> 바로 앞(바꾸기 전 글자 위치 9897) <- 아래 [CSS] 846자
+  넣은 곳 2: '성균관대학교 RISE사업단지원' 배지의 </span> 바로 뒤(바꾸기 전 위치 10545) <- 아래 [HTML] 464자
+  되돌리기: 편집 칸에서 두 덩어리만 지우고 저장하면 바꾸기 전과 한 글자도 같음(기존 글은 지운 것 없음).
+            바꾸기 전 원본은 내장 브라우저 skkc.co.kr localStorage 'sgk_seo_header_code_backup_20261129' 에도 있음.
+  라벨: 1261px 이상 '안전결제 시스템', 901~1260px(아임웹이 화면을 줄이는 폭) '안전결제', 388~900px '안전결제 시스템',
+        356~387px '안전결제', 355px 이하 숨김(머리 칸 메뉴 · 햄버거 단추와 겹치지 않게) -->
+
+<!-- [CSS] -->
+<style>
+  /* ====== 안전결제 배지 (2026.11.29 추가) ====== */
+  .sgk-hd__logo-wrap { display: grid; grid-template-columns: auto auto; justify-content: start; justify-items: start; align-items: center; column-gap: 8px; }
+  .sgk-hd__logo { grid-column: 1 / -1; }
+  a.sgk-hd__badge,
+  a.sgk-hd__badge:link,
+  a.sgk-hd__badge:visited,
+  a.sgk-hd__badge:hover,
+  a.sgk-hd__badge:focus,
+  a.sgk-hd__badge:active { color: #175df6; text-decoration: none; }
+  .sgk-hd__nav-link { white-space: nowrap; }
+  @media (min-width: 901px) and (max-width: 1260px) {
+    .sgk-hd__badge-more { display: none; }
+  }
+  @media (max-width: 900px) {
+    .sgk-hd__inner { gap: 16px; }
+    .sgk-hd__logo-wrap { column-gap: 6px; }
+  }
+  @media (max-width: 387px) {
+    .sgk-hd__badge-more { display: none; }
+  }
+  @media (max-width: 355px) {
+    .sgk-hd__badge--pay { display: none; }
+  }
+</style>
+
+<!-- [HTML] -->
+      <!-- 안전결제 배지(2026.11.29 추가) -->
+      <a class="sgk-hd__badge sgk-hd__badge--pay" href="/pricing" aria-label="안전결제 시스템 안내">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm7 10c0 4.52-2.98 8.69-7 9.93-4.02-1.24-7-5.41-7-9.93V6.3l7-3.11 7 3.11V11zm-11.59.59L6 13l4 4 8-8-1.41-1.42L10 14.17z"/></svg>
+        <span>안전결제<span class="sgk-hd__badge-more"> 시스템</span></span>
+      </a>
