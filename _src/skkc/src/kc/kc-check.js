@@ -736,10 +736,30 @@
         });
       }, function () { return tn !== 'auto'; });
     };
+    /* 높게 남은 구간만 한 번 더 다듬음(손님에게는 한 번의 개선). 남은 분량 안에서만 하고, 안 되면 첫 결과 그대로 끝냄 */
+    var second = function (rs) {
+      var cand = [], rateOf = function (b) { return b && b.chars ? b.aiChars / b.chars * 100 : 0; };
+      rs.forEach(function (r, i) { var c = rateOf(r.b); if (!r.p2 && c >= J.RISK_RATE && r.text && r.text.length >= J.SHORT) cand.push([i, c]); });
+      if (!cand.length) return Promise.resolve(rs);
+      cand.sort(function (x, y) { return y[1] - x[1]; });
+      return post({ action: 'am.pass', _o: location.hostname, cid: cid(), pass: F.pass }, 30000).then(function (r) { return r && r.ok && r.pass && typeof r.pass.cr === 'number' ? r.pass.cr : 0; }, function () { return 0; }).then(function (left) {
+        var pick = [];
+        cand.forEach(function (x) { var c = costOf([rs[x[0]].text]); if (c <= left) { left -= c; pick.push(x[0]); } });
+        if (!pick.length) return rs;
+        P.target = Math.max(P.target, 89); flowShow(2, 'AI 작성률을 낮추고 있어요', '높게 남은 구간을 더 다듬고 있어요.', '');
+        return parTone(pick, function (i) {
+          var keep = function () { rs[i].p2 = 1; done[i] = rs[i]; save(false); };
+          return hedge({ action: 'am.humanize', _o: location.hostname, cid: cid(), text: rs[i].text, tone: tn, variant: 0, pass: F.pass, rid: id + '.' + i + '.b' }, 150000).then(function (r) {
+            if (r && r.ok && r.text != null) { var nb = aiSlim(r.aiAfter); if (nb.chars && rateOf(nb) < rateOf(rs[i].b)) { rs[i].text = String(r.text); rs[i].b = nb; } }
+            keep();
+          }, keep);
+        }, null).then(function () { return rs; }, function () { return rs; });
+      });
+    };
     dbGet('out').then(function (o) {
       if (o && o.id === id && o.pass === F.pass && o.done) { done = o.done; tn = o.tn || 'auto'; nDone = Object.keys(done).length; }
       var attempt = function () {
-        return run().then(function (rs) {
+        return run().then(second).then(function (rs) {
           save(true);
           var text = rs.map(function (r, i) { return (i ? C.seps[i - 1] : '') + r.text; }).join('');
           var A = merge(rs.map(function (r) { return { ai: r.b }; })), B = merge(rs.map(function (r) { return { ai: r.a }; }));
