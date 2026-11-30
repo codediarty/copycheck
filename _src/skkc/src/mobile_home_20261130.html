@@ -11,6 +11,7 @@
     안쪽 카드는 상자 없이 아이콘 + 두 줄 글자, 단추는 가로 꽉 차게(높이 50px)
     → 두 칸이 첫 화면(머리글 아래)에서 아래 빠른 메뉴에 가리지 않고 다 보이게(390px 폭 · 네이버 앱 기준 높이 약 690px)
   - 아래 빠른 메뉴(.skq, 900px 이하): 화면 맨 아래에 붙임(떠 있으면 뒤로 글이 비쳐 잘려 보였음), 높이를 줄이고 글자 11px
+  - 첫 화면 아래 구역: 구역 제목 28 · 24px → 22px(첫 화면 제목과 같게), 4단계 카드 제목 18 → 16px, 맨 아래 신청 칸 글 18 → 17px · 단추 13 → 14px
   되돌리기: style#sgk-mobile-css 만 지우고 저장 -->
 
 <!-- [CSS] -->
@@ -126,5 +127,15 @@
     #w2026070849b8d69f75e4c .lwc-root .lwc-cta:hover .lwc-cta__arrow { transform: none !important; }
     #w2026070849b8d69f75e4c .lwc-root .lwc-cta:active { transform: scale(0.98) !important; }
     #w2026070849b8d69f75e4c .lwc-root .lwc-cta__arrow { width: 36px !important; height: 36px !important; font-size: 16px !important; }
+  }
+  /* 첫 화면 아래 구역 글자 크기 정돈(768px 이하): 구역 제목이 첫 화면 제목보다 커 보이던 것(28 · 24px)을 22px 로 맞춤 */
+  @media (max-width: 768px) {
+    #text_w202607089f5791b13b0e9 span[style*="font-size: 48px"],
+    #text_w20260708ef6f2ef6e5b15 span[style*="font-size: 48px"],
+    #text_w202607081783acadfb627 span[style*="font-size: 48px"],
+    #text_w20260708976d32a84f559 span[style*="font-size: 36px"] { font-size: 22px !important; font-weight: 700 !important; line-height: 1.4 !important; letter-spacing: -0.03em !important; }
+    #w2026070846cb663079398 .skk-step-title { font-size: 16px !important; }
+    #w202607084dc7d0c4908b5 .skk-cta-text { font-size: 17px !important; line-height: 1.5 !important; }
+    #w202607086a0a8252e6765 a.btn { font-size: 14px !important; padding: 12px 16px !important; }
   }
 </style>
