@@ -317,7 +317,7 @@
       var ctaIn = c2 && c2.top < vh && c2.bottom > 0;
       dock.classList.toggle('is-on', r.top < vh * 0.5 && r.bottom > vh * 0.4 && !ctaIn);
       /* 사이트의 휴대폰 아래 빠른 메뉴(.skq)가 결제 줄을 덮지 않게: 결제 줄이 보이는 동안만 빠른 메뉴를 잠깐 숨김 */
-      if (skq(dock.classList.contains('is-on') && getComputedStyle(dock).display !== 'none')) dock.style.paddingRight = '14px';
+      if (skq(dock.classList.contains('is-on') && getComputedStyle(dock).display !== 'none')) dock.style.setProperty('padding-right', '14px', 'important');
     }
     if (dock) { window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(dockPaint); }, { passive: true }); setTimeout(dockPaint, 700); }
   }
