@@ -619,7 +619,15 @@
     if (fin && ((no && fin.no === no) || (code && fin.pass === code)) && Date.now() - (fin.at || 0) < 7 * DAY) { finShow(fin, true); return true; }
     flowShow(1, '결제를 확인하고 있어요'); scrollToEl(T.tool, true);
     F.job = jobGet();
-    (F.job ? within(jobText(), 4000, '') : Promise.resolve('')).then(function (t) {
+    /* 주문서의 파일 칸에서 손님이 직접 고른 파일이 있으면(공통 코드가 kc_db 의 'o' 에 둠) 그 파일로 시작 */
+    (no && ord && ord.no === no && ord.pick ? within(dbGet('o'), 3000, null) : Promise.resolve(null)).then(function (o) {
+      if (o && o.no === no && o.f && o.f.name && typeof o.f.size === 'number') {
+        dbPut('o', null); ord.pick = 0; lset('kc_ord', ord);
+        flowFile(o.f); return null;
+      }
+      return F.job ? within(jobText(), 4000, '') : '';
+    }).then(function (t) {
+      if (t === null) return;
       if (F.job && t && t.length === F.job.chars) { F.text = t; ST.name = F.job.name || ''; }
       else F.job = null;
       /* 메일 단추로 왔는데 이 주소에 검사한 문서가 없으면, www 가 붙은(또는 빠진) 주소에 있을 수 있어 한 번 넘어가 봄 */

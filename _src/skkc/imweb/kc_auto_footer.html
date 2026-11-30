@@ -1,0 +1,155 @@
+
+<!-- 카피클린 AI 작성률 자동 개선(상품 251 · 2026.11.30): 카피클린 쪽(/ai-detector · /ai-humanizer)에서 'AI 작성률 낮추기'로 결제하는 손님용.
+     ① 상품 쪽(?idx=251&kc=1)을 건너뛰고 바로 주문서를 엶
+     ② 주문서의 파일 칸: 검사한 문서를 미리 넣어 두고 칸 글을 쉬운 말로 바꿈. 파일 없이 '결제하기'를 누르면 한 번만 알려 줌(다시 누르면 결제됨)
+     ③ 결제 완료 화면에서 /ai-humanizer?kcpaid=주문 번호 로 넘어가 문서 개선이 바로 시작됨(가상계좌는 안내 줄만)
+     주문 번호 · 주문 이메일 · 고른 파일은 이 브라우저에만 둠(결제 뒤 본인 확인과 문서 개선에 씀). 이 코드가 서버로 보내는 것은 없음.
+     상품 251 이 없는 결제에는 아무 일도 하지 않음. 이 덩어리를 지우면 예전 주문서로 돌아감 -->
+<style>
+[data-kc-file]>div:first-child>p{display:none!important}
+[data-kc-file]>div:first-child::before{content:attr(data-kc-t);display:block;font-size:14px;font-weight:600;line-height:1.5;color:#212121}
+[data-kc-file]>div:first-child::after{content:attr(data-kc-d);display:block;margin:2px 0 4px;font-size:13px;font-weight:500;line-height:1.55;color:#64748b}
+[data-kc-file="ok"]>div:first-child::after{color:#0a7a4b;font-weight:600}
+[data-kc-file="warn"]>div:first-child::after,[data-kc-file][data-kc-flash]>div:first-child::after{color:#c2410c;font-weight:700}
+[data-kc-file]{border-radius:10px;transition:box-shadow .25s}
+[data-kc-file][data-kc-flash]{box-shadow:0 0 0 6px #fff7ed,0 0 0 8px #f59e0b}
+html.kc-going body>*:not(#kcCover){visibility:hidden!important}
+@keyframes kcspin{to{transform:rotate(360deg)}}
+</style>
+<script>
+(function(){try{
+var IDX='251',D=document,p=location.pathname.replace(/\/+$/,'');
+var Q=function(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}};
+var LG=function(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}};
+var LP=function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+var FONT='font-family:Pretendard,"Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;';
+
+/* ① 상품 쪽: 카피클린 쪽에서 넘어오면 건너뛰고 바로 주문서로 */
+if(p==='/shop_view'&&Q('idx')===IDX&&Q('kc')){
+  var back=location.pathname+'?idx='+IDX;
+  try{history.replaceState(null,'',back);}catch(e){}
+  D.documentElement.classList.add('kc-going');
+  var reveal=function(){D.documentElement.classList.remove('kc-going');var c=D.getElementById('kcCover');if(c)c.remove();};
+  var cover=function(){
+    if(D.getElementById('kcCover')||!D.body)return;
+    var c=D.createElement('div');c.id='kcCover';
+    c.style.cssText='position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#fff;'+FONT+'color:#0f172a;text-align:center';
+    c.innerHTML='<div><div style="width:34px;height:34px;margin:0 auto 16px;border:3px solid #d7efe3;border-top-color:#0a7a4b;border-radius:50%;animation:kcspin .8s linear infinite"></div><b style="display:block;font-size:17px;letter-spacing:-.02em">결제 화면을 여는 중이에요</b><p style="margin:6px 0 0;font-size:13px;color:#64748b">카피클린 AI 작성률 자동 개선</p></div>';
+    D.body.appendChild(c);
+  };
+  window.addEventListener('pageshow',function(e){if(e.persisted)reveal();});   /* 주문서에서 뒤로 돌아온 경우 */
+  var tries=0;
+  (function go(){
+    cover();
+    var S=window.SITE_SHOP_DETAIL;
+    if(S&&typeof S.confirmOrderWithCartItems==='function'&&D.readyState!=='loading'){
+      try{S.confirmOrderWithCartItems('normal',location.origin+back);}catch(e){reveal();return;}
+      var k=0;(function only(){var b=D.getElementById('buy_now');if(b&&b.offsetParent!==null){b.click();return;}if(k++<30)setTimeout(only,150);})();   /* 장바구니에 다른 상품이 있으면 '이 상품만 구매' */
+      setTimeout(reveal,9000);return;
+    }
+    if(tries++<100)setTimeout(go,100);else reveal();
+  })();
+  return;
+}
+
+/* ② 주문서 */
+if(p==='/shop_payment'){
+  var no=Q('order_no').replace(/\D/g,'').slice(0,20),code=Q('order_code').slice(0,80);
+  var EXT=/\.(hwp|hwpx|docx|pdf|txt|md)$/i,mine=0,miss=0,tried=false,picked=false,reminded=false,T=0,auto='',autoText=false,obs=null;
+  var sec=function(re){var h=D.querySelectorAll('header');for(var i=0;i<h.length;i++){if(re.test(h[i].textContent||''))return h[i].parentElement;}return null;};
+  var block=function(){var s=sec(/추가정보 입력/);if(!s)return null;var b=s.querySelectorAll('form > div');for(var i=0;i<b.length;i++){if(/카피클린/.test(b[i].textContent||'')&&b[i].querySelector('input[type=file]'))return b[i];}return null;};
+  var input=function(b){return b.querySelector('input[type=file]');};
+  var has=function(b){var i=input(b);return !!(b.querySelector('label ~ button')||(i&&i.files&&i.files.length));};
+  var fname=function(b){var i=input(b);if(i&&i.files&&i.files[0])return String(i.files[0].name||'');var l=b.querySelector('label > div');return l&&l.firstChild?String(l.firstChild.nodeValue||l.firstChild.textContent||''):'';};
+  var idb=function(mode,fn){return new Promise(function(ok){try{var rq=indexedDB.open('kc_db',1);rq.onupgradeneeded=function(){rq.result.createObjectStore('f');};rq.onerror=function(){ok(null);};
+    rq.onsuccess=function(){try{var db=rq.result,tx=db.transaction('f',mode),r=fn(tx.objectStore('f'));tx.oncomplete=function(){db.close();ok(r&&'result' in r?r.result:true);};tx.onerror=tx.onabort=function(){db.close();ok(null);};}catch(e){ok(null);}};}catch(e){ok(null);}});};
+  var paint=function(b){
+    var on=has(b),nm=on?fname(b):'',st=!on?'need':(!nm||EXT.test(nm))?'ok':'warn',d;
+    if(st==='ok')d=auto&&nm===auto?(autoText?'✓ 검사한 글을 넣어 두었어요. 다듬어서 워드 파일로 보내 드려요.':'✓ 검사한 문서를 넣어 두었어요. 다듬어서 같은 형식으로 보내 드려요.'):'✓ 첨부됐어요. 다듬어서 같은 형식으로 보내 드려요.';
+    else if(st==='warn')d='이 형식은 자동 개선이 안 돼요. 한글 · 워드(docx) · PDF · 텍스트 파일로 올려 주세요.';
+    else d=reminded?'문서를 올려 주세요. 지금 없으면 결제 뒤에 올려도 돼요.':'개선할 문서를 올려 주세요. 한글 · 워드 · PDF · 텍스트';
+    if(b.getAttribute('data-kc-file')!==st)b.setAttribute('data-kc-file',st);
+    var t=b.firstElementChild;if(t){if(t.getAttribute('data-kc-t')!=='개선할 문서')t.setAttribute('data-kc-t','개선할 문서');if(t.getAttribute('data-kc-d')!==d)t.setAttribute('data-kc-d',d);}
+  };
+  var attach=function(){   /* 카피클린 쪽에서 방금(하루 안에) 검사한 문서가 이 브라우저에 있으면 파일 칸에 미리 넣음 */
+    if(tried)return;tried=true;
+    var j=LG('kc_job');if(!j||j.v!==1||!j.id||Date.now()-(j.at||0)>864e5)return;
+    idb('readonly',function(s){return s.get('f');}).then(function(f){
+      if(f&&f!==true&&f.name&&typeof f.size==='number')return f;
+      return idb('readonly',function(s){return s.get('t');}).then(function(t){
+        if(typeof t!=='string'||t.length<50)return null;
+        var nm=String(j.name||'').replace(/\.[A-Za-z0-9]{2,5}$/,'').replace(/[\\\/:*?"<>|]/g,' ').trim().slice(0,60)||'검사한 글';
+        autoText=true;return new File([t],nm+'.txt',{type:'text/plain'});
+      });
+    }).then(function(f){
+      var b=block();if(!f||!b||picked||has(b))return;var i=input(b);if(!i)return;
+      try{var dt=new DataTransfer();dt.items.add(f);i.files=dt.files;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));auto=String(f.name||'');}catch(e){}
+      setTimeout(run,350);
+    });
+  };
+  var apply=function(){try{
+    if(!mine){
+      var hit=!!D.querySelector('a[href*="shop_view/?idx='+IDX+'"]'),s=sec(/주문 상품 정보/);
+      if(!hit&&s&&/AI 작성률 자동 개선/.test(s.textContent||''))hit=true;
+      if(!hit){if(s&&s.querySelector('li')&&/\d\s*원/.test(s.textContent||'')){if(++miss>=3){mine=-1;if(obs)obs.disconnect();}else setTimeout(run,500);}return;}   /* 다른 상품 주문서: 세 번 확인하고 끝 */
+      mine=1;var o=LG('kc_ord');if(!o||o.no!==no)LP('kc_ord',{no:no,code:code,at:Date.now(),mail:'',pick:0});
+    }
+    if(mine!==1)return;
+    var b=block();if(!b)return;
+    attach();paint(b);
+  }catch(x){}};
+  var run=function(){if(T||mine===-1)return;T=setTimeout(function(){T=0;apply();},150);};
+  try{obs=new MutationObserver(run);obs.observe(D.documentElement,{childList:true,subtree:true});}catch(x){}
+  run();
+  /* 손님이 파일 칸에서 직접 고른 파일: 결제 뒤 화면이 이 파일로 시작하도록 이 브라우저에 둠 */
+  D.addEventListener('change',function(e){try{
+    var t=e.target;if(mine!==1||!e.isTrusted||!t||t.type!=='file')return;
+    var b=block();if(!b||!b.contains(t))return;
+    var f=t.files&&t.files[0];if(!f)return;
+    picked=true;auto='';
+    idb('readwrite',function(s){return s.put({no:no,f:f,at:Date.now()},'o');});
+    setTimeout(run,350);
+  }catch(x){}},true);
+  D.addEventListener('click',function(e){try{
+    if(mine!==1)return;
+    var t=e.composedPath?e.composedPath()[0]:e.target,btn=t&&t.closest?t.closest('button,[role="button"]'):null;
+    if(!btn)return;
+    var b=block();
+    if(b&&b.contains(btn)){setTimeout(run,350);return;}   /* 파일 지우기(×) */
+    if(!/결제하기/.test(btn.textContent||''))return;
+    var em=D.querySelector('input[name=ordererEmail]'),o=LG('kc_ord')||{};
+    if(o.no!==no)o={no:no,code:code};
+    o.at=Date.now();o.mail=em?String(em.value||'').trim().toLowerCase().slice(0,120):'';o.pick=picked&&b&&has(b)?1:0;LP('kc_ord',o);
+    if(b&&!has(b)&&!reminded){
+      reminded=true;e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+      paint(b);b.setAttribute('data-kc-flash','');
+      try{b.scrollIntoView({block:'center',behavior:'smooth'});}catch(x1){try{b.scrollIntoView();}catch(x2){}}
+      setTimeout(function(){b.removeAttribute('data-kc-flash');},3000);
+    }
+  }catch(x){}},true);
+  return;
+}
+
+/* ③ 결제 완료 화면: 문서 개선 화면으로 */
+if(p.indexOf('/shop_payment_complete')===0){
+  var o=LG('kc_ord'),c2=Q('order_code'),n2=Q('order_no').replace(/\D/g,'').slice(0,20),age=o?Date.now()-(o.at||0):9e15;
+  var match=!!(o&&o.no&&age<216e5&&((c2&&o.code===c2)||(n2&&o.no===n2)||(!c2&&!n2&&age<18e5)));
+  var waited=0,iv=setInterval(function(){try{
+    waited+=300;
+    var txt=D.body?D.body.innerText:'',ready=/주문번호|결제 ?금액|결제 ?완료|주문 ?완료/.test(txt);
+    if(!ready&&waited<6000)return;
+    clearInterval(iv);
+    if(!match&&!/AI 작성률 자동 개선/.test(txt))return;
+    var n=match?o.no:n2;if(!n){var m=/주문\s*번호[^0-9]{0,12}([0-9]{8,20})/.exec(txt);n=m?m[1]:'';}
+    if(!n)return;
+    var again=false;try{again=!!sessionStorage.getItem('kc_go_'+n);sessionStorage.setItem('kc_go_'+n,'1');}catch(e){}
+    var url='/ai-humanizer?kcpaid='+n,dep=/가상계좌|입금 ?계좌|입금 ?기한|무통장/.test(txt);
+    var bar=D.createElement('div');
+    bar.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;padding:16px 20px calc(16px + env(safe-area-inset-bottom));background:#0f172a;color:#fff;font-weight:600;font-size:15px;line-height:1.5;'+FONT+'box-shadow:0 -10px 30px rgba(15,23,42,.25)';
+    bar.innerHTML='<span>'+(dep?'입금이 확인되면 이메일로 시작 단추를 보내 드려요.':'결제가 끝났어요. 문서 개선을 시작해요.')+'</span><a href="'+url+'" style="padding:10px 18px;border-radius:10px;background:#0a7a4b;color:#fff;font-weight:800;text-decoration:none">'+(dep?'진행 화면 열기':'문서 개선 시작')+'</a>';
+    D.body.appendChild(bar);
+    if(!dep&&!again)setTimeout(function(){location.replace(url);},1500);
+  }catch(e){clearInterval(iv);}},300);
+}
+}catch(e){}})();
+</script>
