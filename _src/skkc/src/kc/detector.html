@@ -14,14 +14,14 @@
         <h1 id="kcpTitle" class="ccd-title">{{TITLE}}</h1>
         <p class="ccd-desc">{{DESC}}</p>
         <ol class="kcp-steps" aria-label="진행 순서">
-          <li><b>1</b><span>무료 검사<small>파일만 올리면</small></span></li>
-          <li><b>2</b><span>결제<small>문서 1건 {{PRICE}}</small></span></li>
-          <li><b>3</b><span>파일 받기<small>몇 분 뒤, 같은 형식</small></span></li>
+          <li><b>1</b><span>무료 검사<small>{{S1}}</small></span></li>
+          <li><b>2</b><span>자동 개선<small>문서당 {{PRICE}}</small></span></li>
+          <li><b>3</b><span>결과물 제공<small>기존 파일 형식 유지</small></span></li>
         </ol>
         <ul class="ccd-trust">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>회원가입 없이</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>HWP · DOCX · PDF · TXT</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>문서는 저장하지 않음</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>회원가입 없이 즉시 이용</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>{{F2}}</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>업로드 문서 저장 없음</li>
         </ul>
       </div>
       <div class="kcp-tool">{{TOOL}}</div>
@@ -39,13 +39,13 @@
     <div class="cch-inner">
       <div class="cch-head">
         <span class="cch-eb">HOW IT WORKS</span>
-        <h2 class="cch-h2">상담 없이,<br><em>결제하면 바로 시작돼요</em></h2>
+        <h2 class="cch-h2">결제부터 문서 개선까지,<br><em>보통 5분이면 끝납니다.</em></h2>
       </div>
       <ol class="kcp-flow">
-        <li><span class="kcp-flow__n">STEP 01</span><span class="kcp-flow__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></span><b>무료 검사</b><p>파일을 올리면 AI 작성률과 판정이 바로 나와요.</p></li>
-        <li><span class="kcp-flow__n">STEP 02</span><span class="kcp-flow__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><b>결제</b><p>문서 1건 {{PRICE}}. 회원가입 없이 결제해요.</p></li>
-        <li><span class="kcp-flow__n">STEP 03</span><span class="kcp-flow__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><b>자동 개선</b><p>결제한 창에서 바로 시작해 몇 분이면 끝나요.</p></li>
-        <li class="is-key"><span class="kcp-flow__n">STEP 04</span><span class="kcp-flow__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></span><b>파일 받기</b><p>올린 것과 같은 형식으로, 화면과 메일로 받아요.</p></li>
+        <li><span class="kcp-flow__n">STEP 01</span><span class="kcp-flow__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></span><b>무료 정밀 검사</b><p>파일 업로드 즉시 AI 작성률을 정밀하게 분석합니다.</p></li>
+        <li><span class="kcp-flow__n">STEP 02</span><span class="kcp-flow__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><b>간편 결제</b><p>문서당 {{PRICE}}, 한 번의 결제로 자동 개선을 시작합니다.</p></li>
+        <li><span class="kcp-flow__n">STEP 03</span><span class="kcp-flow__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><b>AI 자동 개선</b><p>원문의 핵심 내용을 유지하면서 문장을 자동으로 개선합니다.</p></li>
+        <li class="is-key"><span class="kcp-flow__n">STEP 04</span><span class="kcp-flow__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></span><b>결과물 제공</b><p>개선된 문서를 기존 파일 형식 그대로 다운로드하거나 이메일로 받아보세요.</p></li>
       </ol>
     </div>
   </section>
@@ -57,8 +57,8 @@
     <div class="cch-inner">
       <div class="cch-head">
         <span class="cch-eb">AUTO HUMANIZING</span>
-        <h2 class="cch-h2">AI 작성률이 높게 나왔다면,<br><em>그 자리에서 바로 낮추세요</em></h2>
-        <p class="cch-sub">문서를 통째로 다듬어, 올린 것과 같은 형식의 파일로 드려요.</p>
+        <h2 class="cch-h2">{{AUTO_T}}</h2>
+        <p class="cch-sub">{{AUTO_D}}</p>
       </div>
       <div class="cch-compare">
         <div class="cch-cmp cch-cmp--before"><small>예시 문단 · 개선 전</small><b>92<i>%</i></b><span>AI 작성률 · 부적합</span><div class="cch-bar"><i></i></div></div>
@@ -87,10 +87,10 @@
   <section class="cch-sec kcp-read">
     <div class="cch-inner kcp-read__grid">
       <div>
-        <span class="cch-eb">HOW TO READ</span>
-        <h2 class="cch-h2">결과는<br><em>이렇게 읽어요</em></h2>
-        <p class="cch-sub">AI 작성률은 판별 모델이 문장마다 매긴 점수로 계산한 추정값이에요. 같은 글은 언제나 같은 값이 나와요.</p>
-        <p class="kcp-read__note">검사기마다 기준이 달라 수치가 다를 수 있어요. 결과만으로 글쓴이를 단정하지 마세요.</p>
+        <span class="cch-eb">RESULT ANALYSIS</span>
+        <h2 class="cch-h2">AI 작성률,<br><em>정밀한 분석으로 확인하세요.</em></h2>
+        <p class="cch-sub">문장 단위의 AI 패턴 분석을 기반으로 문서 전체의 AI 작성률을 산출합니다. 일관된 분석 기준을 적용하여 검사 결과를 제공합니다.</p>
+        <p class="kcp-read__note">AI 작성률은 문장 패턴에 기반한 분석 지표이며, 검사 모델과 판정 기준에 따라 차이가 발생할 수 있습니다.</p>
       </div>
       <div class="kcp-bands">
         <div class="kcp-band is-s"><span class="kcp-band__pill">안전</span><b>0~19%</b><p>AI 작성 패턴이 적은 편이에요.</p></div>

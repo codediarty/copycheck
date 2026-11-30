@@ -553,10 +553,31 @@ def kc_won():
 
 KC_CHIP_DET = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>AI 작성률 무료 검사'
 # 2026.11.30 19:11 대표: 'AI 사용 여부 확인' · 'AI 유사도 개선' 두 메뉴를 'AI 작성률 무료 검사·개선' 하나로. 두 쪽 모두 같은 칩 · 같은 구성
-KC_CHIP_ONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>AI 작성률 무료 검사·개선'
-KC_DESC_ONE = "파일만 올리면 바로 검사해요. 높게 나오면 결제 한 번으로 자동 개선해, <b>같은 형식의 파일</b>로 드려요."
-KC_TITLE_HUM = "<em>AI 작성률</em>, 무료로 검사하고<br>바로 낮추세요"          # /ai-humanizer(메뉴가 가리키는 쪽)
-KC_TITLE_DET = "제출 전, <em>AI 작성률</em>을<br>무료로 검사하고 바로 낮추세요"   # /ai-detector(같은 구성, 제목만 조금 다르게: 두 주소가 검색에서 서로 겹치지 않게)
+KC_CHIP_ONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>AI 작성률 무료 검사 · 자동 개선'
+KC_DESC_ONE = "파일만 올리면 바로 검사해요. 높게 나오면 결제 한 번으로 자동 개선해, <b>같은 형식의 파일</b>로 드려요."   # 19:1x 판(지금은 아래 쪽별 글)
+# 2026.11.30 20:54 대표 변경 전후 표: 두 쪽 글을 조금씩 다르게(제목 · 설명 · 1단계 아래 글 · 아래 줄 둘째 · 검사 칸 이름표 · 결과 카드 · 자동 개선 칸 제목)
+KC_TITLE_HUM = "<em>AI 작성률</em> 무료 검사,<br>문서 개선까지 한 번에."          # /ai-humanizer(메뉴가 가리키는 쪽)
+KC_TITLE_DET = "<em>AI 작성률</em> 무료 검사부터<br>자동 개선까지, 한 번에."       # /ai-detector
+KC_DESC_HUM = "파일 업로드 한 번으로 AI 작성률 검사부터 자동 문장 개선까지. 원문의 핵심 내용을 유지하고 <b>기존 파일 형식 그대로</b> 결과물을 받아보세요."
+KC_DESC_DET = "파일 업로드 한 번으로 AI 작성률을 무료로 확인하세요. 복잡한 수정 과정 없이 자동으로 문서를 개선하고, <b>기존 파일 형식 그대로</b> 받아보세요."
+KC_PAGE = {
+    "hum": {"S1": "파일 업로드", "F2": "다양한 문서 형식 지원", "BADGE": "무료 정밀 검사",
+            "AUTO_T": "원문의 의미는 그대로,<br><em>문서 전체를 자동으로 개선하세요.</em>",
+            "AUTO_D": "정밀한 AI 문장 패턴 분석부터 자동 개선까지. 원문의 핵심 내용과 파일 형식을 유지한 결과물을 제공합니다.",
+            "txt": {"done": "AI 작성률 정밀 분석이 완료되었습니다.", "go": "지금 문서 개선하기", "view": "상세 결과 보기", "again": "새 문서 검사"}},
+    "det": {"S1": "AI 작성률 정밀 분석", "F2": "HWP · DOCX · PDF · TXT", "BADGE": "",   # 검사 칸 이름표는 그대로(회원가입 없이 · 무료)
+            "AUTO_T": "원문의 가치는 그대로,<br><em>문서의 완성도는 더 높게.</em>",
+            "AUTO_D": "정밀한 AI 문장 분석부터 자동 개선까지, 원문의 핵심 내용과 파일 형식을 유지한 결과물을 제공합니다.",
+            "txt": {"unfit": "문장 개선 권장", "done": "AI 작성률 정밀 분석 완료", "go": "자동 문서 개선 시작하기", "view": "상세 결과 보기", "again": "새 문서 검사"}},
+}
+# 문서 종류(대표 20:54 '학술 전용 서비스처럼 보임 → 분야와 목적에 관계없이'): (그림, 이름, 아래 글)
+KC_DOC_MEGA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>'
+KC_DOC_PEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>'
+KC_DOCS = [("file", "교육·학습 문서", "과제 · 레포트 · 교육자료"), ("cap", "학술·연구 문서", "학위논문 · 학술지 · 연구보고서"),
+           ("brief", "기업·비즈니스 문서", "제안서 · 기획서 · 업무보고서"), ("user", "취업·입시 문서", "자기소개서 · 학업계획서"),
+           ("mega", "마케팅·홍보 문서", "블로그 · 광고 · 홍보 콘텐츠"), ("bank", "공공·행정 문서", "공문서 · 정책자료 · 지원사업"),
+           ("tool", "기술·전문 문서", "기술보고서 · 매뉴얼 · 프로젝트"), ("pen", "창작·일반 문서", "칼럼 · 에세이 · 원고"),
+           ("plus", "모든 한국어 문서", "생성형 AI 활용 문서 포함")]
 KC_CHIP_HUM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>AI 작성률 낮추기 · 휴머나이징'
 # 서비스 이용 질문(휴머나이저 쪽 첫 묶음). 뒤 묶음(AI 작성률 · 휴머나이징 15개)은 예전 글에서 상담 · 전담 에디터 문장만 고침
 KC_HUM_FAQ_A = list(KC_FAQ)   # 2026.11.30 19:1x 두 쪽을 합치며 10개 모두(예전 휴머나이저 쪽은 7개)
@@ -564,7 +585,9 @@ KC_HUM_PATCH = [
     # 급한 까닭 · 문서 종류: 상담 단추 → 검사 칸으로
     ('<div class="cch-center"><a class="cch-btn cch-btn--white" href="https://skcdesk.channel.io/home" target="_blank" rel="noopener"><span>AI 작성률 개선하기</span>',
      '<div class="cch-center"><a class="cch-btn cch-btn--white" href="#kcCheck"><span>무료로 검사하기</span>'),
-    ('<em>문서 종류 제한 없이</em> 맡기세요</h2>', '<em>문서 종류 제한 없이</em></h2>'),
+    ('<span class="cch-eb">DOCUMENTS</span>', '<span class="cch-eb">SUPPORTED DOCUMENTS</span>'),
+    ('<h2 class="cch-h2">과제부터 사업계획서까지,<br><em>문서 종류 제한 없이</em> 맡기세요</h2>', '<h2 class="cch-h2">AI로 작성된 모든 한국어 문서,<br><em>분야와 목적에 관계없이.</em></h2>'),
+    ('<p class="cch-sub">문서의 의미는 그대로 유지하면서, AI 작성률 리스크는 개선합니다.</p>', '<p class="cch-sub">한국어에 특화된 AI 작성률 분석 및 자동 개선 기술로 다양한 유형의 문서를 지원합니다.</p>'),
     ('<div class="cch-band__txt"><b>AI 작성률, 지금 바로 개선하세요</b><span>전담 에디터 검토 · 의미 보존 원칙 · 문서 종류 제한 없음</span></div>',
      '<div class="cch-band__txt"><b>파일만 올리면 바로 시작해요</b><span>한글 · 워드 · PDF · 텍스트 · 문서 1건 {{PRICE}}</span></div>'),
     ('<a class="cch-btn cch-btn--white" href="https://skcdesk.channel.io/home" target="_blank" rel="noopener"><span>개선 서비스 신청하기</span>',
@@ -623,8 +646,14 @@ def kc_pages(tool, det_link="/ai-detector"):
     won = kc_won()
     ld = lambda items: json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}, ensure_ascii=False)
 
-    def fill(h, chip, title, desc):
-        for k, v in (("{{CHIP}}", chip), ("{{TITLE}}", title), ("{{DESC}}", desc), ("{{TOOL}}", tool), ("{{PRICE}}", won)):
+    def fill(h, chip, title, desc, pg=None):
+        pg = pg or {}
+        t = tool
+        if pg.get("BADGE"):
+            assert t.count('<span class="kc-tool__tag">회원가입 없이 · 무료</span>') == 1
+            t = t.replace('<span class="kc-tool__tag">회원가입 없이 · 무료</span>', '<span class="kc-tool__tag">%s</span>' % pg["BADGE"])
+        for k, v in (("{{CHIP}}", chip), ("{{TITLE}}", title), ("{{DESC}}", desc), ("{{TOOL}}", t), ("{{PRICE}}", won),
+                     ("{{S1}}", pg.get("S1", "")), ("{{F2}}", pg.get("F2", "")), ("{{AUTO_T}}", pg.get("AUTO_T", "")), ("{{AUTO_D}}", pg.get("AUTO_D", ""))):
             h = h.replace(k, v)
         return h
 
@@ -647,13 +676,21 @@ def kc_pages(tool, det_link="/ai-detector"):
     assert body.count('data-tab="a">서비스 이용<span>6</span>') == 1
     body = body.replace('data-tab="a">서비스 이용<span>6</span>', 'data-tab="a">서비스 이용<span>%d</span>' % len(KC_HUM_FAQ_A))
     body = body.replace("{{PRICE}}", won)
+    # 문서 종류 아홉 칸을 새 이름으로(그림은 예전 칸 것을 다시 쓰고, 마케팅 · 창작은 새 그림)
+    ul = re.search(r'<ul class="cch-doclist">\n(.*?)      </ul>', body, flags=re.S)
+    ics = re.findall(r'<span class="cch-doc__ic">(<svg.*?</svg>)</span>', ul.group(1), flags=re.S)
+    assert len(ics) == 9, len(ics)
+    IC = dict(zip(("file", "cap", "book", "user", "flask", "bank", "tool", "brief", "plus"), ics), mega=KC_DOC_MEGA, pen=KC_DOC_PEN)
+    items = "".join('        <li class="cch-doc%s"><span class="cch-doc__ic">%s</span><div><b>%s</b><small>%s</small></div><em>%02d</em></li>\n'
+                    % (" cch-doc--all" if i == len(KC_DOCS) - 1 else "", IC[ic], _kc_esc(t), _kc_esc(d), i + 1) for i, (ic, t, d) in enumerate(KC_DOCS))
+    body = body[:ul.start(1)] + items + body[ul.end(1):]
     for bad in ("전담 에디터", "맞춤 견적", "1:1 채팅 상담", "1:1 상담"):
         assert bad not in body, bad
     why2, docs2, guide2, faq2, fin2 = body.split(SEP)
-    plain = lambda k: fill(blocks[k], "", "", "")
-    rest = '\n<div class="cch">\n' + plain("next") + plain("auto") + plain("read") + why2 + "\n" + docs2 + "\n" + guide2 + "\n" + plain("trust") + faq2 + "\n" + fin2 + "</div>\n"
-    hum = fill(blocks["hero"], KC_CHIP_ONE, KC_TITLE_HUM, KC_DESC_ONE) + rest
-    det = fill(blocks["hero"], KC_CHIP_ONE, KC_TITLE_DET, KC_DESC_ONE) + rest
+    plain = lambda k, pg=None: fill(blocks[k], "", "", "", pg)
+    rest = lambda pg: ('\n<div class="cch">\n' + plain("next") + plain("auto", pg) + plain("read") + why2 + "\n" + docs2 + "\n" + guide2 + "\n" + plain("trust") + faq2 + "\n" + fin2 + "</div>\n")
+    hum = fill(blocks["hero"], KC_CHIP_ONE, KC_TITLE_HUM, KC_DESC_HUM, KC_PAGE["hum"]) + rest(KC_PAGE["hum"])
+    det = fill(blocks["hero"], KC_CHIP_ONE, KC_TITLE_DET, KC_DESC_DET, KC_PAGE["det"]) + rest(KC_PAGE["det"])
     for h in (hum, det):
         assert "{{" not in h, re.findall(r"\{\{\w+\}\}", h)
     # 구조화 데이터: 보이는 질문 그대로
@@ -683,13 +720,13 @@ def build_kc_demo():
     page_css = minify(base + "\n" + importantize(rd("kc", "kc.css") + "\n" + rd("kc", "page.css")))
     shell_css = minify(rd("kc", "shell.css"))
     tool = compact_html(rd("kc", "tool.html"))
-    cfg = json.dumps({"api": KC_API, "demo": True, "chatUrl": "https://skcdesk.channel.io/home", "humanizer": "../ai-humanizer/", "price": KC_PRICE, "buy": ""}, ensure_ascii=False)
+    cfg_of = lambda key: json.dumps({"api": KC_API, "demo": True, "chatUrl": "https://skcdesk.channel.io/home", "humanizer": "../ai-humanizer/", "price": KC_PRICE, "buy": "", "txt": KC_PAGE[key]["txt"]}, ensure_ascii=False)
     shell = rd("kc", "shell.html")
     det, hum, det_ld, hum_ld, tail_js, n_q = kc_pages(tool, "../ai-detector/")
 
     def page(title, body, cur, tail=""):
         h = shell
-        for k, v in (("{{TITLE}}", title), ("{{SHELL_CSS}}", shell_css), ("{{PAGE_CSS}}", page_css), ("{{BODY}}", body), ("{{CFG}}", cfg), ("{{V}}", ver),
+        for k, v in (("{{TITLE}}", title), ("{{SHELL_CSS}}", shell_css), ("{{PAGE_CSS}}", page_css), ("{{BODY}}", body), ("{{CFG}}", cfg_of(cur)), ("{{V}}", ver),
                      ("{{CHAT}}", KC_CHAT_BOOT), ("{{TAIL}}", tail), ("{{CUR_DET}}", ' aria-current="page"' if cur == "det" else ""), ("{{CUR_HUM}}", ' aria-current="page"' if cur == "hum" else "")):
             h = h.replace(k, v)
         return h
@@ -730,21 +767,21 @@ def build_kc_prod():
     base = drop_rules(importantize(dcss[:dcss.index("/* 2026.11.26 아래 차별점 칸")] + "\n" + rd("humanizer.css")), DET_ONLY)
     raw_css = base + "\n" + importantize(rd("kc", "kc.css") + "\n" + rd("kc", "page.css"))
     tool = compact_html(rd("kc", "tool.html"))
-    cfg = json.dumps({"api": KC_API, "demo": False, "chatUrl": "https://skcdesk.channel.io/home", "humanizer": "/ai-humanizer", "root": KC_CDN, "textin": KC_CDN + "assets/textin.js?v=" + tver,
-                      "price": KC_PRICE, "buy": KC_BUY}, ensure_ascii=False)
-    cfg_el = '<div hidden data-kc-cfg="%s"></div>' % H.escape(cfg, quote=True)
+    cfg_of = lambda key: json.dumps({"api": KC_API, "demo": False, "chatUrl": "https://skcdesk.channel.io/home", "humanizer": "/ai-humanizer", "root": KC_CDN, "textin": KC_CDN + "assets/textin.js?v=" + tver,
+                                     "price": KC_PRICE, "buy": KC_BUY, "txt": KC_PAGE[key]["txt"]}, ensure_ascii=False)
+    cfg_el_of = lambda key: '<div hidden data-kc-cfg="%s"></div>' % H.escape(cfg_of(key), quote=True)
     script = '<script src="%sassets/%s?v=%s"></script>' % (KC_CDN, KC_JS, ver)
     hide = ",".join(KC_DET_HIDE) + "{display:none !important}"
     det, hum, det_ld, hum_ld, tail_js, n_q = kc_pages(tool)
 
     det_html = compact_html(det)
     det_css = minify(prune_unused(raw_css, html_classes(det_html), js + det_html))   # 쪽에 없는 class 규칙은 뺌
-    det_code = '%s\n<style>\n%s\n%s\n</style>\n%s%s\n%s\n%s' % (FONT_LINK, det_css, hide, cfg_el, det_html, tail_js, script)   # 2026.11.30 19:1x 통합 판: 구조화 데이터는 /ai-humanizer 에만
+    det_code = '%s\n<style>\n%s\n%s\n</style>\n%s%s\n%s\n%s' % (FONT_LINK, det_css, hide, cfg_el_of("det"), det_html, tail_js, script)   # 2026.11.30 19:1x 통합 판: 구조화 데이터는 /ai-humanizer 에만
     open(os.path.join(DIST, "kc_ai-detector_widget.html"), "w", encoding="utf-8").write(det_code)
 
     hum_html = compact_html(hum)
     hum_css = minify(prune_unused(raw_css, html_classes(hum_html), js + hum_html))
-    hum_code = '%s\n<style>\n%s\n</style>\n%s%s<script type="application/ld+json">%s</script>\n%s\n%s' % (FONT_LINK, hum_css, cfg_el, hum_html, hum_ld, tail_js, script)
+    hum_code = '%s\n<style>\n%s\n</style>\n%s%s<script type="application/ld+json">%s</script>\n%s\n%s' % (FONT_LINK, hum_css, cfg_el_of("hum"), hum_html, hum_ld, tail_js, script)
     open(os.path.join(DIST, "kc_ai-humanizer_widget.html"), "w", encoding="utf-8").write(hum_code)
     open(os.path.join(DIST, "preview_kc_detector.html"), "w", encoding="utf-8").write(page_preview("kc ai-detector preview", det_code))
     open(os.path.join(DIST, "preview_kc_humanizer.html"), "w", encoding="utf-8").write(page_preview("kc ai-humanizer preview", hum_code))

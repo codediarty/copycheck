@@ -8,7 +8,8 @@
      창을 닫았거나 가상계좌로 나중에 입금하면 '결제 완료 안내' 메일의 단추(?kcpaid=…&k=…)로 같은 화면에 돌아옴
    - 파일은 이 브라우저 안에서 글만 꺼내고(AMTextIn, 카피체크와 같은 textin.js) 같은 형식으로 다시 만듦. 검사한 글 · 파일은 결제하고 돌아올 때까지 이 브라우저에만 둠
      (localStorage kc_job · IndexedDB kc_db). 서버에는 검사 · 개선할 글과 메일로 보낼 결과 파일만 가고 저장하지 않음
-   설정: window.KC_CFG 또는 쪽 안의 <div hidden data-kc-cfg="{…}">: { api, demo, chatUrl, humanizer, root, textin, price, buy }
+   설정: window.KC_CFG 또는 쪽 안의 <div hidden data-kc-cfg="{…}">: { api, demo, chatUrl, humanizer, root, textin, price, buy, txt }
+         txt(2026.11.30 21시, 쪽마다 다른 검사 칸 결과 글): { unfit: 부적합 대신 보일 이름, done: 안내 줄, go: 큰 단추, view · again: 작은 단추 }. 없으면 예전 글
          price: 보이는 값(원) · buy: 결제로 가는 주소(상품 쪽 건너뛰기 표시 kc=1 포함). 값을 바꿀 때는 아임웹 상품 값과 price 만 바꾸면 됨 */
 (function () {
   'use strict';
@@ -488,10 +489,11 @@
       if (body) body.hidden = true;
       if (!doneEl) return;
       doneEl.hidden = false;
-      doneEl.innerHTML = '<span class="kc-pill is-' + bk(M.band.key) + '">' + esc(M.band.ko) + '</span><span class="kc-done__v is-' + bk(M.band.key) + '" style="color:var(--kcb)">' + M.rate + '<small>%</small></span>' +
-        '<p>AI 작성률 검사를 마쳤어요.</p>' +
-        '<div class="kc-done__row">' + (M.band.key !== 'short' ? '<button type="button" class="kc-btn2 kc-btn2--g" data-kc-pay="done">' + ico('bolt') + '지금 AI 작성률 낮추기</button>' : '') +
-        '<button type="button" class="kc-btn2 kc-btn2--w" data-kc-view>' + ico('down') + '결과 보기</button><button type="button" class="kc-btn2 kc-btn2--w" data-kc-new>' + ico('redo') + '다른 글</button></div>';
+      var X = CFG.txt || {}, tx = function (k, d) { return esc(X[k] || d); };
+      doneEl.innerHTML = '<span class="kc-pill is-' + bk(M.band.key) + '">' + (M.band.key === 'unfit' && X.unfit ? esc(X.unfit) : esc(M.band.ko)) + '</span><span class="kc-done__v is-' + bk(M.band.key) + '" style="color:var(--kcb)">' + M.rate + '<small>%</small></span>' +
+        '<p>' + tx('done', 'AI 작성률 검사를 마쳤어요.') + '</p>' +
+        '<div class="kc-done__row">' + (M.band.key !== 'short' ? '<button type="button" class="kc-btn2 kc-btn2--g" data-kc-pay="done">' + ico('bolt') + tx('go', '지금 AI 작성률 낮추기') + '</button>' : '') +
+        '<button type="button" class="kc-btn2 kc-btn2--w" data-kc-view>' + ico('down') + tx('view', '결과 보기') + '</button><button type="button" class="kc-btn2 kc-btn2--w" data-kc-new>' + ico('redo') + tx('again', '다른 글') + '</button></div>';
     }
 
     /* 진행 화면 */
