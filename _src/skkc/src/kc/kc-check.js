@@ -10,7 +10,9 @@
      (localStorage kc_job · IndexedDB kc_db). 서버에는 검사 · 개선할 글과 메일로 보낼 결과 파일만 가고 저장하지 않음
    설정: window.KC_CFG 또는 쪽 안의 <div hidden data-kc-cfg="{…}">: { api, demo, chatUrl, humanizer, root, textin, price, buy, txt }
          txt(2026.11.30 21시, 쪽마다 다른 검사 칸 결과 글): { unfit: 부적합 대신 보일 이름, done: 안내 줄, go: 큰 단추, view · again: 작은 단추 }. 없으면 예전 글
-         price: 보이는 값(원) · buy: 결제로 가는 주소(상품 쪽 건너뛰기 표시 kc=1 포함). 값을 바꿀 때는 아임웹 상품 값과 price 만 바꾸면 됨 */
+         price: 보이는 값(원) · buy: 결제로 가는 주소(상품 쪽 건너뛰기 표시 kc=1 포함). 값을 바꿀 때는 아임웹 상품 값과 price 만 바꾸면 됨
+   2026.12.01 08:39 대표: 검사 칸 오른쪽 위 이름표('무료 정밀 검사')가 결과가 나온 뒤에도 그대로라 헷갈림 → 처음 화면에서 '무료 정밀 검사'는 빼고,
+     결과(또는 개선 완료)가 나오면 그 자리를 '새 문서 검사' 단추로 바꿈(누르면 처음 화면). 자동 개선 중에는 '자동 진행'. tagSet() */
 (function () {
   'use strict';
   var CFG = window.KC_CFG || {};
@@ -440,6 +442,8 @@
     var fileEl = $('[data-kc-file]', tool), busyEl = $('[data-kc-busy]', tool), errEl = $('[data-kc-err]', tool), runEl = $('[data-kc-run]', tool), doneEl = $('[data-kc-done]', tool), body = $('[data-kc-body]', tool);
     var resBox = document.getElementById(tool.getAttribute('data-kc-res') || 'kcRes');
     var busy = false, src = null;
+    tagCss(); tagSet(tool, 'idle');
+    tool.addEventListener('keydown', function (e) { var n = e.target && e.target.closest ? e.target.closest('.kc-tool__tag[data-kc-new]') : null; if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); reset(); } });
     function err(m) { if (!errEl) return; errEl.textContent = m || ''; errEl.hidden = !m; }
     function count() {
       var n = canon(ta.value).length;
@@ -480,7 +484,7 @@
       ST.res = null; ST.text = ''; ST.src = null; src = null; ST.name = ''; ta.value = ''; chip(); err(''); jobDrop();
       var fn0 = lget('kc_fin'); if (fn0 && !fn0.hide) { fn0.hide = 1; lset('kc_fin', fn0); }
       if (doneEl) doneEl.hidden = true; if (body) body.hidden = false;
-      var fl = $('[data-kc-flow]', tool); if (fl) fl.hidden = true; flowHead(false);
+      var fl = $('[data-kc-flow]', tool); if (fl) fl.hidden = true; flowHead(false); tagSet(tool, 'idle');
       if (resBox) { resBox.hidden = true; resBox.innerHTML = ''; }
       skq(false);
       count(); setTimeout(function () { try { ta.focus(); } catch (e) { /* 그대로 */ } }, 60);
@@ -488,7 +492,7 @@
     function doneCard(M) {
       if (body) body.hidden = true;
       if (!doneEl) return;
-      doneEl.hidden = false;
+      doneEl.hidden = false; tagSet(tool, 'new');
       var X = CFG.txt || {}, tx = function (k, d) { return esc(X[k] || d); };
       doneEl.innerHTML = '<span class="kc-pill is-' + bk(M.band.key) + '">' + (M.band.key === 'unfit' && X.unfit ? esc(X.unfit) : esc(M.band.ko)) + '</span><span class="kc-done__v is-' + bk(M.band.key) + '" style="color:var(--kcb)">' + M.rate + '<small>%</small></span>' +
         '<p>' + tx('done', 'AI 작성률 검사를 마쳤어요.') + '</p>' +
@@ -584,9 +588,29 @@
   }
   function flowHead(on) {
     var T = F.T, b = T && T.tool ? $('.kc-tool__bar', T.tool) : null; if (!b) return;
-    var l = $('.kc-tool__live', b), g = $('.kc-tool__tag', b);
-    if (on) { if (!F.head) F.head = [l ? l.innerHTML : '', g ? g.textContent : '']; if (l) l.innerHTML = '<i></i>AI 작성률 자동 개선'; if (g) g.textContent = '자동 진행'; }
-    else if (F.head) { if (l) l.innerHTML = F.head[0]; if (g) g.textContent = F.head[1]; F.head = null; }
+    var l = $('.kc-tool__live', b);
+    if (on) { if (!F.head) F.head = [l ? l.innerHTML : '']; if (l) l.innerHTML = '<i></i>AI 작성률 자동 개선'; tagSet(T.tool, 'flow'); }
+    else if (F.head) { if (l) l.innerHTML = F.head[0]; F.head = null; tagSet(T.tool, T.doneEl && !T.doneEl.hidden ? 'new' : 'idle'); }
+  }
+  /* 검사 칸 오른쪽 위 이름표: idle 처음 화면(쪽 이름표, '무료 정밀 검사'면 숨김) · new 결과가 나온 뒤 '새 문서 검사' 단추 · flow 자동 개선 중 '자동 진행' */
+  function tagCss() {
+    if (document.getElementById('kc-tag-css')) return;
+    var s = document.createElement('style'); s.id = 'kc-tag-css';
+    s.textContent = 'html body .kc .kc-tool__bar .kc-tool__tag.is-new{display:inline-flex!important;align-items:center!important;gap:5px!important;cursor:pointer!important;user-select:none!important;transition:background-color .15s!important}' +
+      'html body .kc .kc-tool__bar .kc-tool__tag.is-new:hover{background:#d6f0e3!important}' +
+      'html body .kc .kc-tool__bar .kc-tool__tag.is-new:focus-visible{outline:2px solid #0b7a4b!important;outline-offset:2px!important}' +
+      'html body .kc .kc-tool__bar .kc-tool__tag.is-new svg{display:block!important;width:13px!important;height:13px!important;flex:none!important}';
+    (document.head || document.documentElement).appendChild(s);
+  }
+  function tagSet(tool, mode) {
+    var g = tool ? $('.kc-tool__bar .kc-tool__tag', tool) : null; if (!g) return;
+    if (!g.hasAttribute('data-kc-tag0')) g.setAttribute('data-kc-tag0', g.textContent || '');
+    var t0 = g.getAttribute('data-kc-tag0');
+    g.classList.remove('is-new'); g.removeAttribute('data-kc-new'); g.removeAttribute('role'); g.removeAttribute('tabindex');
+    g.style.removeProperty('display');
+    if (mode === 'new') { g.classList.add('is-new'); g.setAttribute('data-kc-new', ''); g.setAttribute('role', 'button'); g.setAttribute('tabindex', '0'); g.innerHTML = ico('redo') + '새 문서 검사'; }
+    else if (mode === 'flow') g.textContent = '자동 진행';
+    else { g.textContent = t0; if (!t0 || t0 === '무료 정밀 검사') g.style.setProperty('display', 'none', 'important'); }
   }
   function flowShow(step, title, note, part) {
     var T = F.T, d = flowEl(); flowHead(true);
@@ -855,7 +879,7 @@
     if (F.el) F.el.hidden = true; clearInterval(P.timer); P.timer = 0; flowHead(false); skq(false);
     if (T.body) T.body.hidden = true;
     var a = typeof fin.after === 'number' ? fin.after : null, b = typeof fin.before === 'number' ? fin.before : null, key = a == null ? 'n' : a >= J.UNFIT_RATE ? 'u' : a >= J.RISK_RATE ? 'r' : 's';
-    if (T.doneEl) { T.doneEl.hidden = false; T.doneEl.innerHTML = '<span class="kc-pill is-s">개선 완료</span>' + (a != null ? '<span class="kc-done__v is-' + key + '" style="color:var(--kcb)">' + a + '<small>%</small></span>' : '') + '<p>문서 개선이 끝났어요.</p><div class="kc-done__row"><button type="button" class="kc-btn2 kc-btn2--g" data-kc-dl>' + ico('dl') + '파일 내려받기</button><button type="button" class="kc-btn2 kc-btn2--w" data-kc-new>' + ico('redo') + '다른 글 검사</button></div>'; }
+    if (T.doneEl) { T.doneEl.hidden = false; T.doneEl.innerHTML = '<span class="kc-pill is-s">개선 완료</span>' + (a != null ? '<span class="kc-done__v is-' + key + '" style="color:var(--kcb)">' + a + '<small>%</small></span>' : '') + '<p>문서 개선이 끝났어요.</p><div class="kc-done__row"><button type="button" class="kc-btn2 kc-btn2--g" data-kc-dl>' + ico('dl') + '파일 내려받기</button><button type="button" class="kc-btn2 kc-btn2--w" data-kc-new>' + ico('redo') + '다른 글 검사</button></div>'; tagSet(T.tool, 'new'); }
     if (!box) return;
     box.innerHTML = '<div class="kc-res kc-fin"><div class="kc-fin__card kc-rise">' +
       '<span class="kc-eb">COMPLETE</span><h2>문서 개선이 끝났어요</h2>' +
