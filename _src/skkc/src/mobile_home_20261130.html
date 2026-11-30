@@ -33,7 +33,9 @@
     #sgkHeader .sgk-hd__hamburger span { width: 18px; height: 2px; border-radius: 2px; background: #1e293b; }
 
     /* 햄버거 메뉴(서랍) */
-    #sgkMobileMenu.sgk-hd__mobile { width: min(88vw, 360px); border-radius: 22px 0 0 22px; box-shadow: -18px 0 44px rgba(15, 23, 42, .20); overflow: hidden; }
+    /* 닫혀 있을 때 서랍 그림자가 화면 오른쪽 끝에 비치지 않게, 열렸을 때만 그림자 */
+    #sgkMobileMenu.sgk-hd__mobile { width: min(88vw, 360px); border-radius: 22px 0 0 22px; box-shadow: none; overflow: hidden; transition: transform .3s ease, box-shadow .3s ease; }
+    #sgkMobileMenu.sgk-hd__mobile.is-open { box-shadow: -18px 0 44px rgba(15, 23, 42, .20); }
     #sgkMobileMenu .sgk-hd__mobile-header { height: 68px; padding: 0 14px 0 18px; border-bottom: 1px solid #eef1f6; }
     #sgkMobileMenu .sgk-hd__mobile-header img { height: 30px; }
     #sgkMobileMenu .sgk-hd__mobile-close {
