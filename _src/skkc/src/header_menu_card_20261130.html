@@ -1,51 +1,59 @@
 <!-- 2026.11.30 21시 성균관컨설팅 위 메뉴 새 디자인(대표 21:08 '산학연 연구소부터 커뮤니티까지 몰려 있고 클릭하고 싶지 않게 생겼어, 메인에 어울리고 손이 가게')
   자리: 아임웹 SEO 공통 코드 세 번째 칸(머리 칸 #sgkHeader). [CSS] 는 머리 칸 첫 </style> 바로 뒤, [JS] 는 맨 끝 </script> 뒤에 덧붙임
   PC(901px 이상)만 바뀜. 휴대폰 메뉴는 그대로. 메뉴 항목 · 주소는 하나도 지우거나 바꾸지 않음
-  - 위 메뉴 글자: 둥근 알약 칸, 마우스를 올리면 옅은 파랑, 지금 보는 쪽 메뉴는 파란 글자와 밑줄 점
-  - 카피클린 옆 작은 '무료 검사' 표
+  - 위 메뉴: 다섯 메뉴를 옅은 알약 막대 하나로 묶음. 마우스를 올리거나 지금 보는 쪽이면 흰 알약 + 파란 글자(카피클린은 초록)
+  - 카피클린 위 작은 '무료 검사' 표
   - 펼침 메뉴: 머리글(분야 이름 · 한 줄 소개) + 항목마다 아이콘 · 한 줄 설명 · 화살표 카드. 항목이 다섯인 '컨설팅 의뢰'는 두 줄 칸, 카피클린은 초록
-  - 넓은 화면(1480px 이상)에는 마이페이지 왼쪽에 'AI 작성률 무료 검사' 단추
+  - 넓은 화면(1600px 이상)에는 마이페이지 왼쪽에 'AI 작성률 무료 검사' 단추
+  - 901~1199px(태블릿 가로 · 작은 창): 예전에는 마이페이지가 화면 밖으로 밀려 안 보였음. 글자 · 여백을 줄여 한 줄에 다 들어가게
   설명 글은 CSS 가 data-desc 로 보여 줘 링크 글자(검색용)는 예전 그대로
   되돌리기: 이 두 덩어리(style#sgk-menu-card-css · script#sgk-menu-card-js)만 지우고 저장 -->
 
 <!-- [CSS] -->
 <style id="sgk-menu-card-css">
-  /* ====== 위 메뉴 새 디자인 (2026.11.30 추가) ====== */
+  /* ====== 위 메뉴 새 디자인 (2026.11.30 추가) ======
+     PC(901px 이상)만. 메뉴 항목 · 주소는 그대로 두고 모양만 바꿈. 휴대폰 메뉴는 그대로 */
   .sgk-hd__cta, .sgk-hd__tag { display: none; }
   @media (min-width: 901px) {
-    #sgkHeader .sgk-hd__nav-list { gap: 4px; }
+    /* 다섯 메뉴를 옅은 알약 막대 하나로 묶음 */
+    #sgkHeader .sgk-hd__nav-list { position: relative; z-index: 0; gap: 2px; padding: 0 6px; }
+    #sgkHeader .sgk-hd__nav-list::before {
+      content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 50%; height: 56px; transform: translateY(-50%);
+      background: #f3f6fb; border: 1px solid #e4eaf3; border-radius: 999px;
+    }
     #sgkHeader .sgk-hd__nav-item { height: 110px; display: flex; align-items: center; }
     #sgkHeader .sgk-hd__nav-link {
-      position: relative; height: 46px; padding: 0 18px; border-radius: 999px;
-      font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: #1e293b;
-      transition: background .18s ease, color .18s ease;
+      height: 44px; padding: 0 18px; border-radius: 999px;
+      font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: #334155;
+      transition: background .18s ease, color .18s ease, box-shadow .18s ease;
     }
     #sgkHeader .sgk-hd__nav-item:hover > .sgk-hd__nav-link,
-    #sgkHeader .sgk-hd__nav-item.is-open > .sgk-hd__nav-link,
-    #sgkHeader .sgk-hd__nav-link:focus-visible { background: #eef4ff; color: #175df6; outline: none; }
-    #sgkHeader .sgk-hd__nav-item.is-current > .sgk-hd__nav-link { color: #175df6; }
-    #sgkHeader .sgk-hd__nav-item.is-current > .sgk-hd__nav-link::before {
-      content: ""; position: absolute; left: 50%; bottom: -9px; width: 5px; height: 5px; border-radius: 50%;
-      background: #175df6; transform: translateX(-50%);
+    #sgkHeader .sgk-hd__nav-item.is-open > .sgk-hd__nav-link {
+      background: #fff; color: #175df6;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 4px 12px -2px rgba(15, 23, 42, .12);
     }
+    #sgkHeader .sgk-hd__nav-item.is-current > .sgk-hd__nav-link { background: #fff; color: #175df6; box-shadow: inset 0 0 0 1px #d4e0fb; }
+    #sgkHeader .sgk-nav--green:hover > .sgk-hd__nav-link,
+    #sgkHeader .sgk-nav--green.is-open > .sgk-hd__nav-link,
+    #sgkHeader .sgk-nav--green.is-current > .sgk-hd__nav-link { color: #0a8f5a; }
+    #sgkHeader .sgk-nav--green.is-current > .sgk-hd__nav-link { box-shadow: inset 0 0 0 1px #c6e9d6; }
     #sgkHeader .sgk-hd__nav-link--has-sub::after {
-      width: 6px; height: 6px; margin-left: 8px; border-right-width: 1.8px; border-bottom-width: 1.8px;
-      border-color: #9aa6b8; opacity: .9;
+      width: 6px; height: 6px; margin-left: 8px; border-right-width: 1.8px; border-bottom-width: 1.8px; border-color: #9aa6b8;
     }
     #sgkHeader .sgk-hd__nav-item:hover .sgk-hd__nav-link--has-sub::after,
     #sgkHeader .sgk-hd__nav-item.is-open .sgk-hd__nav-link--has-sub::after { border-color: currentColor; transform: translateY(2px) rotate(-135deg); }
 
     /* 카피클린 '무료 검사' 표 */
     #sgkHeader .sgk-hd__tag {
-      display: block; position: absolute; top: 19px; left: 50%; transform: translateX(-50%);
-      padding: 3px 7px 3px; border-radius: 999px; background: #0a8f5a; color: #fff;
+      display: block; position: absolute; top: 14px; right: 2px; z-index: 1;
+      padding: 3px 7px; border-radius: 999px; background: #0a8f5a; color: #fff;
       font-size: 10.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; pointer-events: none;
       box-shadow: 0 3px 8px -2px rgba(10, 143, 90, .45);
     }
 
     /* 펼침 메뉴 카드 */
     #sgkHeader .sgk-hd__dropdown {
-      top: calc(100% - 20px); min-width: 0; width: 372px; padding: 10px;
+      top: calc(100% - 22px); min-width: 0; width: 372px; padding: 10px;
       background: #fff; border: 1px solid #e3e9f2; border-radius: 18px;
       box-shadow: 0 30px 60px -20px rgba(15, 23, 42, .30), 0 8px 20px -6px rgba(15, 23, 42, .10);
       transform: translateX(-50%) translateY(10px);
@@ -106,16 +114,38 @@
     #sgkHeader .sgk-dd--green a.is-key .sgk-dd__ic { background: #0a8f5a; color: #fff; }
     #sgkHeader .sgk-dd--green a.is-key .sgk-dd__go { opacity: 1; transform: none; }
     #sgkHeader .sgk-dd--green a.is-current { background: #f1faf5; }
-
-    /* 넓은 화면: 마이페이지 왼쪽 무료 검사 단추 */
-    #sgkHeader .sgk-hd__actions { gap: 10px; }
   }
+
+  /* 1200~1365px: 예전처럼 메뉴 여백만 조금 좁게 */
   @media (min-width: 1200px) and (max-width: 1365px) {
     #sgkHeader .sgk-hd__nav-link { padding: 0 14px; }
   }
-  @media (min-width: 1480px) {
-    #sgkHeader .sgk-hd__nav-list { gap: 8px; }
+
+  /* 901~1199px(태블릿 가로 · 작은 창): 한 줄에 다 들어가게 글자 · 여백을 줄임 */
+  @media (min-width: 901px) and (max-width: 1199px) {
+    #sgkHeader .sgk-hd__inner { gap: 16px; }
+    #sgkHeader .sgk-hd__badge { font-size: 13px; padding: 6px 11px; gap: 5px; }
+    #sgkHeader .sgk-hd__badge svg { width: 14px; height: 14px; }
+    #sgkHeader .sgk-hd__nav-list { gap: 0; padding: 0 4px; }
+    #sgkHeader .sgk-hd__nav-list::before { height: 50px; }
+    #sgkHeader .sgk-hd__nav-link { height: 40px; padding: 0 11px; font-size: 15px; }
+    #sgkHeader .sgk-hd__nav-link--has-sub::after { width: 5px; height: 5px; margin-left: 5px; }
+    #sgkHeader .sgk-hd__mypage-btn { padding: 9px 15px; font-size: 13.5px; }
+    #sgkHeader .sgk-hd__tag { top: 17px; right: -2px; }
+    /* 맨 오른쪽 메뉴(커뮤니티)는 펼침 메뉴를 오른쪽에 맞춰 화면 밖으로 안 나가게 */
+    #sgkHeader .sgk-hd__nav-item:last-child > .sgk-hd__dropdown { left: auto; right: -4px; transform: translateY(10px); }
+    #sgkHeader .sgk-hd__nav-item:last-child:hover > .sgk-hd__dropdown,
+    #sgkHeader .sgk-hd__nav-item:last-child.is-open > .sgk-hd__dropdown { transform: none; }
+    #sgkHeader .sgk-hd__nav-item:last-child > .sgk-hd__dropdown::before { left: auto; right: 38px; transform: rotate(45deg); }
+  }
+  @media (min-width: 901px) and (max-width: 999px) {
+    #sgkHeader .sgk-hd__nav-link--has-sub::after { display: none; }
+  }
+
+  /* 넓은 화면: 메뉴 여백을 넓히고, 마이페이지 왼쪽에 무료 검사 단추 */
+  @media (min-width: 1600px) {
     #sgkHeader .sgk-hd__nav-link { padding: 0 20px; }
+    #sgkHeader .sgk-hd__actions { gap: 10px; }
     #sgkHeader .sgk-hd__cta,
     #sgkHeader .sgk-hd__cta:link,
     #sgkHeader .sgk-hd__cta:visited {
@@ -126,7 +156,7 @@
     #sgkHeader .sgk-hd__cta:hover { background: #0a8f5a; color: #fff; box-shadow: 0 6px 16px -4px rgba(10, 143, 90, .45); }
     #sgkHeader .sgk-hd__cta svg { width: 16px; height: 16px; }
   }
-  @media (min-width: 1680px) {
+  @media (min-width: 1800px) {
     #sgkHeader .sgk-hd__nav-link { padding: 0 24px; }
   }
 </style>
@@ -166,25 +196,25 @@
     '/thesis-writing': ['컨설팅 분야', '논문부터 연구 · 산업 · 공공까지 분야별 지원'],
     '/expert-matching': ['컨설팅 의뢰', '전공 박사 전문가에게 바로 맡기세요'],
     '/ai-detector': ['카피클린', 'AI 작성률 무료 검사부터 자동 개선까지', 'green'],
-    '/academic-info': ['커뮤니티', '학술 소식과 이용 후기를 모았어요']
+    '/academic-info': ['커뮤니티', '학술 자료와 이용 후기를 모았어요']
   };
   /* 항목 아이콘 · 한 줄 설명(항목 주소 기준) */
   var ITEM = {
-    '/researchers': ['cap', '분야별 박사 연구진을 소개해요'],
-    '/degree-thesis': ['ucheck', '검증을 통과한 박사 전문가 네트워크'],
-    '/ai-ethics': ['shield', 'AI 윤리 기준과 공식 인증 안내'],
+    '/researchers': ['cap', '800여 개 전공 박사급 연구진 소개'],
+    '/degree-thesis': ['ucheck', '검증을 통과한 전공 박사 선별 기준'],
+    '/ai-ethics': ['shield', 'AI 윤리 기준과 위원 참여 안내'],
     '/thesis-writing': ['book', '논문 · 과제 · 보고서 · 데이터 분석'],
     '/ai-similarity': ['scan', 'AI 유사도 · 표절률 점검과 개선'],
-    '/rnd-consulting': ['flask', '연구계획서 · 통계 분석 · R&D 지원'],
-    '/expert-matching': ['users', '내 분야 박사 전문가를 연결해 드려요'],
+    '/rnd-consulting': ['flask', '연구계획서 · 통계 분석 · R&D 과제'],
+    '/expert-matching': ['users', '내 전공에 맞는 박사급 전문가 연결'],
     '/pricing': ['card', '안전결제로 바로 시작해요'],
     '/gov-rnd': ['bank', '과제 기획부터 평가 대응까지'],
-    '/industry-cooperation': ['brief', '산학협력 · 기업 R&D 전략'],
-    '/thesis-consulting': ['pen', '논문 수정 · 교정 컨설팅'],
+    '/industry-cooperation': ['brief', 'R&D 기획 · AI 도입 · 기술사업화'],
+    '/thesis-consulting': ['pen', '작성 · 수정 · 교정 · 통계까지 전 과정'],
     '/ai-humanizer': ['spark', '파일만 올리면 무료 검사, 자동 개선까지'],
     '/copyclean-pricing': ['filecheck', '필요한 개선 서비스를 바로 신청해요'],
     '/copyclean-inquiry': ['org', '기관 환경에 맞춘 구축 · 도입 상담'],
-    '/academic-info': ['news', '논문 · 연구에 도움 되는 학술 소식'],
+    '/academic-info': ['news', '논문 작성에 도움 되는 학술 자료'],
     '/reviews': ['star', '실제 이용자 후기를 확인하세요']
   };
   var here = (location.pathname || '/').replace(/\/+$/, '') || '/';
@@ -200,7 +230,7 @@
       li.setAttribute('role', 'presentation');
       li.innerHTML = '<b>' + esc(h[0]) + '</b><span>' + esc(h[1]) + '</span>';
       dd.insertBefore(li, dd.firstChild);
-      if (h[2]) dd.classList.add('sgk-dd--' + h[2]);
+      if (h[2]) { dd.classList.add('sgk-dd--' + h[2]); item.classList.add('sgk-nav--' + h[2]); }
     }
     var n = 0;
     dd.querySelectorAll('a[href]').forEach(function (a) {
@@ -220,9 +250,9 @@
       item.appendChild(tag);
     }
   });
-  /* 넓은 화면: 마이페이지 왼쪽 무료 검사 단추 */
+  /* 넓은 화면: 마이페이지 왼쪽 무료 검사 단추(검사 쪽에서는 안 붙임) */
   var act = hd.querySelector('.sgk-hd__actions'), my = act && act.querySelector('.sgk-hd__mypage-btn');
-  if (act && my && !act.querySelector('.sgk-hd__cta')) {
+  if (act && my && !act.querySelector('.sgk-hd__cta') && here !== '/ai-humanizer' && here !== '/ai-detector') {
     var c = document.createElement('a');
     c.className = 'sgk-hd__cta';
     c.href = '/ai-humanizer';
