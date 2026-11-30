@@ -24,9 +24,9 @@ async function setFile(input, url, name, type) {
   input.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
   return b.size;
 }
-const TIERS = { 1: ['4천 자', 'A4 약 3쪽', 14900], 2: ['1만 자', 'A4 약 8쪽', 19900], 3: ['2.5만 자', 'A4 약 20쪽', 29900], 4: ['5만 자', 'A4 약 40쪽', 49900], 5: ['10만 자', 'A4 약 80쪽', 79900], 6: ['20만 자', 'A4 약 160쪽', 119000] };
+const TIERS = { 1: ['4천 자', 'A4 약 3쪽', 14900, '1~3분'], 2: ['1만 자', 'A4 약 8쪽', 19900, '1~3분'], 3: ['2.5만 자', 'A4 약 20쪽', 29900, '2~4분'], 4: ['5만 자', 'A4 약 40쪽', 49900, '3~6분'], 5: ['10만 자', 'A4 약 80쪽', 79900, '5~10분'], 6: ['20만 자', 'A4 약 160쪽', 119000, '10~20분'] };
 const TR = TIERS[A]; if (!TR) return { A, err: 'tier' };
-const CAP = TR[0], PG = TR[1], PRICE = TR[2];
+const CAP = TR[0], PG = TR[1], PRICE = TR[2], MIN = TR[3];
 const NAME = '[카피클린] AI 작성률 자동 개선 · ' + CAP + '까지';
 const SUM = '<p>카피클린에서 검사한 문서의 AI 작성률을 자동으로 낮춰, 올린 것과 같은 형식의 파일로 드리는 상품입니다. 문서 1건 · ' + CAP + '까지 · 한 번 더 낮추기 1회 포함.</p>';
 const TD = 'width:46px;padding:14px 0;vertical-align:top;font-size:15px;font-weight:800;color:#0b7a4b;';
@@ -39,7 +39,7 @@ const DETAIL = '<div style="max-width:760px;margin:0 auto;font-family:\'Pretenda
  + '<p style="margin:30px 0 4px;font-size:17px;font-weight:800;color:#0f172a;">진행 순서</p><table style="width:100%;border-collapse:collapse;"><tbody>'
  + row('01', '무료 검사', '카피클린에서 문서를 올려 AI 작성률을 먼저 확인해요.')
  + row('02', '결제', '검사한 문서의 분량에 맞는 상품이 자동으로 골라져요.')
- + row('03', '자동 개선', '결제가 끝나면 결제한 창에서 바로 시작돼요. 보통 1~3분 걸려요.')
+ + row('03', '자동 개선', '결제가 끝나면 결제한 창에서 바로 시작돼요. 이 분량은 보통 ' + MIN + ' 걸려요.')
  + row('04', '파일 받기', '같은 형식의 파일을 화면에서 내려받고, 주문서에 적은 이메일로도 받아요.', true)
  + '</tbody></table>'
  + '<div style="margin:28px 0 0;padding:18px 20px;border-radius:14px;background:#ecfdf5;border:1px solid #c8eedb;"><p style="margin:0;font-size:15px;color:#064e3b;"><strong>아직 검사 전이라면</strong> 먼저 <a href="https://skkc.co.kr/ai-detector" style="color:#0b7a4b;font-weight:700;">AI 작성률 무료 검사</a>부터 해 주세요. 검사한 문서에 맞는 상품으로 바로 이어져요.</p></div>'
