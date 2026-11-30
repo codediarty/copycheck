@@ -5,7 +5,7 @@
   자리: 아임웹 SEO 공통 코드 세 번째 칸(머리 칸). 위 메뉴 새 디자인 style#sgk-menu-card-css 바로 뒤에 덧붙임
   PC(901px 이상)는 하나도 바뀌지 않음. 원래 코드는 지우지 않고 덮어씀
   - 머리글(900px 이하): 배지 두 개는 상자 없이 아이콘 + 글자 한 줄(가운데 얇은 세로선), 메뉴 단추는 얇은 테두리
-  - 햄버거 메뉴: 묶음마다 얇은 선, 아래 메뉴는 한 줄 이름만(15px, 22:1x 설명 줄 뺌). 그림 · 색 상자 없음
+  - 햄버거 메뉴: 묶음마다 얇은 선, 아래 메뉴는 한 줄 이름만(15px, 22:1x 설명 줄 뺌). 그림 없음. 주요 메뉴(전문가 매칭 파랑 · AI 작성률 검사·개선 초록)만 옅은 바탕 + 굵은 색 글자 + 화살표
   - 첫 화면 큰 배너(768px 이하, 코드 위젯 #w2026070849b8d69f75e4c): 글자를 한 단계씩 줄여 정돈(제목 22px · 설명 13.5/12.5px · 단추 15.5px),
     큰 숫자 01 · 02 와 점 무늬 숨김, 맨 위 작은 이름(01 박사 전문가 컨설팅 · 02 카피클린 AI 검사, 상자 없이 글자만),
     안쪽 카드는 상자 없이 아이콘 + 두 줄 글자, 단추는 가로 꽉 차게(높이 50px)
@@ -60,6 +60,10 @@
     #sgkMobileMenu .sgk-hd__mobile-sub a:active { background: #f1f5f9; }
     #sgkMobileMenu .sgk-hd__mobile-sub a.is-current { color: #175df6; font-weight: 600; background: #f5f7fb; }
     #sgkMobileMenu .sgk-m--green .sgk-hd__mobile-sub a.is-current { color: #0a7a4d; }
+    /* 주요 메뉴 강조(PC 와 같게): 전문가 매칭 파랑 · AI 작성률 검사·개선 초록 */
+    #sgkMobileMenu .sgk-hd__mobile-sub a.is-key { display: flex; align-items: center; justify-content: space-between; color: #175df6; font-weight: 700; background: #eff4ff; }
+    #sgkMobileMenu .sgk-hd__mobile-sub a.is-key::after { content: "→"; font-size: 14px; font-weight: 600; }
+    #sgkMobileMenu .sgk-m--green .sgk-hd__mobile-sub a.is-key { color: #0a8f5a; background: #ebf8f1; }
 
     /* 아래 빠른 메뉴: 화면 맨 아래에 붙임(뒤로 글이 비치지 않게), 높이 · 글자 줄임 */
     html .skq {
