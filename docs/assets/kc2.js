@@ -311,12 +311,21 @@
     }, 1600);
     var dock = $('[data-kc-dock]', box), cta = $('.kc-cta__go', box), raf = 0;   /* 휴대폰: 결과를 보는 동안 결제 단추가 화면에 없으면 아래 고정 줄 */
     function dockPaint() {
-      raf = 0; if (!dock || box.hidden || !dock.isConnected) return;
+      raf = 0; if (!dock) return;
+      if (box.hidden || !dock.isConnected) { skq(false); return; }
       var vh = window.innerHeight, r = box.getBoundingClientRect(), c2 = cta ? cta.getBoundingClientRect() : null;
       var ctaIn = c2 && c2.top < vh && c2.bottom > 0;
       dock.classList.toggle('is-on', r.top < vh * 0.5 && r.bottom > vh * 0.4 && !ctaIn);
+      /* 사이트의 휴대폰 아래 빠른 메뉴(.skq)가 결제 줄을 덮지 않게: 결제 줄이 보이는 동안만 빠른 메뉴를 잠깐 숨김 */
+      if (skq(dock.classList.contains('is-on') && getComputedStyle(dock).display !== 'none')) dock.style.paddingRight = '14px';
     }
     if (dock) { window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(dockPaint); }, { passive: true }); setTimeout(dockPaint, 700); }
+  }
+
+  function skq(hide) {
+    var q = document.querySelectorAll('.skq');
+    for (var i = 0; i < q.length; i++) { if (hide) q[i].style.setProperty('display', 'none', 'important'); else q[i].style.removeProperty('display'); }
+    return q.length > 0;
   }
 
   /* ---------- 검사한 문서 보관(결제하고 돌아올 때까지 이 브라우저에만) ---------- */
@@ -472,6 +481,7 @@
       if (doneEl) doneEl.hidden = true; if (body) body.hidden = false;
       var fl = $('[data-kc-flow]', tool); if (fl) fl.hidden = true; flowHead(false);
       if (resBox) { resBox.hidden = true; resBox.innerHTML = ''; }
+      skq(false);
       count(); setTimeout(function () { try { ta.focus(); } catch (e) { /* 그대로 */ } }, 60);
     }
     function doneCard(M) {
@@ -840,7 +850,7 @@
   }
   function finShow(fin, again) {
     var T = F.T, box = T.resBox, EXT = { hwp: '한글', hwpx: '한글', docx: '워드', pdf: 'PDF', txt: '텍스트', md: '텍스트' };
-    if (F.el) F.el.hidden = true; clearInterval(P.timer); P.timer = 0; flowHead(false);
+    if (F.el) F.el.hidden = true; clearInterval(P.timer); P.timer = 0; flowHead(false); skq(false);
     if (T.body) T.body.hidden = true;
     var a = typeof fin.after === 'number' ? fin.after : null, b = typeof fin.before === 'number' ? fin.before : null, key = a == null ? 'n' : a >= J.UNFIT_RATE ? 'u' : a >= J.RISK_RATE ? 'r' : 's';
     if (T.doneEl) { T.doneEl.hidden = false; T.doneEl.innerHTML = '<span class="kc-pill is-s">개선 완료</span>' + (a != null ? '<span class="kc-done__v is-' + key + '" style="color:var(--kcb)">' + a + '<small>%</small></span>' : '') + '<p>문서 개선이 끝났어요.</p><div class="kc-done__row"><button type="button" class="kc-btn2 kc-btn2--g" data-kc-dl>' + ico('dl') + '파일 내려받기</button><button type="button" class="kc-btn2 kc-btn2--w" data-kc-new>' + ico('redo') + '다른 글 검사</button></div>'; }
