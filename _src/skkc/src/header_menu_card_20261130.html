@@ -226,7 +226,8 @@
     '/reviews': ['star', '실제 이용자 후기를 확인하세요']
   };
   var here = (location.pathname || '/').replace(/\/+$/, '') || '/';
-  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  /* 아임웹이 저장할 때 &amp; 같은 글자를 풀어 버려서, 이름표를 조각으로 나눠 씀 */
+  var A = '&', esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': A + 'amp;', '<': A + 'lt;', '>': A + 'gt;', '"': A + 'quot;' }[c]; }); };
   hd.querySelectorAll('.sgk-hd__nav-item').forEach(function (item) {
     var top = item.querySelector('.sgk-hd__nav-link'), dd = item.querySelector('.sgk-hd__dropdown');
     if (!top || !dd || dd.getAttribute('data-card')) return;
