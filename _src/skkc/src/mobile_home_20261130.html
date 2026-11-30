@@ -12,6 +12,8 @@
     → 두 칸이 첫 화면(머리글 아래)에서 아래 빠른 메뉴에 가리지 않고 다 보이게(390px 폭 · 네이버 앱 기준 높이 약 690px)
   - 아래 빠른 메뉴(.skq, 900px 이하): 화면 맨 아래에 붙임(떠 있으면 뒤로 글이 비쳐 잘려 보였음), 높이를 줄이고 글자 11px
   - 첫 화면 아래 구역: 구역 제목 28 · 24px → 22px(첫 화면 제목과 같게), 4단계 카드 제목 18 → 16px, 맨 아래 신청 칸 글 18 → 17px · 단추 13 → 14px
+  - 카피클린 화면(/ai-humanizer · /ai-detector) 휴대폰(640px 이하): 머리 칩 한 줄 · 제목 24px · 글 칸 120px 로 줄여 검사 칸 · 파일 올리기 · 검사 단추가 첫 화면에 보이게,
+    설명 문단은 검사 칸 아래로(글 칸을 display: contents 로 풀어 순서만 바꿈)
   되돌리기: style#sgk-mobile-css 만 지우고 저장 -->
 
 <!-- [CSS] -->
@@ -139,5 +141,22 @@
     #w2026070846cb663079398 .skk-step-title { font-size: 16px !important; }
     #w202607084dc7d0c4908b5 .skk-cta-text { font-size: 17px !important; line-height: 1.5 !important; }
     #w202607086a0a8252e6765 a.btn { font-size: 14px !important; padding: 12px 16px !important; }
+  }
+  /* 카피클린 화면(/ai-humanizer · /ai-detector, 22:2x 대표 '휴대폰에서 카피클린을 눌러도 스크롤해야 파일 올리기가 보임, 설명 문단은 밑으로')
+     휴대폰(640px 이하)에서 검사 칸 · 파일 올리기 · 검사 단추가 첫 화면에 보이게. 설명 문단('파일 업로드 한 번으로 … 받아보세요.')은 검사 칸 아래로.
+     글 칸(.ccd-copy)을 display: contents 로 풀어 제목 · 검사 칸 · 설명 순서를 바꿈(글자 · 내용은 그대로) */
+  @media (max-width: 640px) {
+    html body .ccd .kcp-hero.ccd-hero { padding-top: 18px !important; }
+    html body .ccd .kcp-hero .ccd-inner { gap: 0 !important; }
+    html body .ccd .kcp-hero .ccd-copy { display: contents !important; }
+    html body .ccd .kcp-hero .ccd-chips { order: 1; gap: 6px !important; margin-bottom: 12px !important; }
+    html body .ccd .kcp-hero .ccd-chip { gap: 6px !important; padding: 6px 10px 6px 8px !important; font-size: 12px !important; }
+    html body .ccd .kcp-hero .ccd-chip svg { width: 13px !important; height: 13px !important; }
+    html body .ccd .kcp-hero .ccd-title { order: 2; font-size: 24px !important; line-height: 1.3 !important; margin-bottom: 16px !important; }
+    html body .ccd .kcp-hero .kcp-tool { order: 3; }
+    html body .ccd .kcp-hero .ccd-desc { order: 4; margin: 18px 0 0 !important; font-size: 14.5px !important; line-height: 1.7 !important; }
+    html body .ccd .kcp-hero .kcp-steps,
+    html body .ccd .kcp-hero .ccd-trust { order: 5; }
+    html body .kcp-tool .kc .kc-in__ta { height: 120px !important; }
   }
 </style>
