@@ -552,9 +552,14 @@ def kc_won():
 
 
 KC_CHIP_DET = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>AI 작성률 무료 검사'
+# 2026.11.30 19:11 대표: 'AI 사용 여부 확인' · 'AI 유사도 개선' 두 메뉴를 'AI 작성률 무료 검사·개선' 하나로. 두 쪽 모두 같은 칩 · 같은 구성
+KC_CHIP_ONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>AI 작성률 무료 검사·개선'
+KC_DESC_ONE = "파일만 올리면 바로 검사해요. 높게 나오면 결제 한 번으로 자동 개선해, <b>같은 형식의 파일</b>로 드려요."
+KC_TITLE_HUM = "<em>AI 작성률</em>, 무료로 검사하고<br>바로 낮추세요"          # /ai-humanizer(메뉴가 가리키는 쪽)
+KC_TITLE_DET = "제출 전, <em>AI 작성률</em>을<br>무료로 검사하고 바로 낮추세요"   # /ai-detector(같은 구성, 제목만 조금 다르게: 두 주소가 검색에서 서로 겹치지 않게)
 KC_CHIP_HUM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>AI 작성률 낮추기 · 휴머나이징'
 # 서비스 이용 질문(휴머나이저 쪽 첫 묶음). 뒤 묶음(AI 작성률 · 휴머나이징 15개)은 예전 글에서 상담 · 전담 에디터 문장만 고침
-KC_HUM_FAQ_A = KC_FAQ[1:7] + [KC_FAQ[9]]
+KC_HUM_FAQ_A = list(KC_FAQ)   # 2026.11.30 19:1x 두 쪽을 합치며 10개 모두(예전 휴머나이저 쪽은 7개)
 KC_HUM_PATCH = [
     # 급한 까닭 · 문서 종류: 상담 단추 → 검사 칸으로
     ('<div class="cch-center"><a class="cch-btn cch-btn--white" href="https://skcdesk.channel.io/home" target="_blank" rel="noopener"><span>AI 작성률 개선하기</span>',
@@ -588,7 +593,7 @@ KC_HUM_PATCH = [
      '서비스 이용 방법과 AI 작성률 · 휴머나이징에 대해 많이 묻는 질문을 모았습니다.</p>'),
     ('직접 하기 어렵거나 시간이 부족하다면 전담 에디터에게 맡겨 뜻은 그대로 두고 문장만 다듬을 수 있습니다.', '시간이 부족하다면 카피클린 자동 개선으로 문서를 통째로 다듬을 수 있습니다.'),
     ('카피클린은 전담 에디터가 문서를 직접 다듬고 개선 뒤 AI 작성률을 다시 확인해 전달합니다.', '카피클린은 무료 검사 뒤 문서를 자동으로 개선하고, 개선 전후 AI 작성률을 함께 보여 줍니다.'),
-    ('<a href="/ai-detector">카피클린 AI 사용 여부 확인</a>으로 문장별 AI 작성률과 표절률을 함께 받아 볼 수 있습니다.', '<a href="/ai-detector">카피클린 AI 작성률 무료 검사</a>로 AI 작성률과 판정을 바로 확인할 수 있습니다.'),
+    ('<a href="/ai-detector">카피클린 AI 사용 여부 확인</a>으로 문장별 AI 작성률과 표절률을 함께 받아 볼 수 있습니다.', '<a href="#kcCheck">카피클린 AI 작성률 무료 검사</a>로 AI 작성률과 판정을 바로 확인할 수 있습니다.'),
     ('네. 카피클린은 전담 에디터가 한국어 문서를 직접 다듬습니다. 우리말의 문장 짜임과 높임 표현, 전공 용어를 살려 어색한 번역투 없이 자연스럽게 고칩니다.',
      '네. 카피클린 자동 개선은 한국어 문서에 맞춘 엔진으로 문장을 다듬습니다. 숫자 · 인용 · 고유명사는 받은 뒤 원문과 한 번 대조해 주세요.'),
     ('문서 분량, AI 작성률이 높게 나온 구간, 희망 마감일에 따라 달라집니다. 1:1 채팅 상담으로 문서를 보내 주시면 맞춤 비용과 예상 일정을 먼저 안내드리고, 확인하신 뒤에 진행합니다.',
@@ -607,26 +612,21 @@ KC_HUM_PATCH = [
 
 
 def kc_pages(tool, det_link="/ai-detector"):
-    """2026.11.30 자동 개선 판 두 쪽의 HTML(누르기 전). 돌려줌 (det_html, hum_html, det_faq_ld, hum_faq_ld)
-    /ai-detector = kc/detector.html 그대로. /ai-humanizer = 같은 덩어리(첫 화면 · 순서 · 자동 개선 · 읽는 법 · 믿는 까닭) + 예전 쪽의 급한 까닭 · 문서 종류 · 가이드 · 질문(상담 문장만 고침)"""
+    """2026.11.30 19:1x 통합 판('AI 작성률 무료 검사·개선'): 두 쪽이 같은 구성. 돌려줌 (det_html, hum_html, det_faq_ld, hum_faq_ld, tail_js, n_q)
+    순서: 첫 화면(검사 칸) → 진행 4단계 → 실제 예시 → 결과 읽는 법 → 지금 필요한 까닭 → 문서 종류 → 가이드 → 믿는 까닭 → 자주 묻는 질문 → 마지막 권유
+    두 쪽의 차이는 H1 한 줄뿐(검색에서 서로 겹치지 않게). 자주 묻는 질문 구조화 데이터는 /ai-humanizer 에만(같은 질문을 두 쪽에 표시하지 않게, det_faq_ld 는 빈 글)"""
     rd = lambda *p: open(os.path.join(SRC, *p), encoding="utf-8").read()
     src = rd("kc", "detector.html")
     blocks = dict(re.findall(r"<!--KC:(\w+)-->(.*?)<!--/KC:\1-->", src, flags=re.S))
     for k in ("hero", "next", "auto", "read", "trust", "final"):
         assert k in blocks, k
     won = kc_won()
-    qa = lambda items: "".join('<details class="kcp-q"%s><summary><i>Q</i>%s</summary><div class="kcp-a">%s</div></details>' % (" open" if i == 0 else "", _kc_esc(q), _kc_esc(a)) for i, (q, a) in enumerate(items))
     ld = lambda items: json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}, ensure_ascii=False)
 
     def fill(h, chip, title, desc):
         for k, v in (("{{CHIP}}", chip), ("{{TITLE}}", title), ("{{DESC}}", desc), ("{{TOOL}}", tool), ("{{PRICE}}", won)):
             h = h.replace(k, v)
         return h
-
-    det = re.sub(r"<!--/?KC:\w+-->\n?", "", src)
-    det = fill(det, KC_CHIP_DET, "제출 전, 내 문서의<br><em>AI 작성률</em>을 무료로 확인하세요",
-               "파일을 올리면 바로 검사해요. 높게 나왔다면 결제 즉시 자동으로 낮춰, <b>같은 형식의 파일</b>로 드려요.").replace("{{FAQ}}", qa(KC_FAQ))
-    assert "{{" not in det, re.findall(r"\{\{\w+\}\}", det)
 
     old = rd("humanizer.html")
     sec = lambda cls: re.search(r'  <section class="cch-sec %s"[^>]*>.*?</section>\n' % re.escape(cls), old, flags=re.S).group(0)
@@ -651,10 +651,11 @@ def kc_pages(tool, det_link="/ai-detector"):
         assert bad not in body, bad
     why2, docs2, guide2, faq2, fin2 = body.split(SEP)
     plain = lambda k: fill(blocks[k], "", "", "")
-    hero = fill(blocks["hero"], KC_CHIP_HUM, "파일만 올리면,<br><em>AI 작성률</em>을 자동으로 낮춰 드려요",
-                "무료로 검사하고, 결제하면 몇 분 안에 <b>같은 형식의 파일</b>로 받아요. AI 작성률 낮추기 · 휴머나이징을 상담 없이 바로.")
-    hum = hero + '\n<div class="cch">\n' + plain("next") + plain("auto") + why2 + "\n" + docs2 + "\n" + plain("read") + guide2 + "\n" + plain("trust") + faq2 + "\n" + fin2 + "</div>\n"
-    assert "{{" not in hum, re.findall(r"\{\{\w+\}\}", hum)
+    rest = '\n<div class="cch">\n' + plain("next") + plain("auto") + plain("read") + why2 + "\n" + docs2 + "\n" + guide2 + "\n" + plain("trust") + faq2 + "\n" + fin2 + "</div>\n"
+    hum = fill(blocks["hero"], KC_CHIP_ONE, KC_TITLE_HUM, KC_DESC_ONE) + rest
+    det = fill(blocks["hero"], KC_CHIP_ONE, KC_TITLE_DET, KC_DESC_ONE) + rest
+    for h in (hum, det):
+        assert "{{" not in h, re.findall(r"\{\{\w+\}\}", h)
     # 구조화 데이터: 보이는 질문 그대로
     pairs = re.findall(r'<details class="cch-qa"[^>]*><summary><span class="q">Q</span>(.*?)<span class="pm" aria-hidden="true"></span></summary><p>(.*?)</p></details>', hum, flags=re.S)
     import html as H
@@ -662,7 +663,8 @@ def kc_pages(tool, det_link="/ai-detector"):
     hum_ld = ld([(strip(q), strip(a)) for q, a in pairs])
     if det_link != "/ai-detector":
         hum = hum.replace('href="/ai-detector"', 'href="%s"' % det_link)
-    return det, hum, ld(KC_FAQ), hum_ld, tail_js[0], len(pairs)
+        det = det.replace('href="/ai-detector"', 'href="%s"' % det_link)
+    return det, hum, "", hum_ld, tail_js[0], len(pairs)
 
 
 def build_kc_demo():
@@ -692,9 +694,9 @@ def build_kc_demo():
             h = h.replace(k, v)
         return h
 
-    det_page = page("[데모] AI 작성률 무료 검사 · 자동 개선 | 카피클린 · 성균관컨설팅", compact_html(det), "det", '<script type="application/ld+json">%s</script>' % det_ld)
+    det_page = page("[데모] AI 작성률 무료 검사·개선 | 카피클린 · 성균관컨설팅", compact_html(det), "det", tail_js)
     open(os.path.join(docs, "ai-detector", "index.html"), "w", encoding="utf-8", newline="").write(det_page)
-    hum_page = page("[데모] AI 작성률 낮추기 · 자동 휴머나이징 | 카피클린 · 성균관컨설팅", compact_html(hum), "hum", '<script type="application/ld+json">%s</script>\n%s' % (hum_ld, tail_js))
+    hum_page = page("[데모] AI 작성률 무료 검사·개선 | 카피클린 · 성균관컨설팅", compact_html(hum), "hum", '<script type="application/ld+json">%s</script>\n%s' % (hum_ld, tail_js))
     open(os.path.join(docs, "ai-humanizer", "index.html"), "w", encoding="utf-8", newline="").write(hum_page)
     idx = ('<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">'
            '<title>카피클린 데모</title><meta http-equiv="refresh" content="0; url=ai-detector/"></head><body><a href="ai-detector/">/ai-detector 데모</a> · <a href="ai-humanizer/">/ai-humanizer 데모</a></body></html>')
@@ -737,7 +739,7 @@ def build_kc_prod():
 
     det_html = compact_html(det)
     det_css = minify(prune_unused(raw_css, html_classes(det_html), js + det_html))   # 쪽에 없는 class 규칙은 뺌
-    det_code = '%s\n<style>\n%s\n%s\n</style>\n%s%s<script type="application/ld+json">%s</script>%s' % (FONT_LINK, det_css, hide, cfg_el, det_html, det_ld, script)
+    det_code = '%s\n<style>\n%s\n%s\n</style>\n%s%s\n%s\n%s' % (FONT_LINK, det_css, hide, cfg_el, det_html, tail_js, script)   # 2026.11.30 19:1x 통합 판: 구조화 데이터는 /ai-humanizer 에만
     open(os.path.join(DIST, "kc_ai-detector_widget.html"), "w", encoding="utf-8").write(det_code)
 
     hum_html = compact_html(hum)
