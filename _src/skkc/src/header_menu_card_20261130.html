@@ -1,0 +1,233 @@
+<!-- 2026.11.30 21시 성균관컨설팅 위 메뉴 새 디자인(대표 21:08 '산학연 연구소부터 커뮤니티까지 몰려 있고 클릭하고 싶지 않게 생겼어, 메인에 어울리고 손이 가게')
+  자리: 아임웹 SEO 공통 코드 세 번째 칸(머리 칸 #sgkHeader). [CSS] 는 머리 칸 첫 </style> 바로 뒤, [JS] 는 맨 끝 </script> 뒤에 덧붙임
+  PC(901px 이상)만 바뀜. 휴대폰 메뉴는 그대로. 메뉴 항목 · 주소는 하나도 지우거나 바꾸지 않음
+  - 위 메뉴 글자: 둥근 알약 칸, 마우스를 올리면 옅은 파랑, 지금 보는 쪽 메뉴는 파란 글자와 밑줄 점
+  - 카피클린 옆 작은 '무료 검사' 표
+  - 펼침 메뉴: 머리글(분야 이름 · 한 줄 소개) + 항목마다 아이콘 · 한 줄 설명 · 화살표 카드. 항목이 다섯인 '컨설팅 의뢰'는 두 줄 칸, 카피클린은 초록
+  - 넓은 화면(1480px 이상)에는 마이페이지 왼쪽에 'AI 작성률 무료 검사' 단추
+  설명 글은 CSS 가 data-desc 로 보여 줘 링크 글자(검색용)는 예전 그대로
+  되돌리기: 이 두 덩어리(style#sgk-menu-card-css · script#sgk-menu-card-js)만 지우고 저장 -->
+
+<!-- [CSS] -->
+<style id="sgk-menu-card-css">
+  /* ====== 위 메뉴 새 디자인 (2026.11.30 추가) ====== */
+  .sgk-hd__cta, .sgk-hd__tag { display: none; }
+  @media (min-width: 901px) {
+    #sgkHeader .sgk-hd__nav-list { gap: 4px; }
+    #sgkHeader .sgk-hd__nav-item { height: 110px; display: flex; align-items: center; }
+    #sgkHeader .sgk-hd__nav-link {
+      position: relative; height: 46px; padding: 0 18px; border-radius: 999px;
+      font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: #1e293b;
+      transition: background .18s ease, color .18s ease;
+    }
+    #sgkHeader .sgk-hd__nav-item:hover > .sgk-hd__nav-link,
+    #sgkHeader .sgk-hd__nav-item.is-open > .sgk-hd__nav-link,
+    #sgkHeader .sgk-hd__nav-link:focus-visible { background: #eef4ff; color: #175df6; outline: none; }
+    #sgkHeader .sgk-hd__nav-item.is-current > .sgk-hd__nav-link { color: #175df6; }
+    #sgkHeader .sgk-hd__nav-item.is-current > .sgk-hd__nav-link::before {
+      content: ""; position: absolute; left: 50%; bottom: -9px; width: 5px; height: 5px; border-radius: 50%;
+      background: #175df6; transform: translateX(-50%);
+    }
+    #sgkHeader .sgk-hd__nav-link--has-sub::after {
+      width: 6px; height: 6px; margin-left: 8px; border-right-width: 1.8px; border-bottom-width: 1.8px;
+      border-color: #9aa6b8; opacity: .9;
+    }
+    #sgkHeader .sgk-hd__nav-item:hover .sgk-hd__nav-link--has-sub::after,
+    #sgkHeader .sgk-hd__nav-item.is-open .sgk-hd__nav-link--has-sub::after { border-color: currentColor; transform: translateY(2px) rotate(-135deg); }
+
+    /* 카피클린 '무료 검사' 표 */
+    #sgkHeader .sgk-hd__tag {
+      display: block; position: absolute; top: 19px; left: 50%; transform: translateX(-50%);
+      padding: 3px 7px 3px; border-radius: 999px; background: #0a8f5a; color: #fff;
+      font-size: 10.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; pointer-events: none;
+      box-shadow: 0 3px 8px -2px rgba(10, 143, 90, .45);
+    }
+
+    /* 펼침 메뉴 카드 */
+    #sgkHeader .sgk-hd__dropdown {
+      top: calc(100% - 20px); min-width: 0; width: 372px; padding: 10px;
+      background: #fff; border: 1px solid #e3e9f2; border-radius: 18px;
+      box-shadow: 0 30px 60px -20px rgba(15, 23, 42, .30), 0 8px 20px -6px rgba(15, 23, 42, .10);
+      transform: translateX(-50%) translateY(10px);
+      transition: opacity .16s ease, transform .16s ease, visibility .16s;
+    }
+    #sgkHeader .sgk-hd__dropdown::before {
+      content: ""; position: absolute; top: -7px; left: 50%; width: 13px; height: 13px; background: #fff;
+      border-left: 1px solid #e3e9f2; border-top: 1px solid #e3e9f2; border-radius: 3px 0 0 0;
+      transform: translateX(-50%) rotate(45deg);
+    }
+    #sgkHeader .sgk-hd__nav-item:hover > .sgk-hd__dropdown,
+    #sgkHeader .sgk-hd__nav-item.is-open > .sgk-hd__dropdown { transform: translateX(-50%) translateY(0); }
+    #sgkHeader .sgk-dd__head {
+      position: relative; padding: 14px 16px 13px; margin-bottom: 6px; border-radius: 13px;
+      background: linear-gradient(135deg, #eef4ff 0%, #f7f9fd 100%);
+    }
+    #sgkHeader .sgk-dd__head b { display: block; font-size: 15px; font-weight: 800; color: #0f172a; letter-spacing: -0.01em; }
+    #sgkHeader .sgk-dd__head span { display: block; margin-top: 4px; font-size: 13px; font-weight: 500; color: #5b6b82; line-height: 1.45; }
+    #sgkHeader .sgk-hd__dropdown a {
+      display: flex; align-items: center; gap: 13px; padding: 10px 12px; border-radius: 13px;
+      font-size: 15.5px; font-weight: 700; color: #0f172a; white-space: normal; letter-spacing: -0.01em;
+    }
+    #sgkHeader .sgk-dd__ic {
+      flex: 0 0 40px; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+      background: #eef4ff; color: #175df6; transition: background .15s ease, color .15s ease;
+    }
+    #sgkHeader .sgk-dd__ic svg, #sgkHeader .sgk-dd__go, #sgkHeader .sgk-hd__cta svg {
+      fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
+    }
+    #sgkHeader .sgk-dd__ic svg { width: 20px; height: 20px; }
+    #sgkHeader .sgk-dd__t { display: block; min-width: 0; line-height: 1.35; }
+    #sgkHeader .sgk-dd__t::after {
+      content: attr(data-desc); display: block; margin-top: 3px;
+      font-size: 12.5px; font-weight: 500; color: #64748b; letter-spacing: 0;
+    }
+    #sgkHeader .sgk-dd__go {
+      flex: 0 0 16px; width: 16px; height: 16px; margin-left: auto; color: #175df6;
+      opacity: 0; transform: translateX(-4px); transition: opacity .15s ease, transform .15s ease;
+    }
+    #sgkHeader .sgk-hd__dropdown a:hover { background: #f4f7ff; color: #175df6; }
+    #sgkHeader .sgk-hd__dropdown a:hover .sgk-dd__ic { background: #175df6; color: #fff; }
+    #sgkHeader .sgk-hd__dropdown a:hover .sgk-dd__go { opacity: 1; transform: none; }
+    #sgkHeader .sgk-hd__dropdown a.is-current { background: #f4f7ff; }
+    #sgkHeader .sgk-hd__dropdown a.is-current .sgk-dd__ic { background: #175df6; color: #fff; }
+
+    /* 항목이 다섯인 칸: 두 줄 */
+    #sgkHeader .sgk-dd--wide { width: 600px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4px; }
+    #sgkHeader .sgk-dd--wide > .sgk-dd__head { grid-column: 1 / -1; }
+
+    /* 카피클린: 초록 */
+    #sgkHeader .sgk-dd--green .sgk-dd__head { background: linear-gradient(135deg, #e8f7ef 0%, #f6fbf8 100%); }
+    #sgkHeader .sgk-dd--green .sgk-dd__ic { background: #e8f7ef; color: #0a8f5a; }
+    #sgkHeader .sgk-dd--green a:hover { background: #f1faf5; color: #0a7a4d; }
+    #sgkHeader .sgk-dd--green a:hover .sgk-dd__ic,
+    #sgkHeader .sgk-dd--green a.is-current .sgk-dd__ic { background: #0a8f5a; color: #fff; }
+    #sgkHeader .sgk-dd--green .sgk-dd__go { color: #0a8f5a; }
+    #sgkHeader .sgk-dd--green a.is-key { background: #f1faf5; box-shadow: inset 0 0 0 1px #cdebdc; }
+    #sgkHeader .sgk-dd--green a.is-key .sgk-dd__ic { background: #0a8f5a; color: #fff; }
+    #sgkHeader .sgk-dd--green a.is-key .sgk-dd__go { opacity: 1; transform: none; }
+    #sgkHeader .sgk-dd--green a.is-current { background: #f1faf5; }
+
+    /* 넓은 화면: 마이페이지 왼쪽 무료 검사 단추 */
+    #sgkHeader .sgk-hd__actions { gap: 10px; }
+  }
+  @media (min-width: 1200px) and (max-width: 1365px) {
+    #sgkHeader .sgk-hd__nav-link { padding: 0 14px; }
+  }
+  @media (min-width: 1480px) {
+    #sgkHeader .sgk-hd__nav-list { gap: 8px; }
+    #sgkHeader .sgk-hd__nav-link { padding: 0 20px; }
+    #sgkHeader .sgk-hd__cta,
+    #sgkHeader .sgk-hd__cta:link,
+    #sgkHeader .sgk-hd__cta:visited {
+      display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 999px;
+      border: 1.5px solid #0a8f5a; background: #fff; color: #0a8f5a; text-decoration: none;
+      font-size: 14px; font-weight: 700; white-space: nowrap; transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+    }
+    #sgkHeader .sgk-hd__cta:hover { background: #0a8f5a; color: #fff; box-shadow: 0 6px 16px -4px rgba(10, 143, 90, .45); }
+    #sgkHeader .sgk-hd__cta svg { width: 16px; height: 16px; }
+  }
+  @media (min-width: 1680px) {
+    #sgkHeader .sgk-hd__nav-link { padding: 0 24px; }
+  }
+</style>
+
+<!-- [JS] -->
+<script id="sgk-menu-card-js">
+/* 2026.11.30 위 메뉴 카드(PC): 펼침 메뉴에 머리글 · 아이콘 · 한 줄 설명을 붙이고, 지금 보는 쪽 메뉴에 표시. 메뉴 항목 · 주소는 그대로 */
+(function () {
+  if (window.__SGK_MENU_CARD__) return;
+  window.__SGK_MENU_CARD__ = true;
+  var hd = document.getElementById('sgkHeader');
+  if (!hd) return;
+  var P = {
+    cap: '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+    ucheck: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+    book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+    scan: '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/>',
+    flask: '<path d="M9 3h6"/><path d="M10 3v6L4.5 18.5A1.5 1.5 0 0 0 5.8 21h12.4a1.5 1.5 0 0 0 1.3-2.5L14 9V3"/><path d="M7 15h10"/>',
+    users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/>',
+    bank: '<path d="M3 21h18"/><path d="M5 21V10"/><path d="M19 21V10"/><path d="M9 21V10"/><path d="M15 21V10"/><path d="M12 3 2 8h20z"/>',
+    brief: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/>',
+    pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+    spark: '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/>',
+    filecheck: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/>',
+    org: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
+    news: '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8z"/>',
+    star: '<path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>',
+    dot: '<circle cx="12" cy="12" r="3"/>',
+    arrow: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>'
+  };
+  var svg = function (k, cls) { return '<svg viewBox="0 0 24 24" aria-hidden="true"' + (cls ? ' class="' + cls + '"' : '') + '>' + (P[k] || P.dot) + '</svg>'; };
+  /* 펼침 메뉴 머리글(위 메뉴 주소 기준) */
+  var HEAD = {
+    '/researchers': ['산학연 연구소', '박사급 연구진이 함께하는 연구 · 자문 네트워크'],
+    '/thesis-writing': ['컨설팅 분야', '논문부터 연구 · 산업 · 공공까지 분야별 지원'],
+    '/expert-matching': ['컨설팅 의뢰', '전공 박사 전문가에게 바로 맡기세요'],
+    '/ai-detector': ['카피클린', 'AI 작성률 무료 검사부터 자동 개선까지', 'green'],
+    '/academic-info': ['커뮤니티', '학술 소식과 이용 후기를 모았어요']
+  };
+  /* 항목 아이콘 · 한 줄 설명(항목 주소 기준) */
+  var ITEM = {
+    '/researchers': ['cap', '분야별 박사 연구진을 소개해요'],
+    '/degree-thesis': ['ucheck', '검증을 통과한 박사 전문가 네트워크'],
+    '/ai-ethics': ['shield', 'AI 윤리 기준과 공식 인증 안내'],
+    '/thesis-writing': ['book', '논문 · 과제 · 보고서 · 데이터 분석'],
+    '/ai-similarity': ['scan', 'AI 유사도 · 표절률 점검과 개선'],
+    '/rnd-consulting': ['flask', '연구계획서 · 통계 분석 · R&D 지원'],
+    '/expert-matching': ['users', '내 분야 박사 전문가를 연결해 드려요'],
+    '/pricing': ['card', '안전결제로 바로 시작해요'],
+    '/gov-rnd': ['bank', '과제 기획부터 평가 대응까지'],
+    '/industry-cooperation': ['brief', '산학협력 · 기업 R&D 전략'],
+    '/thesis-consulting': ['pen', '논문 수정 · 교정 컨설팅'],
+    '/ai-humanizer': ['spark', '파일만 올리면 무료 검사, 자동 개선까지'],
+    '/copyclean-pricing': ['filecheck', '필요한 개선 서비스를 바로 신청해요'],
+    '/copyclean-inquiry': ['org', '기관 환경에 맞춘 구축 · 도입 상담'],
+    '/academic-info': ['news', '논문 · 연구에 도움 되는 학술 소식'],
+    '/reviews': ['star', '실제 이용자 후기를 확인하세요']
+  };
+  var here = (location.pathname || '/').replace(/\/+$/, '') || '/';
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  hd.querySelectorAll('.sgk-hd__nav-item').forEach(function (item) {
+    var top = item.querySelector('.sgk-hd__nav-link'), dd = item.querySelector('.sgk-hd__dropdown');
+    if (!top || !dd || dd.getAttribute('data-card')) return;
+    dd.setAttribute('data-card', '1');
+    var key = top.getAttribute('href'), h = HEAD[key];
+    if (h) {
+      var li = document.createElement('li');
+      li.className = 'sgk-dd__head';
+      li.setAttribute('role', 'presentation');
+      li.innerHTML = '<b>' + esc(h[0]) + '</b><span>' + esc(h[1]) + '</span>';
+      dd.insertBefore(li, dd.firstChild);
+      if (h[2]) dd.classList.add('sgk-dd--' + h[2]);
+    }
+    var n = 0;
+    dd.querySelectorAll('a[href]').forEach(function (a) {
+      var u = a.getAttribute('href'), d = ITEM[u], t = a.textContent.replace(/\s+/g, ' ').trim();
+      n++;
+      a.innerHTML = '<span class="sgk-dd__ic">' + svg(d ? d[0] : 'dot') + '</span><span class="sgk-dd__t"' + (d ? ' data-desc="' + esc(d[1]) + '"' : '') + '>' + esc(t) + '</span>' + svg('arrow', 'sgk-dd__go');
+      if (u === here) { a.classList.add('is-current'); item.classList.add('is-current'); }
+      if (key === '/ai-detector' && n === 1) a.classList.add('is-key');
+    });
+    if (n >= 5) dd.classList.add('sgk-dd--wide');
+    if (key === here) item.classList.add('is-current');
+    if (key === '/ai-detector' && !item.querySelector('.sgk-hd__tag')) {
+      var tag = document.createElement('span');
+      tag.className = 'sgk-hd__tag';
+      tag.setAttribute('aria-hidden', 'true');
+      tag.textContent = '무료 검사';
+      item.appendChild(tag);
+    }
+  });
+  /* 넓은 화면: 마이페이지 왼쪽 무료 검사 단추 */
+  var act = hd.querySelector('.sgk-hd__actions'), my = act && act.querySelector('.sgk-hd__mypage-btn');
+  if (act && my && !act.querySelector('.sgk-hd__cta')) {
+    var c = document.createElement('a');
+    c.className = 'sgk-hd__cta';
+    c.href = '/ai-humanizer';
+    c.innerHTML = svg('scan') + '<span>AI 작성률 무료 검사</span>';
+    act.insertBefore(c, my);
+  }
+})();
+</script>
