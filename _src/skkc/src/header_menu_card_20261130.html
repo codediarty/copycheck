@@ -5,7 +5,8 @@
   - 카피클린 위 작은 '무료 검사' 표
   - 펼침 메뉴: 머리글(분야 이름 · 한 줄 소개) + 항목마다 아이콘 · 한 줄 설명 · 화살표 카드. 항목이 다섯인 '컨설팅 의뢰'는 두 줄 칸, 카피클린은 초록
   - 넓은 화면(1600px 이상)에는 마이페이지 왼쪽에 'AI 작성률 무료 검사' 단추
-  - 901~1199px(태블릿 가로 · 작은 창): 예전에는 마이페이지가 화면 밖으로 밀려 안 보였음. 글자 · 여백을 줄여 한 줄에 다 들어가게
+  - 901~1199px(태블릿 가로 · 작은 창): 예전에는 1025~1199px 에서 마이페이지가 화면 밖으로 밀려 안 보였음. 글자 · 여백을 줄여 한 줄에 다 들어가게
+    (1024px 이하는 아임웹이 화면 전체를 0.85 배로 줄여 보여 줌. 그때는 위 메뉴 글자를 17px 로 두어 읽기 쉽게, 줄이지 않는 브라우저에서는 촘촘하게)
   설명 글은 CSS 가 data-desc 로 보여 줘 링크 글자(검색용)는 예전 그대로
   되돌리기: 이 두 덩어리(style#sgk-menu-card-css · script#sgk-menu-card-js)만 지우고 저장 -->
 
@@ -118,6 +119,7 @@
 
   /* 1200~1365px: 예전처럼 메뉴 여백만 조금 좁게 */
   @media (min-width: 1200px) and (max-width: 1365px) {
+    #sgkHeader .sgk-hd__nav-list { gap: 0; }
     #sgkHeader .sgk-hd__nav-link { padding: 0 14px; }
   }
 
@@ -127,19 +129,25 @@
     #sgkHeader .sgk-hd__badge { font-size: 13px; padding: 6px 11px; gap: 5px; }
     #sgkHeader .sgk-hd__badge svg { width: 14px; height: 14px; }
     #sgkHeader .sgk-hd__nav-list { gap: 0; padding: 0 4px; }
-    #sgkHeader .sgk-hd__nav-list::before { height: 50px; }
-    #sgkHeader .sgk-hd__nav-link { height: 40px; padding: 0 11px; font-size: 15px; }
-    #sgkHeader .sgk-hd__nav-link--has-sub::after { width: 5px; height: 5px; margin-left: 5px; }
+    #sgkHeader .sgk-hd__nav-list::before { height: 52px; }
+    #sgkHeader .sgk-hd__nav-link { height: 42px; padding: 0 12px; font-size: 16px; }
+    #sgkHeader .sgk-hd__nav-link--has-sub::after { width: 5px; height: 5px; margin-left: 6px; }
     #sgkHeader .sgk-hd__mypage-btn { padding: 9px 15px; font-size: 13.5px; }
-    #sgkHeader .sgk-hd__tag { top: 17px; right: -2px; }
+    #sgkHeader .sgk-hd__tag { top: 16px; right: -2px; }
     /* 맨 오른쪽 메뉴(커뮤니티)는 펼침 메뉴를 오른쪽에 맞춰 화면 밖으로 안 나가게 */
     #sgkHeader .sgk-hd__nav-item:last-child > .sgk-hd__dropdown { left: auto; right: -4px; transform: translateY(10px); }
     #sgkHeader .sgk-hd__nav-item:last-child:hover > .sgk-hd__dropdown,
     #sgkHeader .sgk-hd__nav-item:last-child.is-open > .sgk-hd__dropdown { transform: none; }
     #sgkHeader .sgk-hd__nav-item:last-child > .sgk-hd__dropdown::before { left: auto; right: 38px; transform: rotate(45deg); }
   }
+  /* 901~1024px: 아임웹이 화면 전체를 0.85 배로 줄여 보여 줌(.sgk-hd--z). 그때는 글자를 키워 읽기 쉽게, 줄이지 않는 브라우저에서는 더 촘촘하게 */
+  @media (min-width: 901px) and (max-width: 1024px) {
+    #sgkHeader .sgk-hd__nav-link { padding: 0 10px; font-size: 15px; }
+    #sgkHeader.sgk-hd--z .sgk-hd__nav-link { padding: 0 12px; font-size: 17px; }
+  }
   @media (min-width: 901px) and (max-width: 999px) {
     #sgkHeader .sgk-hd__nav-link--has-sub::after { display: none; }
+    #sgkHeader .sgk-hd__nav-link { padding: 0 9px; }
   }
 
   /* 넓은 화면: 메뉴 여백을 넓히고, 마이페이지 왼쪽에 무료 검사 단추 */
@@ -250,6 +258,14 @@
       item.appendChild(tag);
     }
   });
+  /* 아임웹이 1024px 이하에서 화면 전체를 줄여 보여 주는지(body zoom) 살펴 머리글에 표시 */
+  var zc = function () {
+    var z = parseFloat(window.getComputedStyle ? getComputedStyle(document.body || document.documentElement).zoom : 1) || 1;
+    hd.classList.toggle('sgk-hd--z', z < 0.99);
+  };
+  zc();
+  window.addEventListener('resize', zc);
+  window.addEventListener('load', zc);
   /* 넓은 화면: 마이페이지 왼쪽 무료 검사 단추(검사 쪽에서는 안 붙임) */
   var act = hd.querySelector('.sgk-hd__actions'), my = act && act.querySelector('.sgk-hd__mypage-btn');
   if (act && my && !act.querySelector('.sgk-hd__cta') && here !== '/ai-humanizer' && here !== '/ai-detector') {
