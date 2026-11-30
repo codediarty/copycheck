@@ -5,11 +5,16 @@
         파일 칸 묶음을 '주문 상품 정보' 바로 아래로 올려 보이게 함(보이는 순서만 바꿈, 11.30 19:1x 대표 '화면이 짤리는데 더 올릴 순 없나')
      ③ 결제 완료 화면에서 /ai-humanizer?kcpaid=주문 번호 로 넘어가 문서 개선이 바로 시작됨(가상계좌는 안내 줄만)
      주문 번호 · 주문 이메일 · 고른 파일은 이 브라우저에만 둠(결제 뒤 본인 확인과 문서 개선에 씀). 이 코드가 서버로 보내는 것은 없음.
+     11.30 22:35 대표: 파일 칸 묶음 제목 '추가정보 입력'을 '개선 대상 문서'로 보이게 하고(글자는 그대로 두고 화면에만, 다른 코드가 이 제목으로 칸을 찾음) 그 밑 '개선할 문서'는 뺌.
+        미리 넣은 문서 안내는 '✓ 검사한 문서가 자동으로 업로드되었습니다. / AI 문장 패턴 개선 완료 후 결과 파일을 이메일로 보내드립니다.' 두 줄.
+        묶음에 다른 칸이 보이면 제목은 그대로 두고 칸 이름만 '개선 대상 문서'
      상품 251 이 없는 결제에는 아무 일도 하지 않음. 이 덩어리를 지우면 예전 주문서로 돌아감 -->
 <style>
 [data-kc-file]>div:first-child>p{display:none!important}
-[data-kc-file]>div:first-child::before{content:attr(data-kc-t);display:block;font-size:14px;font-weight:600;line-height:1.5;color:#212121}
-[data-kc-file]>div:first-child::after{content:attr(data-kc-d);display:block;margin:2px 0 4px;font-size:13px;font-weight:500;line-height:1.55;color:#64748b}
+[data-kc-file]>div[data-kc-t]:first-child::before{content:attr(data-kc-t);display:block;font-size:14px;font-weight:600;line-height:1.5;color:#212121}
+[data-kc-file]>div:first-child::after{content:attr(data-kc-d);display:block;margin:2px 0 4px;font-size:13px;font-weight:500;line-height:1.55;color:#64748b;white-space:pre-line}
+[data-kc-h]{position:relative!important;visibility:hidden!important}
+[data-kc-h]::before{content:attr(data-kc-h);position:absolute;visibility:visible;white-space:nowrap}
 [data-kc-file="ok"]>div:first-child::after{color:#0a7a4b;font-weight:600}
 [data-kc-file="warn"]>div:first-child::after,[data-kc-file][data-kc-flash]>div:first-child::after{color:#c2410c;font-weight:700}
 [data-kc-file]{border-radius:10px;transition:box-shadow .25s}
@@ -61,7 +66,7 @@ if(p==='/shop_view'&&Q('idx')===IDX&&Q('kc')){
 /* ② 주문서 */
 if(p==='/shop_payment'){
   var no=Q('order_no').replace(/\D/g,'').slice(0,20),code=Q('order_code').slice(0,80);
-  var EXT=/\.(hwp|hwpx|docx|pdf|txt|md)$/i,mine=0,miss=0,tried=false,picked=false,reminded=false,T=0,auto='',autoText=false,obs=null;
+  var EXT=/\.(hwp|hwpx|docx|pdf|txt|md)$/i,mine=0,miss=0,tried=false,picked=false,reminded=false,T=0,auto='',autoText=false,obs=null,late=0;
   var sec=function(re){var h=D.querySelectorAll('header');for(var i=0;i<h.length;i++){if(re.test(h[i].textContent||''))return h[i].parentElement;}return null;};
   var block=function(){var s=sec(/추가정보 입력/);if(!s)return null;var b=s.querySelectorAll('form > div');for(var i=0;i<b.length;i++){if(/카피클린/.test(b[i].textContent||'')&&b[i].querySelector('input[type=file]'))return b[i];}return null;};
   var input=function(b){return b.querySelector('input[type=file]');};
@@ -82,11 +87,19 @@ if(p==='/shop_payment'){
   };
   var paint=function(b){
     var on=has(b),nm=on?fname(b):'',st=!on?'need':(!nm||EXT.test(nm))?'ok':'warn',d;
-    if(st==='ok')d=auto&&nm===auto?(autoText?'✓ 검사한 글을 넣어 두었어요. 다듬어서 워드 파일로 보내 드려요.':'✓ 검사한 문서를 넣어 두었어요. 다듬어서 같은 형식으로 보내 드려요.'):'✓ 첨부됐어요. 다듬어서 같은 형식으로 보내 드려요.';
+    if(st==='ok')d=(auto&&nm===auto?(autoText?'✓ 검사한 글이 자동으로 업로드되었습니다.':'✓ 검사한 문서가 자동으로 업로드되었습니다.'):'✓ 문서가 첨부되었습니다.')+'\nAI 문장 패턴 개선 완료 후 결과 파일을 이메일로 보내드립니다.';
     else if(st==='warn')d='이 형식은 자동 개선이 안 돼요. 한글 · 워드(docx) · PDF · 텍스트 파일로 올려 주세요.';
     else d=reminded?'문서를 올려 주세요. 지금 없으면 결제 뒤에 올려도 돼요.':'개선할 문서를 올려 주세요. 한글 · 워드 · PDF · 텍스트';
     if(b.getAttribute('data-kc-file')!==st)b.setAttribute('data-kc-file',st);
-    var t=b.firstElementChild;if(t){if(t.getAttribute('data-kc-t')!=='개선할 문서')t.setAttribute('data-kc-t','개선할 문서');if(t.getAttribute('data-kc-d')!==d)t.setAttribute('data-kc-d',d);}
+    var solo=head(b),t=b.firstElementChild;if(t){
+      if(solo){if(t.hasAttribute('data-kc-t'))t.removeAttribute('data-kc-t');}else if(t.getAttribute('data-kc-t')!=='개선 대상 문서')t.setAttribute('data-kc-t','개선 대상 문서');
+      if(t.getAttribute('data-kc-d')!==d)t.setAttribute('data-kc-d',d);}
+  };
+  var head=function(b){   /* 묶음 제목을 화면에서만 '개선 대상 문서'로(제목 글자는 그대로 둠). 묶음에 다른 칸이 보이면 그대로 */
+    var s=sec(/추가정보 입력/),h=s?s.querySelector('header'):null,f=b.parentElement,solo=true;if(!h||!f)return false;
+    for(var i=0;i<f.children.length;i++){var c=f.children[i];if(c!==b&&!c.hasAttribute('data-amtok-hide')&&c.offsetParent!==null){solo=false;break;}}
+    if(solo){if(h.getAttribute('data-kc-h')!=='개선 대상 문서')h.setAttribute('data-kc-h','개선 대상 문서');}else if(h.hasAttribute('data-kc-h'))h.removeAttribute('data-kc-h');
+    return solo;
   };
   var attach=function(){   /* 카피클린 쪽에서 방금(하루 안에) 검사한 문서가 이 브라우저에 있으면 파일 칸에 미리 넣음 */
     if(tried)return;tried=true;
@@ -114,6 +127,7 @@ if(p==='/shop_payment'){
     if(mine!==1)return;
     var b=block();if(!b)return;
     lift();attach();paint(b);
+    if(!late){late=1;setTimeout(run,600);setTimeout(run,1500);setTimeout(run,3000);}
   }catch(x){}};
   var run=function(){if(T||mine===-1)return;T=setTimeout(function(){T=0;apply();},150);};
   try{obs=new MutationObserver(run);obs.observe(D.documentElement,{childList:true,subtree:true});}catch(x){}
@@ -134,6 +148,7 @@ if(p==='/shop_payment'){
     var b=block();
     if(b&&b.contains(btn)){setTimeout(run,350);return;}   /* 파일 지우기(×) */
     if(!/결제하기/.test(btn.textContent||''))return;
+    setTimeout(run,400);
     var em=D.querySelector('input[name=ordererEmail]'),o=LG('kc_ord')||{};
     if(o.no!==no)o={no:no,code:code};
     o.at=Date.now();o.mail=em?String(em.value||'').trim().toLowerCase().slice(0,120):'';o.pick=picked&&b&&has(b)?1:0;LP('kc_ord',o);
