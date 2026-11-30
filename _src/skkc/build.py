@@ -521,18 +521,21 @@ def build_humanizer():
 # 데모는 copycheck.skkc.co.kr/demo/skkc/ (검색 제외). 카피체크 주소는 서버가 이미 허용하는 곳이라 서버를 바꾸지 않고 실제 엔진으로 검사됨
 KC_DEMO_API = "https://script.google.com/macros/s/AKfycbz3qUbNNd_21wHvi6EGHAz1_lrRJ7LAzzIYlIeg4U0bm8m-ioqHLPJV1UzatPmpOfkOFg/exec"
 KC_CHAT_KEY = "c35b386f-d5db-4309-9a8b-18dd319b323d"   # skkc.co.kr 쪽에 이미 공개돼 있는 채널톡 플러그인 키
-KC_FAQ = [
-    ("무료 검사는 정말 무료인가요?", "네. 회원가입이나 결제 정보 없이 바로 검사해요. 결과에서 AI 작성률 · 판정 · AI 패턴 문장 수를 확인할 수 있어요."),
-    ("올린 글이나 파일이 저장되나요?", "파일은 이 브라우저 안에서 글만 꺼내고, 검사할 글만 서버로 보내요. 검사에 쓴 글은 저장하지 않아요."),
-    ("블라인드된 문장은 어떻게 확인하나요?", "어떤 문장을 어떻게 고칠지는 전문가 상담에서 개선 범위와 함께 안내해 드려요. 문장별 위치가 모두 담긴 상세 내역서(PDF)가 필요하면 상세 결과서(5,500원)로 받을 수 있어요."),
-    ("카피킬러 · GPT킬러 같은 다른 검사기와 결과가 같나요?", "검사기마다 학습한 자료와 기준이 달라 수치가 다를 수 있어요. 카피클린 무료 검사는 놓치는 AI 글을 줄이도록 엄격한 기준으로 재므로, 제출처가 쓰는 검사기 기준으로도 함께 확인하는 것이 좋아요."),
-    ("AI 작성률이 높게 나오면 어떻게 하나요?", "결과 아래 '무료 견적 받기'를 누르면 검사 결과가 채널톡 상담 창에 함께 들어가요. 분량 · 마감 · 목표를 보고 크레딧으로 견적을 안내해 드리고, 확인하신 뒤에 진행해요."),
-    ("개선 비용은 어떻게 정해지나요?", "문서 분량, AI 작성률이 높게 나온 구간, 희망 마감일에 따라 달라져요. 상담에서 크레딧(1 크레딧 = 1만 원)으로 안내하고, 같은 크레딧을 바로 결제 쪽에서 결제해요."),
-    ("결제는 안전한가요?", "에스크로 안전결제로, 결과물을 받기 전까지 결제금은 전문가가 아닌 성균관컨설팅이 안전하게 보관해요. 모든 작업물은 내부 품질 검수 기준을 충족한 후 최종 전달돼요."),
-    ("AI로 작성된 문서도 개선이 가능한가요?", "가능합니다. 생성형 언어모델 특유의 문장 구조와 표현 패턴을 분석한 뒤, 의미와 논리는 그대로 유지하면서 AI 사용 흔적이 드러나기 쉬운 구조를 자연스러운 문장 흐름으로 개선합니다."),
-    ("AI 사용 규정이 있는 과제에도 맡겨도 되나요?", "카피클린은 이미 쓴 글의 표현을 다듬는 서비스이며 대필이나 AI 자동 생성은 하지 않아요. 제출처(학교 · 기관)의 생성형 AI 사용 규정을 먼저 확인해 주세요. 결과 수치는 문서와 검사 도구에 따라 달라 특정 수치를 보장하지 않아요."),
-    ("의뢰 문서는 어떻게 관리되나요?", "모든 자료는 컨설팅 목적에 한해 제한적으로 접근되며, 작업 완료 후에는 내부 보안 규정에 따라 즉시 폐기됩니다."),
+KC_FAQ = [   # 2026.11.30 자동 개선 판(대표: '설명은 구구절절 적지 말 것'). 11.28 상담 견적 판은 git 기록에
+    ("무료 검사는 정말 무료인가요?", "네. 회원가입 없이 파일을 올리면 바로 검사해요."),
+    ("결제하면 어떻게 진행되나요?", "결제한 창에서 문서 개선이 자동으로 시작돼요. 끝나면 같은 형식의 파일을 화면에서 내려받고, 주문서에 적은 이메일로도 받아요."),
+    ("얼마나 걸리나요?", "분량에 따라 몇 분 걸려요. 창을 닫아도 결제 완료 안내 메일의 단추로 이어서 받을 수 있어요."),
+    ("어떤 파일을 올릴 수 있나요?", "한글(HWP · HWPX), 워드(DOCX), PDF, 텍스트 파일이에요. 문서 1건은 20만 자(A4 약 160쪽)까지예요."),
+    ("내용이 바뀌지는 않나요?", "뜻은 그대로 두고 문장 표현만 다듬어요. 숫자 · 인용 · 고유명사는 받은 뒤 원문과 한 번 대조해 주세요."),
+    ("AI 작성률이 얼마나 내려가나요?", "글마다 달라요. 개선 전후 AI 작성률을 함께 보여 드리며, 특정 수치를 보장하지는 않아요."),
+    ("올린 문서가 저장되나요?", "아니요. 파일은 이 브라우저 안에서 글만 꺼내고, 서버는 검사와 개선에만 사용한 뒤 저장하지 않아요."),
+    ("다른 검사기와 결과가 같나요?", "검사기마다 기준이 달라 수치가 다를 수 있어요. 제출처가 사용하는 검사기 기준으로도 확인해 주세요."),
+    ("AI 사용 규정이 있는 곳에 내도 되나요?", "제출처(학교 · 기관)의 생성형 AI 사용 규정을 먼저 확인해 주세요. 카피클린은 이미 쓴 글의 표현을 다듬는 서비스예요."),
+    ("사람이 직접 고쳐 주는 서비스도 있나요?", "전문 에디터가 직접 첨삭하는 프리미엄이 있어요. 별도 견적이며 채팅 상담에서 안내해요."),
 ]
+KC_PRICE = 39000                          # 보이는 값(원). 아임웹 상품 251 의 값과 같아야 함
+KC_BUY = "/shop_view/?idx=251&kc=1"       # 결제로 가는 주소. kc=1 이면 공통 코드가 상품 쪽을 건너뛰고 결제 화면을 엶
+KC_JS = "kc2.js"                          # 2.0 스크립트는 새 이름으로 올림(예전 쪽이 읽는 assets/kc-check.js 는 그대로 두어, 위젯을 바꾸는 사이에도 예전 쪽이 깨지지 않게)
 KC_CHAT_BOOT = ("(function(){var w=window;if(w.ChannelIO){return;}var ch=function(){ch.c(arguments);};ch.q=[];ch.c=function(args){ch.q.push(args);};w.ChannelIO=ch;"
                 "function l(){if(w.ChannelIOInitialized){return;}w.ChannelIOInitialized=true;var s=document.createElement('script');s.type='text/javascript';s.async=true;"
                 "s.src='https://cdn.channel.io/plugin/ch-plugin-web.js';var x=document.getElementsByTagName('script')[0];if(x.parentNode){x.parentNode.insertBefore(s,x);}}"
@@ -544,27 +547,143 @@ def _kc_esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
+def kc_won():
+    return format(KC_PRICE, ",") + "원"
+
+
+KC_CHIP_DET = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>AI 작성률 무료 검사'
+KC_CHIP_HUM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>AI 작성률 낮추기 · 휴머나이징'
+# 서비스 이용 질문(휴머나이저 쪽 첫 묶음). 뒤 묶음(AI 작성률 · 휴머나이징 15개)은 예전 글에서 상담 · 전담 에디터 문장만 고침
+KC_HUM_FAQ_A = KC_FAQ[1:7] + [KC_FAQ[9]]
+KC_HUM_PATCH = [
+    # 급한 까닭 · 문서 종류: 상담 단추 → 검사 칸으로
+    ('<div class="cch-center"><a class="cch-btn cch-btn--white" href="https://skcdesk.channel.io/home" target="_blank" rel="noopener"><span>AI 작성률 개선하기</span>',
+     '<div class="cch-center"><a class="cch-btn cch-btn--white" href="#kcCheck"><span>무료로 검사하기</span>'),
+    ('<em>문서 종류 제한 없이</em> 맡기세요</h2>', '<em>문서 종류 제한 없이</em></h2>'),
+    ('<div class="cch-band__txt"><b>AI 작성률, 지금 바로 개선하세요</b><span>전담 에디터 검토 · 의미 보존 원칙 · 문서 종류 제한 없음</span></div>',
+     '<div class="cch-band__txt"><b>파일만 올리면 바로 시작해요</b><span>한글 · 워드 · PDF · 텍스트 · 문서 1건 {{PRICE}}</span></div>'),
+    ('<a class="cch-btn cch-btn--white" href="https://skcdesk.channel.io/home" target="_blank" rel="noopener"><span>개선 서비스 신청하기</span>',
+     '<a class="cch-btn cch-btn--white" href="#kcCheck"><span>무료로 검사하기</span>'),
+    # 가이드: 비교 표를 자동 개선 · 프리미엄으로
+    ('<h3 class="cch-h3">국내 휴머나이징 서비스 비교<small>자동 휴머나이징과 전문 에디터, 무엇이 다를까요?</small></h3>',
+     '<h3 class="cch-h3">카피클린 자동 개선과 프리미엄<small>대부분은 자동 개선으로 끝나고, 사람이 직접 고치는 프리미엄은 따로 있어요</small></h3>'),
+    ('aria-label="자동 휴머나이징과 카피클린 전문 에디터 비교"', 'aria-label="카피클린 자동 개선과 프리미엄 비교"'),
+    ('<span role="columnheader">자동 휴머나이징<small>AI 휴머나이저</small></span><span role="columnheader" class="is-us">카피클린 전문 에디터<small>AI 작성률 개선</small></span>',
+     '<span role="columnheader" class="is-us">카피클린 자동 개선<small>AI 휴머나이저</small></span><span role="columnheader">프리미엄<small>전문 에디터 직접 첨삭</small></span>'),
+    ('<span role="cell" data-k="자동 휴머나이징">프로그램이 글 전체를 한 번에 바꿉니다</span><span role="cell" class="is-us" data-k="카피클린 전문 에디터">에디터가 문서를 읽고 문장마다 직접 다듬습니다</span>',
+     '<span role="cell" class="is-us" data-k="자동 개선">문서를 통째로 한 번에 다듬습니다</span><span role="cell" data-k="프리미엄">에디터가 문서를 읽고 문장마다 직접 다듬습니다</span>'),
+    ('<b role="rowheader">뜻 · 전문 용어</b><span role="cell" data-k="자동 휴머나이징">뜻이 바뀌거나 용어가 어색해질 수 있어 다시 읽어 봐야 합니다</span><span role="cell" class="is-us" data-k="카피클린 전문 에디터">원문의 의미 · 논지 · 데이터와 전공 용어를 지킵니다</span>',
+     '<b role="rowheader">걸리는 시간</b><span role="cell" class="is-us" data-k="자동 개선">결제 후 몇 분</span><span role="cell" data-k="프리미엄">분량에 따라 며칠</span>'),
+    ('<b role="rowheader">결과 확인</b><span role="cell" data-k="자동 휴머나이징">바뀐 글을 직접 다시 검사해야 합니다</span><span role="cell" class="is-us" data-k="카피클린 전문 에디터">개선 뒤 AI 작성률을 다시 검사해 함께 전달합니다</span>',
+     '<b role="rowheader">받는 것</b><span role="cell" class="is-us" data-k="자동 개선">같은 형식의 파일과 개선 전후 AI 작성률</span><span role="cell" data-k="프리미엄">에디터가 다듬은 문서</span>'),
+    ('<b role="rowheader">속도 · 비용</b><span role="cell" data-k="자동 휴머나이징">빠르고 비용이 낮은 편입니다</span><span role="cell" class="is-us" data-k="카피클린 전문 에디터">분량 · 개선 구간 · 마감일에 맞춘 맞춤 견적</span>',
+     '<b role="rowheader">비용</b><span role="cell" class="is-us" data-k="자동 개선">문서 1건 {{PRICE}}</span><span role="cell" data-k="프리미엄">별도 견적</span>'),
+    ('<b role="rowheader">알맞은 글</b><span role="cell" data-k="자동 휴머나이징">짧은 글을 빠르게 바꿔 볼 때</span><span role="cell" class="is-us" data-k="카피클린 전문 에디터">논문 · 과제 · 자기소개서처럼 뜻과 완성도가 중요한 글</span>',
+     '<b role="rowheader">알맞은 때</b><span role="cell" class="is-us" data-k="자동 개선">제출이 급하고 문서를 통째로 낮추고 싶을 때</span><span role="cell" data-k="프리미엄">문장 하나하나 사람 손으로 다듬고 싶을 때</span>'),
+    ('전담 에디터가 한국어 문서를 직접 다듬는 전문 에디터 문장 개선 서비스로, 개선 뒤 AI 작성률을 다시 확인해 함께 전달합니다.',
+     '무료 검사로 먼저 확인하고, 결제하면 문서를 자동으로 개선해 같은 형식의 파일로 드립니다.'),
+    ('<li><b>04</b><span>비용과 일정을 미리 분명하게 알려 주는지</span></li>', '<li><b>04</b><span>비용을 미리 분명하게 알려 주는지</span></li>'),
+    # 자주 묻는 질문: 머리 · 뒤 묶음의 상담 문장
+    ('서비스 이용 방법과 AI 작성률 · 휴머나이징에 대해 많이 묻는 질문을 모았습니다. 더 궁금한 점은 1:1 채팅 상담으로 편하게 물어보세요.</p>\n        <a class="cch-more" href="https://skcdesk.channel.io/home" target="_blank" rel="noopener">채팅 상담 열기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>',
+     '서비스 이용 방법과 AI 작성률 · 휴머나이징에 대해 많이 묻는 질문을 모았습니다.</p>'),
+    ('직접 하기 어렵거나 시간이 부족하다면 전담 에디터에게 맡겨 뜻은 그대로 두고 문장만 다듬을 수 있습니다.', '시간이 부족하다면 카피클린 자동 개선으로 문서를 통째로 다듬을 수 있습니다.'),
+    ('카피클린은 전담 에디터가 문서를 직접 다듬고 개선 뒤 AI 작성률을 다시 확인해 전달합니다.', '카피클린은 무료 검사 뒤 문서를 자동으로 개선하고, 개선 전후 AI 작성률을 함께 보여 줍니다.'),
+    ('<a href="/ai-detector">카피클린 AI 사용 여부 확인</a>으로 문장별 AI 작성률과 표절률을 함께 받아 볼 수 있습니다.', '<a href="/ai-detector">카피클린 AI 작성률 무료 검사</a>로 AI 작성률과 판정을 바로 확인할 수 있습니다.'),
+    ('네. 카피클린은 전담 에디터가 한국어 문서를 직접 다듬습니다. 우리말의 문장 짜임과 높임 표현, 전공 용어를 살려 어색한 번역투 없이 자연스럽게 고칩니다.',
+     '네. 카피클린 자동 개선은 한국어 문서에 맞춘 엔진으로 문장을 다듬습니다. 숫자 · 인용 · 고유명사는 받은 뒤 원문과 한 번 대조해 주세요.'),
+    ('문서 분량, AI 작성률이 높게 나온 구간, 희망 마감일에 따라 달라집니다. 1:1 채팅 상담으로 문서를 보내 주시면 맞춤 비용과 예상 일정을 먼저 안내드리고, 확인하신 뒤에 진행합니다.',
+     '문서 1건(20만 자까지) {{PRICE}}입니다. 무료 검사 결과 화면에서 결제하면 자동으로 시작됩니다. 전문 에디터가 직접 첨삭하는 프리미엄은 별도 견적입니다.'),
+    ('자동 방식은 빠르고 비용이 낮은 대신 결과를 직접 확인해야 하고, 전문 에디터 방식은 시간이 조금 더 걸리지만 뜻과 전문 용어를 지키며 개선 뒤 다시 검사해 줍니다.',
+     '자동 방식은 빠르고 비용이 낮고, 사람이 직접 다듬는 방식은 시간과 비용이 더 듭니다. 카피클린은 자동 개선을 기본으로 하고, 전문 에디터 첨삭은 프리미엄으로 따로 안내합니다.'),
+    ('자동 휴머나이징은 짧은 글을 빠르게 바꿔 볼 때 편리합니다. 전문 에디터는 문서 전체의 흐름과 논지를 읽고 AI 작성률이 높게 나온 문장을 하나씩 다듬기 때문에, 논문 AI 작성률 낮추기처럼 뜻과 완성도가 중요한 글에 알맞습니다. 카피클린은 개선 뒤 AI 작성률을 다시 확인해 함께 전달합니다.',
+     '자동 휴머나이징은 문서를 통째로 몇 분 안에 다듬습니다. 전문 에디터는 문서를 읽고 문장을 하나씩 손으로 다듬어 시간이 더 걸립니다. 카피클린은 자동 개선 뒤 개선 전후 AI 작성률을 함께 보여 주고, 전문 에디터 첨삭은 프리미엄으로 따로 안내합니다.'),
+    # 마지막 권유
+    ('<p class="cch-final__lead">전담 에디터가 문서를 직접 확인하고 맞춤형 개선 비용과 일정을 안내해드립니다.</p>', '<p class="cch-final__lead">무료로 검사하고, 높게 나오면 그 자리에서 바로 낮추세요.</p>'),
+    ('<a class="cch-btn cch-btn--white cch-btn--lg" href="https://skcdesk.channel.io/home" target="_blank" rel="noopener"><span>AI 작성률 개선하기</span>', '<a class="cch-btn cch-btn--white cch-btn--lg" href="#kcCheck"><span>무료로 검사하기</span>'),
+    ('<small class="cch-final__note">문서 확인 후 맞춤 견적 · 예상 일정 안내</small>', '<small class="cch-final__note">문서 1건 {{PRICE}} · 회원가입 없이</small>'),
+    ('<a class="cch-final__sub" href="/ai-detector">아직 검사 전이라면, AI 작성률 검사부터 받아보세요<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>',
+     '<a class="kcp-final__prem" style="display:inline-block" href="https://skcdesk.channel.io/home" target="_blank" rel="noopener" data-kc-chat="prem">전문 에디터 직접 첨삭 · 프리미엄(별도 견적)</a>'),
+]
+
+
+def kc_pages(tool, det_link="/ai-detector"):
+    """2026.11.30 자동 개선 판 두 쪽의 HTML(누르기 전). 돌려줌 (det_html, hum_html, det_faq_ld, hum_faq_ld)
+    /ai-detector = kc/detector.html 그대로. /ai-humanizer = 같은 덩어리(첫 화면 · 순서 · 자동 개선 · 읽는 법 · 믿는 까닭) + 예전 쪽의 급한 까닭 · 문서 종류 · 가이드 · 질문(상담 문장만 고침)"""
+    rd = lambda *p: open(os.path.join(SRC, *p), encoding="utf-8").read()
+    src = rd("kc", "detector.html")
+    blocks = dict(re.findall(r"<!--KC:(\w+)-->(.*?)<!--/KC:\1-->", src, flags=re.S))
+    for k in ("hero", "next", "auto", "read", "trust", "final"):
+        assert k in blocks, k
+    won = kc_won()
+    qa = lambda items: "".join('<details class="kcp-q"%s><summary><i>Q</i>%s</summary><div class="kcp-a">%s</div></details>' % (" open" if i == 0 else "", _kc_esc(q), _kc_esc(a)) for i, (q, a) in enumerate(items))
+    ld = lambda items: json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}, ensure_ascii=False)
+
+    def fill(h, chip, title, desc):
+        for k, v in (("{{CHIP}}", chip), ("{{TITLE}}", title), ("{{DESC}}", desc), ("{{TOOL}}", tool), ("{{PRICE}}", won)):
+            h = h.replace(k, v)
+        return h
+
+    det = re.sub(r"<!--/?KC:\w+-->\n?", "", src)
+    det = fill(det, KC_CHIP_DET, "제출 전, 내 문서의<br><em>AI 작성률</em>을 무료로 확인하세요",
+               "파일을 올리면 바로 검사해요. 높게 나왔다면 결제 즉시 자동으로 낮춰, <b>같은 형식의 파일</b>로 드려요.").replace("{{FAQ}}", qa(KC_FAQ))
+    assert "{{" not in det, re.findall(r"\{\{\w+\}\}", det)
+
+    old = rd("humanizer.html")
+    sec = lambda cls: re.search(r'  <section class="cch-sec %s"[^>]*>.*?</section>\n' % re.escape(cls), old, flags=re.S).group(0)
+    why, docs, guide, faqs = sec("cch-why"), sec("cch-docs"), sec("cch-guide"), sec("cch-faq")
+    final = re.search(r'  <section class="cch-final">.*?</section>\n', old, flags=re.S).group(0)
+    rel = re.search(r'  <p class="cch-rel">.*?</p>\n', old, flags=re.S).group(0)
+    tail_js = re.findall(r"<script>\n\(function \(\) \{\n  var root = document\.querySelector\('\.cch'\);.*?</script>", old, flags=re.S)
+    assert len(tail_js) == 1
+    SEP = "\n<!--@@KCSEP@@-->\n"
+    body = SEP.join([why, docs, guide, faqs, final + rel])
+    for a, b in KC_HUM_PATCH:
+        assert body.count(a) == 1, a[:70]
+        body = body.replace(a, b)
+    # 서비스 이용 묶음을 새 질문으로
+    pa = re.search(r'(<div class="cch-tabp is-on" data-panel="a" role="tabpanel">\n)(.*?)(        </div>\n        <div class="cch-tabp" data-panel="b")', body, flags=re.S)
+    new_a = "".join('        <details class="cch-qa"%s><summary><span class="q">Q</span>%s<span class="pm" aria-hidden="true"></span></summary><p>%s</p></details>\n' % (" open" if i == 0 else "", _kc_esc(q), _kc_esc(a)) for i, (q, a) in enumerate(KC_HUM_FAQ_A))
+    body = body[:pa.start(2)] + new_a + body[pa.end(2):]
+    assert body.count('data-tab="a">서비스 이용<span>6</span>') == 1
+    body = body.replace('data-tab="a">서비스 이용<span>6</span>', 'data-tab="a">서비스 이용<span>%d</span>' % len(KC_HUM_FAQ_A))
+    body = body.replace("{{PRICE}}", won)
+    for bad in ("전담 에디터", "맞춤 견적", "1:1 채팅 상담", "1:1 상담"):
+        assert bad not in body, bad
+    why2, docs2, guide2, faq2, fin2 = body.split(SEP)
+    plain = lambda k: fill(blocks[k], "", "", "")
+    hero = fill(blocks["hero"], KC_CHIP_HUM, "파일만 올리면,<br><em>AI 작성률</em>을 자동으로 낮춰 드려요",
+                "무료로 검사하고, 결제하면 몇 분 안에 <b>같은 형식의 파일</b>로 받아요. AI 작성률 낮추기 · 휴머나이징을 상담 없이 바로.")
+    hum = hero + '\n<div class="cch">\n' + plain("next") + plain("auto") + why2 + "\n" + docs2 + "\n" + plain("read") + guide2 + "\n" + plain("trust") + faq2 + "\n" + fin2 + "</div>\n"
+    assert "{{" not in hum, re.findall(r"\{\{\w+\}\}", hum)
+    # 구조화 데이터: 보이는 질문 그대로
+    pairs = re.findall(r'<details class="cch-qa"[^>]*><summary><span class="q">Q</span>(.*?)<span class="pm" aria-hidden="true"></span></summary><p>(.*?)</p></details>', hum, flags=re.S)
+    import html as H
+    strip = lambda x: H.unescape(re.sub(r"<[^>]+>", "", x)).strip()
+    hum_ld = ld([(strip(q), strip(a)) for q, a in pairs])
+    if det_link != "/ai-detector":
+        hum = hum.replace('href="/ai-detector"', 'href="%s"' % det_link)
+    return det, hum, ld(KC_FAQ), hum_ld, tail_js[0], len(pairs)
+
+
 def build_kc_demo():
-    """2026.11.28 데모 두 쪽: docs/demo/skkc/ai-detector/ · ai-humanizer/ + kc-check.js (실제 사이트 · 서버는 그대로)"""
+    """데모 두 쪽: docs/demo/skkc/ai-detector/ · ai-humanizer/ + kc-check.js (copycheck.skkc.co.kr/demo/skkc/, 검색 제외)
+    2026.11.30 자동 개선 판: 실제 쪽과 같은 글 · 같은 스크립트. 결제 단추는 데모라 넘어가지 않고, ?kc=시험 코드 로 결제 뒤 흐름을 확인"""
     import hashlib
     rd = lambda *p: open(os.path.join(SRC, *p), encoding="utf-8").read()
     docs = os.path.join(os.path.dirname(os.path.dirname(HERE)), "docs", "demo", "skkc")
     os.makedirs(os.path.join(docs, "ai-detector"), exist_ok=True)
     os.makedirs(os.path.join(docs, "ai-humanizer"), exist_ok=True)
     js = rd("kc", "kc-check.js")
-    open(os.path.join(docs, "kc-check.js"), "w", encoding="utf-8", newline="").write(js)
+    open(os.path.join(docs, KC_JS), "w", encoding="utf-8", newline="").write(js)
     ver = hashlib.sha256(js.encode("utf-8")).hexdigest()[:8]
     dcss = rd("detector.css")
     base = drop_rules(importantize(dcss[:dcss.index("/* 2026.11.26 아래 차별점 칸")] + "\n" + rd("humanizer.css")), DET_ONLY)
     page_css = minify(base + "\n" + importantize(rd("kc", "kc.css") + "\n" + rd("kc", "page.css")))
     shell_css = minify(rd("kc", "shell.css"))
     tool = compact_html(rd("kc", "tool.html"))
-    report = "https://www.skkc.co.kr/shop_view/?idx=6"
-    pricing = "https://www.skkc.co.kr/copyclean-pricing#ccpPay"
-    cfg = json.dumps({"api": KC_DEMO_API, "demo": True, "chatUrl": "https://skcdesk.channel.io/home", "pricing": pricing, "report": report, "humanizer": "../ai-humanizer/"}, ensure_ascii=False)
-    faq = "".join('<details class="kcp-q"%s><summary><i>Q</i>%s</summary><div class="kcp-a">%s</div></details>' % (" open" if i == 0 else "", _kc_esc(q), _kc_esc(a)) for i, (q, a) in enumerate(KC_FAQ))
-    ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in KC_FAQ]}, ensure_ascii=False)
+    cfg = json.dumps({"api": KC_API, "demo": True, "chatUrl": "https://skcdesk.channel.io/home", "humanizer": "../ai-humanizer/", "price": KC_PRICE, "buy": ""}, ensure_ascii=False)
     shell = rd("kc", "shell.html")
+    det, hum, det_ld, hum_ld, tail_js, n_q = kc_pages(tool, "../ai-detector/")
 
     def page(title, body, cur, tail=""):
         h = shell
@@ -573,32 +692,14 @@ def build_kc_demo():
             h = h.replace(k, v)
         return h
 
-    det = rd("kc", "detector.html").replace("{{TOOL}}", tool).replace("{{HUMANIZER}}", "../ai-humanizer/").replace("{{REPORT}}", report).replace("{{FAQ}}", faq)
-    det_page = page("[데모] AI 작성률 무료 검사 · AI 사용 여부 확인 | 카피클린 · 성균관컨설팅", compact_html(det), "det",
-                    '<script type="application/ld+json">%s</script>' % ld)
+    det_page = page("[데모] AI 작성률 무료 검사 · 자동 개선 | 카피클린 · 성균관컨설팅", compact_html(det), "det", '<script type="application/ld+json">%s</script>' % det_ld)
     open(os.path.join(docs, "ai-detector", "index.html"), "w", encoding="utf-8", newline="").write(det_page)
-
-    hum = rd("humanizer.html")
-    reps = [
-        ('<span class="ccd-mflow__s"><b>1</b>문서 보내기</span>', '<span class="ccd-mflow__s"><b>1</b>무료 AI 작성률 검사</span>'),
-        ('<a class="ccd-cta" href="https://skcdesk.channel.io/home" target="_blank" rel="noopener"><span class="ccd-cta__text">AI 작성률 개선 의뢰하기</span>',
-         '<a class="ccd-cta" href="#kcCheck"><span class="ccd-cta__text">무료로 AI 작성률 검사하기</span>'),
-        ('<a class="ccd-link" href="#cchCase">개선 사례 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></a>',
-         '<a class="ccd-link" href="https://skcdesk.channel.io/home" target="_blank" rel="noopener" data-kc-chat="hero">바로 견적 상담받기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>'),
-        ('<section class="cch-sec cch-who">', rd("kc", "humanizer_check.html").replace("{{TOOL}}", tool) + '\n<section class="cch-sec cch-who">'),
-        ('<section class="cch-sec cch-how">', rd("kc", "humanizer_pay.html").replace("{{PRICING}}", pricing) + '\n<section class="cch-sec cch-how">'),
-    ]
-    for a, b in reps:
-        assert hum.count(a) == 1, a[:60]
-        hum = hum.replace(a, b)
-    n_det = hum.count('href="/ai-detector"')
-    hum = hum.replace('href="/ai-detector"', 'href="../ai-detector/"')
-    hum_page = page("[데모] AI 작성률 개선 · 전문 에디터 휴머나이징 | 카피클린 · 성균관컨설팅", compact_html(hum), "hum")
+    hum_page = page("[데모] AI 작성률 낮추기 · 자동 휴머나이징 | 카피클린 · 성균관컨설팅", compact_html(hum), "hum", '<script type="application/ld+json">%s</script>\n%s' % (hum_ld, tail_js))
     open(os.path.join(docs, "ai-humanizer", "index.html"), "w", encoding="utf-8", newline="").write(hum_page)
     idx = ('<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">'
            '<title>카피클린 데모</title><meta http-equiv="refresh" content="0; url=ai-detector/"></head><body><a href="ai-detector/">/ai-detector 데모</a> · <a href="ai-humanizer/">/ai-humanizer 데모</a></body></html>')
     open(os.path.join(docs, "index.html"), "w", encoding="utf-8", newline="").write(idx)
-    return {"det": len(det_page), "hum": len(hum_page), "js": len(js), "ver": ver, "det_links": n_det}
+    return {"det": len(det_page), "hum": len(hum_page), "js": len(js), "ver": ver, "hum_q": n_q}
 
 
 # ── 2026.11.28 12:54 대표 '응 그렇게 잘 배포해줘': 카피클린 /ai-detector · /ai-humanizer 실제 쪽(아임웹 코드 위젯) ──
@@ -613,57 +714,40 @@ KC_DET_HIDE = ("#w20260708e7e68f743ba69", "#w202607084db2c0069012f", "#w20260708
 
 
 def build_kc_prod():
+    """실제 쪽(아임웹 코드 위젯 두 개)에 넣을 코드. 2026.11.30 자동 개선 판: 두 쪽이 같은 검사 칸 · 같은 결제 흐름(결제 뒤 화면은 /ai-humanizer)"""
     import hashlib
     import html as H
     rd = lambda *p: open(os.path.join(SRC, *p), encoding="utf-8").read()
     repo = os.path.dirname(os.path.dirname(HERE))
     js = rd("kc", "kc-check.js")
-    open(os.path.join(repo, "docs", "assets", "kc-check.js"), "w", encoding="utf-8", newline="").write(js)
-    open(os.path.join(repo, "docs", "demo", "skkc", "kc-check.js"), "w", encoding="utf-8", newline="").write(js)
+    open(os.path.join(repo, "docs", "assets", KC_JS), "w", encoding="utf-8", newline="").write(js)
+    open(os.path.join(repo, "docs", "demo", "skkc", KC_JS), "w", encoding="utf-8", newline="").write(js)
     ver = hashlib.sha256(js.encode("utf-8")).hexdigest()[:8]
     tver = hashlib.sha256(open(os.path.join(repo, "docs", "assets", "textin.js"), "rb").read()).hexdigest()[:8]
     dcss = rd("detector.css")
     base = drop_rules(importantize(dcss[:dcss.index("/* 2026.11.26 아래 차별점 칸")] + "\n" + rd("humanizer.css")), DET_ONLY)
     raw_css = base + "\n" + importantize(rd("kc", "kc.css") + "\n" + rd("kc", "page.css"))
     tool = compact_html(rd("kc", "tool.html"))
-    pricing, report = "/copyclean-pricing#ccpPay", "/shop_view/?idx=6"
-    cfg = json.dumps({"api": KC_API, "demo": False, "chatUrl": "https://skcdesk.channel.io/home", "pricing": pricing, "report": report,
-                      "humanizer": "/ai-humanizer", "root": KC_CDN, "textin": KC_CDN + "assets/textin.js?v=" + tver}, ensure_ascii=False)
+    cfg = json.dumps({"api": KC_API, "demo": False, "chatUrl": "https://skcdesk.channel.io/home", "humanizer": "/ai-humanizer", "root": KC_CDN, "textin": KC_CDN + "assets/textin.js?v=" + tver,
+                      "price": KC_PRICE, "buy": KC_BUY}, ensure_ascii=False)
     cfg_el = '<div hidden data-kc-cfg="%s"></div>' % H.escape(cfg, quote=True)
-    script = '<script src="%sassets/kc-check.js?v=%s"></script>' % (KC_CDN, ver)
-    faq = "".join('<details class="kcp-q"%s><summary><i>Q</i>%s</summary><div class="kcp-a">%s</div></details>' % (" open" if i == 0 else "", _kc_esc(q), _kc_esc(a)) for i, (q, a) in enumerate(KC_FAQ))
-    ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in KC_FAQ]}, ensure_ascii=False)
+    script = '<script src="%sassets/%s?v=%s"></script>' % (KC_CDN, KC_JS, ver)
     hide = ",".join(KC_DET_HIDE) + "{display:none !important}"
+    det, hum, det_ld, hum_ld, tail_js, n_q = kc_pages(tool)
 
-    det = rd("kc", "detector.html").replace("{{TOOL}}", tool).replace("{{HUMANIZER}}", "/ai-humanizer").replace("{{REPORT}}", report).replace("{{FAQ}}", faq)
-    assert "{{" not in det
     det_html = compact_html(det)
     det_css = minify(prune_unused(raw_css, html_classes(det_html), js + det_html))   # 쪽에 없는 class 규칙은 뺌
-    det_code = '%s\n<style>\n%s\n%s\n</style>\n%s%s<script type="application/ld+json">%s</script>%s' % (FONT_LINK, det_css, hide, cfg_el, det_html, ld, script)
+    det_code = '%s\n<style>\n%s\n%s\n</style>\n%s%s<script type="application/ld+json">%s</script>%s' % (FONT_LINK, det_css, hide, cfg_el, det_html, det_ld, script)
     open(os.path.join(DIST, "kc_ai-detector_widget.html"), "w", encoding="utf-8").write(det_code)
 
-    hum = rd("humanizer.html")
-    reps = [
-        ('<span class="ccd-mflow__s"><b>1</b>문서 보내기</span>', '<span class="ccd-mflow__s"><b>1</b>무료 AI 작성률 검사</span>'),
-        ('<a class="ccd-cta" href="https://skcdesk.channel.io/home" target="_blank" rel="noopener"><span class="ccd-cta__text">AI 작성률 개선 의뢰하기</span>',
-         '<a class="ccd-cta" href="#kcCheck"><span class="ccd-cta__text">무료로 AI 작성률 검사하기</span>'),
-        ('<a class="ccd-link" href="#cchCase">개선 사례 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></a>',
-         '<a class="ccd-link" href="https://skcdesk.channel.io/home" target="_blank" rel="noopener" data-kc-chat="hero">바로 견적 상담받기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>'),
-        ('<section class="cch-sec cch-who">', rd("kc", "humanizer_check.html").replace("{{TOOL}}", tool) + '\n<section class="cch-sec cch-who">'),
-        ('<section class="cch-sec cch-how">', rd("kc", "humanizer_pay.html").replace("{{PRICING}}", pricing) + '\n<section class="cch-sec cch-how">'),
-    ]
-    for a, b in reps:
-        assert hum.count(a) == 1, a[:60]
-        hum = hum.replace(a, b)
-    assert "{{" not in hum
     hum_html = compact_html(hum)
     hum_css = minify(prune_unused(raw_css, html_classes(hum_html), js + hum_html))
-    hum_code = "%s\n<style>\n%s\n</style>\n%s%s%s" % (FONT_LINK, hum_css, cfg_el, hum_html, script)
+    hum_code = '%s\n<style>\n%s\n</style>\n%s%s<script type="application/ld+json">%s</script>\n%s\n%s' % (FONT_LINK, hum_css, cfg_el, hum_html, hum_ld, tail_js, script)
     open(os.path.join(DIST, "kc_ai-humanizer_widget.html"), "w", encoding="utf-8").write(hum_code)
     open(os.path.join(DIST, "preview_kc_detector.html"), "w", encoding="utf-8").write(page_preview("kc ai-detector preview", det_code))
     open(os.path.join(DIST, "preview_kc_humanizer.html"), "w", encoding="utf-8").write(page_preview("kc ai-humanizer preview", hum_code))
     sha = lambda s: hashlib.sha256(s.encode("utf-8")).hexdigest()[:16]
-    return {"det": len(det_code), "det_sha": sha(det_code), "hum": len(hum_code), "hum_sha": sha(hum_code), "js_ver": ver, "textin_ver": tver}
+    return {"det": len(det_code), "det_sha": sha(det_code), "hum": len(hum_code), "hum_sha": sha(hum_code), "js_ver": ver, "textin_ver": tver, "hum_q": n_q}
 
 
 # ── 2026.11.29 사이트 전체 바닥 칸 코드 위젯(w202611287b0c001873df0, 바닥 칸 s202607089e4a30d088029) ──

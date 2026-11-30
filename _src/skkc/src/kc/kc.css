@@ -255,6 +255,61 @@
 .kc .kc-toast { position: fixed; left: 50%; bottom: 90px; z-index: 1000; max-width: calc(100% - 32px); padding: 12px 18px; border-radius: 12px; background: #0f172a; color: #fff;
   font-size: 14px; font-weight: 650; transform: translateX(-50%); box-shadow: 0 18px 40px -18px rgba(0,0,0,0.6); }
 
+/* ── 2.0(2026.11.30) 자동 개선: 값 · 결제 단추 · 결제 뒤 진행 · 끝난 화면 ── */
+.kc .kc-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-top: 16px; padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16); }
+.kc .kc-price b { font-size: 32px; font-weight: 850; letter-spacing: -0.04em; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+.kc .kc-price b i { margin-left: 2px; font-size: 17px; font-weight: 800; }
+.kc .kc-price span { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.78); }
+.kc .kc-cta__go[disabled], .kc .kc-blind button[disabled], .kc .kc-dock button[disabled], .kc .kc-btn2[disabled] { opacity: 0.7; cursor: progress; }
+.kc .kc-cta__links a[data-kc-chat="prem"], .kc .kc-cta__links a[data-kc-chat="prem"]:link, .kc .kc-cta__links a[data-kc-chat="prem"]:visited { font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,0.56); }
+.kc .kc-cta__links a[data-kc-chat="prem"]:hover { color: rgba(255,255,255,0.86); }
+.kc .kc-done__row .kc-btn2 { padding: 12px 15px; }
+
+/* 결제 뒤 진행(검사 칸 안) */
+.kc .kc-flow { position: relative; top: auto; right: auto; bottom: auto; left: auto; min-height: 440px; background: #fff; }
+.kc .kc-flow__run { display: flex; flex-direction: column; align-items: center; }
+.kc .kc-flow__ask { display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: 420px; text-align: center; }
+.kc .kc-flow__run[hidden], .kc .kc-flow__ask[hidden] { display: none; }
+.kc .kc-flow__ic { display: flex; align-items: center; justify-content: center; width: 58px; height: 58px; margin-bottom: 4px; border-radius: 50%; background: #ecf8f2; color: #0b7a4b; }
+.kc .kc-flow__ic .kc-ico { width: 26px; height: 26px; }
+.kc .kc-flow__ask > b { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.4; color: #0f172a; }
+.kc .kc-flow__ask > p { font-size: 14.5px; font-weight: 550; line-height: 1.6; color: #475569; }
+.kc .kc-flow__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; }
+.kc .kc-flow__pick { position: relative; overflow: hidden; cursor: pointer; }
+.kc .kc-flow__pick input { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.kc .kc-flow__in { width: 230px; max-width: 100%; height: 46px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #cfd8e3; background: #fff; color: #0f172a; font-size: 15px; font-weight: 600; }
+.kc .kc-flow__in:focus { border-color: #10a366; box-shadow: 0 0 0 4px rgba(16,163,102,0.12); }
+.kc .kc-flow__err { font-size: 13.5px; font-weight: 700; color: #b42318; }
+
+/* 끝난 화면 */
+.kc .kc-fin { display: flex; justify-content: center; }
+.kc .kc-fin__card { width: 100%; max-width: 640px; padding: 34px 32px 28px; border-radius: 24px; background: #fff; border: 1px solid #e3e8ee; box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 40px 80px -44px rgba(15,23,42,0.42); text-align: center; }
+.kc .kc-fin__card .kc-eb { justify-content: center; }
+.kc .kc-fin__card h2 { font-size: clamp(24px, 1vw + 18px, 30px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.3; color: #0f172a; }
+.kc .kc-fin__ba { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 22px; padding: 22px 16px; border-radius: 18px; background: #f3faf6; border: 1px solid #cfe6da; }
+.kc .kc-fin__v { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 110px; }
+.kc .kc-fin__v small { font-size: 13px; font-weight: 700; color: #64748b; }
+.kc .kc-fin__v b { font-size: 46px; font-weight: 850; letter-spacing: -0.05em; line-height: 1; color: #94a3b8; font-variant-numeric: tabular-nums; }
+.kc .kc-fin__v b i { margin-left: 1px; font-size: 22px; font-weight: 800; }
+.kc .kc-fin__v.is-a b { color: #0b7a4b; }
+.kc .kc-fin__v.is-a.is-r b { color: #b45309; }
+.kc .kc-fin__v.is-a.is-u b { color: #b42318; }
+.kc .kc-fin__ar { display: flex; color: #8aa397; }
+.kc .kc-fin__ar .kc-ico { width: 26px; height: 26px; }
+.kc .kc-fin__dl { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 60px; margin-top: 20px; border-radius: 16px; background: #0b7a4b; color: #fff;
+  font-size: 17.5px; font-weight: 850; letter-spacing: -0.02em; box-shadow: 0 18px 34px -16px rgba(11,122,75,0.7); transition: transform 0.25s, background 0.2s; }
+.kc .kc-fin__dl:hover { background: #08663f; transform: translateY(-2px); }
+.kc .kc-fin__dl .kc-ico { width: 21px; height: 21px; }
+.kc .kc-fin__mail { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 22px; margin-top: 12px; font-size: 14px; font-weight: 700; color: #475569; }
+.kc .kc-fin__mail.is-ok { color: #0b7a4b; }
+.kc .kc-fin__mail.is-bad { color: #b45309; }
+.kc .kc-fin__mail .kc-ico { width: 17px; height: 17px; }
+.kc .kc-fin__fine { margin-top: 14px; font-size: 13px; font-weight: 550; line-height: 1.6; color: #64748b; }
+.kc .kc-fin__sub { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 18px; margin-top: 18px; padding-top: 16px; border-top: 1px solid #eef2f6; }
+.kc .kc-fin__sub button, .kc .kc-fin__sub a, .kc .kc-fin__sub a:link, .kc .kc-fin__sub a:visited { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #64748b; }
+.kc .kc-fin__sub button:hover, .kc .kc-fin__sub a:hover { color: #0f172a; }
+.kc .kc-fin__sub .kc-ico { width: 15px; height: 15px; }
+
 @keyframes kcPulse { 0% { transform: scale(0.6); opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
 @keyframes kcSpin { to { transform: rotate(360deg); } }
 @keyframes kcShine { 0%, 60% { left: -40%; } 100% { left: 130%; } }
@@ -287,6 +342,11 @@
   .kc .kc-s { padding: 11px 12px; gap: 10px; }
   .kc .kc-s em { display: none; }
   .kc .kc-cta { padding: 22px 18px 18px; border-radius: 20px; }
+  .kc .kc-fin__card { padding: 26px 18px 22px; border-radius: 20px; }
+  .kc .kc-fin__ba { gap: 8px; padding: 18px 8px; }
+  .kc .kc-fin__v { min-width: 92px; }
+  .kc .kc-fin__v b { font-size: 38px; }
+  .kc .kc-flow { min-height: 400px; }
   .kc .kc-dock.is-on { display: flex; }
 }
 @media (prefers-reduced-motion: reduce) {
