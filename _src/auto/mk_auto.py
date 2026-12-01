@@ -31,7 +31,7 @@ rep("  function won() { return n2(CFG.price || 39000) + '원'; }\n",
     "  function PREM() { return CFG.prem !== false; }      /* 형제판: 프리미엄(사람 첨삭) 링크는 카피클린만 */\n")
 rep("M.critName = String(M.critName || '').replace(/AIMarker/g, '카피클린');", "M.critName = String(M.critName || '').replace(/AIMarker/g, BN());")
 rep("'<div class=\"kc-price\"><b>' + n2(CFG.price || 39000) + '<i>원</i></b><span>문서 1건 · 20만 자까지</span></div>' +",
-    "'<div class=\"kc-price\"><b>' + n2(CFG.price || 39000) + '<i>원</i></b><span>' + esc(CFG.priceNote || '문서 1건 · 20만 자까지') + '</span></div>' +")
+    "'<div class=\"kc-price\">' + (CFG.was ? '<s class=\"kc-was\"><span class=\"kc-sr\">정가 </span>' + n2(CFG.was) + '원</s>' : '') + '<b>' + n2(CFG.price || 39000) + '<i>원</i></b><span>' + esc(CFG.priceNote || '문서 1건 · 20만 자까지') + '</span></div>' +")   # 12.01 10:36 대표 '정가 39,000원에서 19,900원으로 보여줘'(형제만 CFG.was)
 rep("'<ul class=\"kc-inc\"><li>' + ico('check') + '블라인드된 문장까지 한 번에 개선</li><li>' + ico('check') + '올린 파일과 같은 형식으로 받기</li><li>' + ico('check') + '결제 후 바로 시작, 몇 분이면 끝</li></ul>' +",
     "'<ul class=\"kc-inc\">' + (CFG.inc || ['블라인드된 문장까지 한 번에 개선', '올린 파일과 같은 형식으로 받기', '결제 후 바로 시작, 몇 분이면 끝']).map(function (x) { return '<li>' + ico('check') + esc(x) + '</li>'; }).join('') + '</ul>' +")
 rep("              '<div class=\"kc-cta__links\"><a href=\"' + esc(CFG.chatUrl || 'https://skcdesk.channel.io/home') + '\" data-kc-chat=\"prem\" target=\"_blank\" rel=\"noopener\">전문 에디터 직접 첨삭 · 프리미엄(별도 견적)' + ico('arrow') + '</a></div>'\n",
@@ -53,3 +53,56 @@ bad = [l for l in left if re.search(r"'[^']*카피클린[^']*'", l) and "|| '카
 assert not bad, bad[:3]
 open(OUT, "w", encoding="utf-8", newline="").write(js)
 print("auto.js", len(js), hashlib.sha256(js.encode("utf-8")).hexdigest()[:16])
+
+# ---------- 세 저장소로 내보내기(12.01): auto.js · 브랜드 색 auto.css · auto_home.py · auto_kc.json(검사 칸 글 · 판 번호) · 결제 카드 그림 ----------
+import json, shutil, sys
+sys.path.insert(0, HERE)
+import auto_home as AH  # noqa: E402
+KC = os.path.join(REPO, "_src", "skkc", "src", "kc")
+CODE = os.path.dirname(REPO)
+DEST = {"hm": os.path.join(CODE, "humani"), "ah": os.path.join(CODE, "aihuman"), "cc": REPO}
+SHOP = os.path.join(REPO, "_src", "skkc", "shop", "auto")
+sha8 = lambda t: hashlib.sha256(t.encode("utf-8")).hexdigest()[:8]
+
+
+def css_min(t):
+    t = re.sub(r"/\*.*?\*/", "", t, flags=re.S)
+    t = re.sub(r"\s*\n\s*", "\n", t)
+    t = re.sub(r"[ \t]+", " ", t)
+    return t.strip() + "\n"
+
+
+def brand_css(k):
+    b = AH.BR[k]
+    kc = open(os.path.join(KC, "kc.css"), encoding="utf-8").read()
+    keep = ".kc .is-s { --kcb: #10a366; --kct: #e7f7ef; }"   # 안전 판정 초록은 그대로(뜻을 나타내는 색)
+    assert kc.count(keep) == 1
+    kc = kc.replace(keep, "@@KEEP@@")
+    for x, y in b["pal"].items():
+        kc = kc.replace(x, y)
+    kc = kc.replace("@@KEEP@@", keep)
+    assert "#0b7a4b" not in kc.split("*/", 1)[1], k
+    c = b["c"]
+    h = c["b"].lstrip("#")
+    rgb = ",".join(str(int(h[i:i + 2], 16)) for i in (0, 2, 4))
+    root = ":root{--au-b:%s;--au-d:%s;--au-ink:%s;--au-l:%s;--au-m:%s;--au-g1:%s;--au-g2:%s;--au-g3:%s;--au-acc:%s;--au-sh:rgba(%s,.55)}\n" % (
+        c["b"], c["d"], c["ink"], c["l"], c["m"], c["g1"], c["g2"], c["g3"], c["acc"], rgb)
+    lay = open(os.path.join(HERE, "auto_layout.css"), encoding="utf-8").read()
+    return "/* %s 자동 개선 화면(2026.12.01) · 만드는 곳 copycheck _src/auto/mk_auto.py */\n" % b["name"] + root + css_min(kc) + css_min(lay)
+
+
+tool = open(os.path.join(KC, "tool.html"), encoding="utf-8").read()
+tool = re.sub(r"<!--.*?-->", "", tool, flags=re.S)
+tool = re.sub(r">\s+<", "><", tool).strip()
+css = {k: brand_css(k) for k in DEST}
+meta = {"tool": tool, "js_ver": sha8(js), "css_ver": {k: sha8(v) for k, v in css.items()}}
+for k, repo in DEST.items():
+    os.makedirs(os.path.join(repo, "docs", "assets", "img"), exist_ok=True)
+    if repo != REPO:
+        open(os.path.join(repo, "docs", "assets", "auto.js"), "w", encoding="utf-8", newline="").write(js)
+    open(os.path.join(repo, "docs", "assets", "auto.css"), "w", encoding="utf-8", newline="").write(css[k])
+    shutil.copyfile(os.path.join(HERE, "auto_home.py"), os.path.join(repo, "_src", "auto_home.py"))
+    shutil.copyfile(os.path.join(HERE, "auto_pages.py"), os.path.join(repo, "_src", "auto_pages.py"))
+    json.dump(meta, open(os.path.join(repo, "_src", "auto_kc.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    shutil.copyfile(os.path.join(SHOP, k + "-auto-0.jpg"), os.path.join(repo, "docs", "assets", "img", "auto-card.jpg"))
+    print(k, repo, "css", len(css[k]), meta["css_ver"][k])

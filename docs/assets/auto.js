@@ -290,7 +290,7 @@
             '<span class="kc-cta__eb">' + ico('bolt') + 'AI 작성률 자동 개선</span>' +
             '<h3>' + hd.h + '</h3><p>' + esc(hd.p) + '</p>' +
             (can ?
-              '<div class="kc-price"><b>' + n2(CFG.price || 39000) + '<i>원</i></b><span>' + esc(CFG.priceNote || '문서 1건 · 20만 자까지') + '</span></div>' +
+              '<div class="kc-price">' + (CFG.was ? '<s class="kc-was"><span class="kc-sr">정가 </span>' + n2(CFG.was) + '원</s>' : '') + '<b>' + n2(CFG.price || 39000) + '<i>원</i></b><span>' + esc(CFG.priceNote || '문서 1건 · 20만 자까지') + '</span></div>' +
               '<ul class="kc-inc">' + (CFG.inc || ['블라인드된 문장까지 한 번에 개선', '올린 파일과 같은 형식으로 받기', '결제 후 바로 시작, 몇 분이면 끝']).map(function (x) { return '<li>' + ico('check') + esc(x) + '</li>'; }).join('') + '</ul>' +
               payBtn('cta', '지금 AI 작성률 낮추기') +
               '<p class="kc-cta__fine">결과 파일은 화면과 메일로 받아요.</p>' +
