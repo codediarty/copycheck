@@ -6,7 +6,7 @@ const BR = {
     img: 'hm-auto-0.jpg', guide: 'hm-auto-guide.png', gname: 'Humani-AI작성률-자동개선-이용-안내.png', c: '#1F5BFF', soft: '#F2F6FF', soft2: '#CCD8F6', ink: '#1A3FD6' },
   ah: { name: '[AIHuman] AI 작성률 자동 개선', brand: 'AIHuman', cat: 'AIHuman', disp: 'AIHuman', eye: 'AIHUMAN · AI 작성률 자동 개선', page: 'https://aihuman.ai.kr/',
     img: 'ah-auto-0.jpg', guide: 'ah-auto-guide.png', gname: 'AIHuman-AI작성률-자동개선-이용-안내.png', c: '#1B5BF5', soft: '#F1F5FF', soft2: '#C9D6F5', ink: '#00113A' },
-  cc: { name: '[카피체크] AI 작성률 자동 개선', brand: '카피체크', cat: '', disp: '카피체크', eye: 'COPYCHECK · AI 작성률 자동 개선', page: 'https://copycheck.skkc.co.kr/',
+  cc: { name: '[카피체크] AI 작성률 자동 개선', brand: '카피체크', cat: '컨설팅', disp: '카피체크', eye: 'COPYCHECK · AI 작성률 자동 개선', page: 'https://copycheck.skkc.co.kr/',
     img: 'cc-auto-0.jpg', guide: 'cc-auto-guide.png', gname: '카피체크-AI작성률-자동개선-이용-안내.png', c: '#07875E', soft: '#F2FAF6', soft2: '#CBE6D8', ink: '#066B4B' }
 };
 const B = BR[A];
@@ -64,7 +64,7 @@ await sleep(1800);
 // 3. 상품명
 setVal(deep(sr, e => e.placeholder === '상품명을 입력해 주세요.')[0], NAME);
 // 4. 카테고리(목록이 길면 그 줄까지 굴려서 누름)
-/* 카피체크는 고를 수 있는 분류가 없어(예전 '카피체크' 분류는 목록에 없음) 비워 둠. 카피클린과 같은 '컨설팅'에 넣지 않음(같은 목록에 값이 다른 두 상품이 보이지 않게) */
+/* 카피체크는 고를 수 있는 '카피체크' 분류가 목록에 없어(토큰 상품 170 의 분류는 목록에 안 보임) 성균관컨설팅 상품 분류 '컨설팅'에 둠. 분류는 필수. skkc.co.kr 에는 분류별 상품 목록 쪽이 없어 손님에게 보이지 않음 */
 if (B.cat) {
   const cbtn = deep(sr, e => e.tagName === 'BUTTON' && (e.textContent || '').trim() === '카테고리 선택')[0];
   cbtn.click(); await sleep(800);
