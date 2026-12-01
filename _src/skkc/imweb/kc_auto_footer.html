@@ -14,7 +14,10 @@
         ② 주문서: 문서는 형제 사이트 브라우저에 있으므로 카피클린 파일 칸은 이 주문에서만 화면에서 숨기고, '주문 상품 정보' 아래에 안내 두 줄(결제 뒤 그 사이트로 돌아가 바로 시작 · 결과는 주문자 이메일로도)
         ③ 결제 완료 화면: 이 브라우저에 둔 주문 번호 · 주문 이메일로 자동 개선 서버(am.kcclaim)에 결제를 확인하고, 서버가 돌려준 그 사이트 주소 ?kcpaid=주문 번호&k=열쇠 로 넘김(이메일은 주소에 싣지 않음)
            확인이 안 되면 ?kcpaid=주문 번호 로만 넘김(그 사이트 화면이 이메일을 묻거나 결제 완료 안내 메일의 단추로 이어짐). 가상계좌는 안내 줄만
-        상품 251 쪽 동작은 셋째 판과 같음(글자 · 순서 그대로) -->
+        상품 251 쪽 동작은 셋째 판과 같음(글자 · 순서 그대로)
+     12.01 다섯째 판(대표 12:21 '성균관컨설팅으로 갑자기 보이니까 이탈이 좀 될것같은데 쿠션멘트가 있어야하는거아닌가 짧게라도 안전결제 운영사라던지'):
+        형제 주문서(252 · 253 · 254) 맨 위('주문 상품 정보' 바로 앞)에 안내 상자 '○○ 결제는 운영사 성균관컨설팅의 안전결제로 진행돼요 / 회원가입 없이 결제하고, 끝나면 ○○ 화면으로 바로 돌아가요.'
+        형제 상품 쪽을 건너뛸 때 가리는 화면에 '운영사 성균관컨설팅 안전결제로 연결돼요' 한 줄. 상품 251 쪽은 그대로 -->
 <style>
 [data-kc-file]>div:first-child>p{display:none!important}
 [data-kc-file]>div[data-kc-t]:first-child::before{content:attr(data-kc-t);display:block;font-size:14px;font-weight:600;line-height:1.5;color:#212121}
@@ -35,6 +38,11 @@ html.kc-going body>*:not(#kcCover){visibility:hidden!important}
 [data-kc-sib-note]::after{content:attr(data-kc-sib-note);display:block;margin:14px 0 0;padding:12px 14px;border-radius:10px;background:#f1f5ff;color:#1A3FD6;font-size:13px;font-weight:600;line-height:1.6;white-space:pre-line}
 [data-kc-sib-note][data-kc-sib-b="ah"]::after{color:#00113A}
 [data-kc-sib-note][data-kc-sib-b="cc"]::after{background:#f2faf6;color:#066B4B}
+#kcSibTop{display:flex;gap:12px;align-items:flex-start;margin:0 0 16px;padding:14px 16px;border-radius:12px;background:#f1f5ff;border:1px solid #dbe5ff;font-family:Pretendard,"Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.55;color:#0f172a;text-align:left}
+#kcSibTop[data-b="cc"]{background:#f2faf6;border-color:#cbe6d8}
+#kcSibTop svg{flex:0 0 auto;width:20px;height:20px;margin-top:1px}
+#kcSibTop b{display:block;font-size:14px;font-weight:700;letter-spacing:-.01em;word-break:keep-all}
+#kcSibTop span{display:block;margin-top:2px;font-size:13px;font-weight:500;color:#475569;word-break:keep-all}
 @keyframes kcspin{to{transform:rotate(360deg)}}
 </style>
 <script>
@@ -62,7 +70,7 @@ if(p==='/shop_view'&&(Q('idx')===IDX||SI)&&Q('kc')){
     if(D.getElementById('kcCover')||!D.body)return;
     var c=D.createElement('div');c.id='kcCover';
     c.style.cssText='position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#fff;'+FONT+'color:#0f172a;text-align:center';
-    c.innerHTML='<div><div style="width:34px;height:34px;margin:0 auto 16px;border:3px solid '+(SI?SI.s:'#d7efe3')+';border-top-color:'+(SI?SI.c:'#0a7a4b')+';border-radius:50%;animation:kcspin .8s linear infinite"></div><b style="display:block;font-size:17px;letter-spacing:-.02em">결제 화면을 여는 중이에요</b><p style="margin:6px 0 0;font-size:13px;color:#64748b">'+(SI?SI.n:'카피클린')+' AI 작성률 자동 개선</p></div>';
+    c.innerHTML='<div><div style="width:34px;height:34px;margin:0 auto 16px;border:3px solid '+(SI?SI.s:'#d7efe3')+';border-top-color:'+(SI?SI.c:'#0a7a4b')+';border-radius:50%;animation:kcspin .8s linear infinite"></div><b style="display:block;font-size:17px;letter-spacing:-.02em">결제 화면을 여는 중이에요</b><p style="margin:6px 0 0;font-size:13px;color:#64748b">'+(SI?SI.n:'카피클린')+' AI 작성률 자동 개선</p>'+(SI?'<p style="margin:14px 0 0;font-size:12.5px;font-weight:600;color:#475569"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="'+SI.c+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>운영사 성균관컨설팅 안전결제로 연결돼요</p>':'')+'</div>';
     D.body.appendChild(c);
   };
   window.addEventListener('pageshow',function(e){if(e.persisted)reveal();});   /* 주문서에서 뒤로 돌아온 경우 */
@@ -142,6 +150,14 @@ if(p==='/shop_payment'){
     var s1=sec(/주문 상품 정보/),nt='✓ 결제가 끝나면 '+SB.n+' 화면으로 돌아가 문서 개선이 바로 시작돼요.\n결과 파일은 화면에서 받고, 주문자 이메일로도 보내 드려요.';
     if(s1&&s1.getAttribute('data-kc-sib-note')!==nt)s1.setAttribute('data-kc-sib-note',nt);
     if(s1&&s1.getAttribute('data-kc-sib-b')!==SB.k)s1.setAttribute('data-kc-sib-b',SB.k);
+    /* 다섯째 판: 주문서 맨 위 안내 상자(성균관컨설팅 화면이 갑자기 보여 놀라지 않게) */
+    var tb=D.getElementById('kcSibTop');
+    if(s1&&s1.parentNode&&(!tb||tb.nextElementSibling!==s1)){
+      if(!tb){tb=D.createElement('div');tb.id='kcSibTop';tb.setAttribute('role','note');tb.setAttribute('data-b',SB.k);
+        tb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="'+SB.c+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
+          +'<div><b>'+SB.n+' 결제는 운영사 성균관컨설팅의 안전결제로 진행돼요</b><span>회원가입 없이 결제하고, 끝나면 '+SB.n+' 화면으로 바로 돌아가요.</span></div>';}
+      s1.parentNode.insertBefore(tb,s1);
+    }
   };
   var apply=function(){try{
     if(!mine){var sb=sibFind();if(sb){SB=sb;mine=2;var o2=LG('kc_ord');if(!o2||o2.no!==no||o2.b!==sb.k)LP('kc_ord',{no:no,code:code,at:Date.now(),mail:'',pick:0,b:sb.k});}}
