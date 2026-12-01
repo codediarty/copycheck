@@ -599,7 +599,7 @@ KC_HUM_PATCH = [
     ('<span role="columnheader">자동 휴머나이징<small>AI 휴머나이저</small></span><span role="columnheader" class="is-us">카피클린 전문 에디터<small>AI 작성률 개선</small></span>',
      '<span role="columnheader" class="is-us">카피클린 자동 개선<small>AI 휴머나이저</small></span><span role="columnheader">프리미엄<small>전문 에디터 직접 첨삭</small></span>'),
     ('<span role="cell" data-k="자동 휴머나이징">프로그램이 글 전체를 한 번에 바꿉니다</span><span role="cell" class="is-us" data-k="카피클린 전문 에디터">에디터가 문서를 읽고 문장마다 직접 다듬습니다</span>',
-     '<span role="cell" class="is-us" data-k="자동 개선">문서를 통째로 한 번에 다듬습니다</span><span role="cell" data-k="프리미엄">에디터가 문서를 읽고 문장마다 직접 다듬습니다</span>'),
+     '<span role="cell" class="is-us" data-k="자동 개선">문서 전체의 AI 패턴을 개선하여 AI 작성률을 낮춥니다</span><span role="cell" data-k="프리미엄">에디터가 문서를 읽고 문장마다 직접 다듬습니다</span>'),
     ('<b role="rowheader">뜻 · 전문 용어</b><span role="cell" data-k="자동 휴머나이징">뜻이 바뀌거나 용어가 어색해질 수 있어 다시 읽어 봐야 합니다</span><span role="cell" class="is-us" data-k="카피클린 전문 에디터">원문의 의미 · 논지 · 데이터와 전공 용어를 지킵니다</span>',
      '<b role="rowheader">걸리는 시간</b><span role="cell" class="is-us" data-k="자동 개선">결제 후 몇 분</span><span role="cell" data-k="프리미엄">분량에 따라 며칠</span>'),
     ('<b role="rowheader">결과 확인</b><span role="cell" data-k="자동 휴머나이징">바뀐 글을 직접 다시 검사해야 합니다</span><span role="cell" class="is-us" data-k="카피클린 전문 에디터">개선 뒤 AI 작성률을 다시 검사해 함께 전달합니다</span>',
