@@ -607,7 +607,7 @@ KC_HUM_PATCH = [
     ('<b role="rowheader">속도 · 비용</b><span role="cell" data-k="자동 휴머나이징">빠르고 비용이 낮은 편입니다</span><span role="cell" class="is-us" data-k="카피클린 전문 에디터">분량 · 개선 구간 · 마감일에 맞춘 맞춤 견적</span>',
      '<b role="rowheader">비용</b><span role="cell" class="is-us" data-k="자동 개선">문서 1건 {{PRICE}}</span><span role="cell" data-k="프리미엄">별도 견적</span>'),
     ('<b role="rowheader">알맞은 글</b><span role="cell" data-k="자동 휴머나이징">짧은 글을 빠르게 바꿔 볼 때</span><span role="cell" class="is-us" data-k="카피클린 전문 에디터">논문 · 과제 · 자기소개서처럼 뜻과 완성도가 중요한 글</span>',
-     '<b role="rowheader">알맞은 때</b><span role="cell" class="is-us" data-k="자동 개선">제출이 급하고 문서를 통째로 낮추고 싶을 때</span><span role="cell" data-k="프리미엄">문장 하나하나 사람 손으로 다듬고 싶을 때</span>'),
+     '<b role="rowheader">알맞은 때</b><span role="cell" class="is-us" data-k="자동 개선">제출이 급하고 문서의 AI 작성률을 통째로 낮추고 싶을 때</span><span role="cell" data-k="프리미엄">문장 하나하나 사람 손으로 다듬고 싶을 때</span>'),
     ('전담 에디터가 한국어 문서를 직접 다듬는 전문 에디터 문장 개선 서비스로, 개선 뒤 AI 작성률을 다시 확인해 함께 전달합니다.',
      '무료 검사로 먼저 확인하고, 결제하면 문서를 자동으로 개선해 같은 형식의 파일로 드립니다.'),
     ('<li><b>04</b><span>비용과 일정을 미리 분명하게 알려 주는지</span></li>', '<li><b>04</b><span>비용을 미리 분명하게 알려 주는지</span></li>'),
