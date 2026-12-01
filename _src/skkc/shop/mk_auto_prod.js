@@ -6,7 +6,7 @@ const BR = {
     img: 'hm-auto-0.jpg', guide: 'hm-auto-guide.png', gname: 'Humani-AI작성률-자동개선-이용-안내.png', c: '#1F5BFF', soft: '#F2F6FF', soft2: '#CCD8F6', ink: '#1A3FD6' },
   ah: { name: '[AIHuman] AI 작성률 자동 개선', brand: 'AIHuman', cat: 'AIHuman', disp: 'AIHuman', eye: 'AIHUMAN · AI 작성률 자동 개선', page: 'https://aihuman.ai.kr/',
     img: 'ah-auto-0.jpg', guide: 'ah-auto-guide.png', gname: 'AIHuman-AI작성률-자동개선-이용-안내.png', c: '#1B5BF5', soft: '#F1F5FF', soft2: '#C9D6F5', ink: '#00113A' },
-  cc: { name: '[카피체크] AI 작성률 자동 개선', brand: '카피체크', cat: '카피체크', disp: '카피체크', eye: 'COPYCHECK · AI 작성률 자동 개선', page: 'https://copycheck.skkc.co.kr/',
+  cc: { name: '[카피체크] AI 작성률 자동 개선', brand: '카피체크', cat: '', disp: '카피체크', eye: 'COPYCHECK · AI 작성률 자동 개선', page: 'https://copycheck.skkc.co.kr/',
     img: 'cc-auto-0.jpg', guide: 'cc-auto-guide.png', gname: '카피체크-AI작성률-자동개선-이용-안내.png', c: '#07875E', soft: '#F2FAF6', soft2: '#CBE6D8', ink: '#066B4B' }
 };
 const B = BR[A];
@@ -64,14 +64,17 @@ await sleep(1800);
 // 3. 상품명
 setVal(deep(sr, e => e.placeholder === '상품명을 입력해 주세요.')[0], NAME);
 // 4. 카테고리(목록이 길면 그 줄까지 굴려서 누름)
-const cbtn = deep(sr, e => e.tagName === 'BUTTON' && (e.textContent || '').trim() === '카테고리 선택')[0];
-cbtn.click(); await sleep(800);
-let cs = deep(document, e => e.children.length === 0 && (e.textContent || '').trim() === B.cat)[0];
-if (!cs) throw new Error('no category option ' + B.cat);
-try { cs.scrollIntoView({ block: 'center' }); } catch (e) { /* 그대로 */ }
-await sleep(300);
-(cs.closest('label') || cs.parentElement).click(); await sleep(500);
-cbtn.click(); await sleep(400);
+/* 카피체크는 고를 수 있는 분류가 없어(예전 '카피체크' 분류는 목록에 없음) 비워 둠. 카피클린과 같은 '컨설팅'에 넣지 않음(같은 목록에 값이 다른 두 상품이 보이지 않게) */
+if (B.cat) {
+  const cbtn = deep(sr, e => e.tagName === 'BUTTON' && (e.textContent || '').trim() === '카테고리 선택')[0];
+  cbtn.click(); await sleep(800);
+  let cs = deep(document, e => e.children.length === 0 && (e.textContent || '').trim() === B.cat)[0];
+  if (!cs) throw new Error('no category option ' + B.cat);
+  try { cs.scrollIntoView({ block: 'center' }); } catch (e) { /* 그대로 */ }
+  await sleep(300);
+  (cs.closest('label') || cs.parentElement).click(); await sleep(500);
+  cbtn.click(); await sleep(400);
+}
 // 5. 요약 설명(첫 Froala)
 let ins = (window.FroalaEditor && FroalaEditor.INSTANCES || []).filter(i => i.el && i.el.isConnected);
 ins[0].html.set(SUM); ins[0].undo && ins[0].undo.saveStep(); ins[0].events.trigger('contentChanged');
@@ -106,7 +109,7 @@ if (sw && sw.getAttribute('aria-checked') !== 'true') { sw.click(); await sleep(
 // 확인
 const okName = deep(sr, e => e.placeholder === '상품명을 입력해 주세요.')[0].value === NAME;
 const okPrice = p0[0].value.replace(/,/g, '') === String(PRICE);
-const okCat = deep(sr, e => e.tagName === 'BUTTON' && (e.textContent || '').trim().startsWith(B.cat)).length > 0;
+const okCat = !B.cat || deep(sr, e => e.tagName === 'BUTTON' && (e.textContent || '').trim().startsWith(B.cat)).length > 0;
 const okDisc = ['쇼핑 등급 할인', '쿠폰 할인'].every(t => { const cb = deep(sr, e => e.tagName === 'INPUT' && e.type === 'checkbox' && e.closest('label') && e.closest('label').textContent.trim() === t)[0]; return cb && !cb.checked; });
 const okFile = deep(sr, e => e.children.length === 0 && /이용-안내\.png/.test(e.textContent || '')).length + deep(sr, e => /이용-안내\.png\d/.test(e.textContent || '') && e.children.length < 3).length > 0;
 const okImg = deep(sr, e => e.tagName === 'IMG' && vis(e) && /cdn/.test(e.getAttribute('src') || '')).length > 0;
