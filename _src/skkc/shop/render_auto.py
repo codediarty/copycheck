@@ -5,6 +5,7 @@
   한글·워드·PDF·텍스트 / AI 패턴 제거 · 원문 의미 유지
   대표 12.01 11:44: 카드 알약 '이메일 자동 발송' → '개선 결과물 이메일로 10분 이내 발송'
   대표 12.01 12:18: 안내 시간 10분 → 5분 이내(알약 · 큰 숫자 · 이용 안내 STEP 02)
+  대표 12.01 12:27: 큰 글씨와 아래 오른쪽을 서로 바꿈 → 큰 글씨 'AI 패턴 제거 / 원문 의미 유지', 아래 오른쪽 '5분 이내 개선 완료'
   python3 render_auto.py  ->  auto/kc-0.jpg(카피클린 상품 251 새 대표 그림) · auto/{hm,ah,cc}-auto-0.jpg(형제 세 곳 750x750)
                                auto/{hm,ah,cc}-auto-guide.png(디지털 파일 '이용 안내' 1200x800)
 값은 그림에 넣지 않음(상품 값만 바꾸면 되게). 예전 kc-0.jpg · render_kc1.py 는 그대로 둠"""
@@ -74,6 +75,8 @@ def thumb_html(b):
 .big b{font-size:112px;font-weight:850;letter-spacing:-0.05em;line-height:.95}
 .big span{font-size:38px;font-weight:800}
 .big em{font-style:normal;font-size:24px;font-weight:700;color:rgba(%(soft)s,.8)}
+.big2{margin-top:20px}
+.big2 b{display:block;font-size:56px;font-weight:850;letter-spacing:-0.045em;line-height:1.1}
 .ft{position:absolute;left:34px;right:34px;bottom:28px;display:flex;align-items:flex-end;justify-content:space-between}
 .ft small{font-size:15px;font-weight:700;color:rgba(%(soft)s,.75)}
 .ft strong{font-size:22px;font-weight:800;letter-spacing:-0.02em;color:%(strong)s}
@@ -87,8 +90,8 @@ def thumb_html(b):
 <div class="pn">
  <div class="t1"><i><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i>AI 작성률 자동 개선</div>
  <div class="pl"><span>결제 즉시 시작</span><span>문서 전체 개선</span><span>개선 결과물 이메일로 5분 이내 발송</span></div>
- <div class="big"><b>5</b><span>분 이내</span><em>개선 완료</em></div>
- <div class="ft"><small>한글 · 워드 · PDF · 텍스트</small><strong>AI 패턴 제거 · 원문 의미 유지</strong></div>
+ <div class="big2"><b>AI 패턴 제거</b><b>원문 의미 유지</b></div>
+ <div class="ft"><small>한글 · 워드 · PDF · 텍스트</small><strong>5분 이내 개선 완료</strong></div>
 </div>
 <p class="ti">AI 작성률 자동 개선</p>
 <div class="ck"><p>%(c1)s올린 것과 같은 형식의 파일을 화면과 메일로 받아요</p><p>%(c2)s개선 전후 AI 작성률을 함께 알려 드려요</p></div>
