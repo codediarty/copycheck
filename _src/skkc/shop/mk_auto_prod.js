@@ -36,7 +36,7 @@ async function setFile(input, url, name, type) {
   return b.size;
 }
 const NAME = B.name;
-const SUM = '<p>' + B.disp + '에서 무료로 검사한 문서의 AI 작성률을 결제 즉시 자동으로 낮춰, 올린 것과 같은 형식의 파일로 드리는 상품입니다. 문서 전체 개선 · 이메일 자동 발송 · 보통 10분 이내 완료.</p>';
+const SUM = '<p>' + B.disp + '에서 무료로 검사한 문서의 AI 작성률을 결제 즉시 자동으로 낮춰, 올린 것과 같은 형식의 파일로 드리는 상품입니다. 문서 전체 개선 · 이메일 자동 발송 · 보통 5분 이내 완료.</p>';
 const TD = 'width:46px;padding:14px 0;vertical-align:top;font-size:15px;font-weight:800;color:' + B.c + ';';
 const row = (no, t, d, last) => '<tr><td style="' + TD + (last ? '' : 'border-bottom:1px solid #eef2f6;') + '">' + no + '</td><td style="padding:14px 0;' + (last ? '' : 'border-bottom:1px solid #eef2f6;') + '"><strong style="font-size:16px;color:#0f172a;">' + t + '</strong><br><span style="font-size:15px;color:#475569;">' + d + '</span></td></tr>';
 const DETAIL = '<div style="max-width:760px;margin:0 auto;font-family:\'Pretendard Variable\',Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;color:#0f172a;line-height:1.7;word-break:keep-all;">'
@@ -47,7 +47,7 @@ const DETAIL = '<div style="max-width:760px;margin:0 auto;font-family:\'Pretenda
  + '<p style="margin:30px 0 4px;font-size:17px;font-weight:800;color:#0f172a;">진행 순서</p><table style="width:100%;border-collapse:collapse;"><tbody>'
  + row('01', '무료 검사', B.disp + '에서 문서를 올려 AI 작성률을 먼저 확인해요.')
  + row('02', '결제', '검사 결과 화면에서 바로 결제해요. 회원가입은 필요 없어요.')
- + row('03', '자동 개선', '결제가 끝나면 ' + B.disp + ' 화면으로 돌아가 바로 시작돼요. 보통 10분 이내에 끝나요.')
+ + row('03', '자동 개선', '결제가 끝나면 ' + B.disp + ' 화면으로 돌아가 바로 시작돼요. 보통 5분 이내에 끝나요.')
  + row('04', '파일 받기', '같은 형식의 파일을 화면에서 내려받고, 주문서에 적은 이메일로도 자동으로 보내 드려요.', true)
  + '</tbody></table>'
  + '<div style="margin:28px 0 0;padding:18px 20px;border-radius:14px;background:' + B.soft + ';border:1px solid ' + B.soft2 + ';"><p style="margin:0;font-size:15px;color:' + B.ink + ';"><strong>아직 검사 전이라면</strong> 먼저 <a href="' + B.page + '" style="color:' + B.c + ';font-weight:700;">' + B.disp + ' 무료 검사</a>부터 해 주세요. 검사한 문서 그대로 결제와 개선으로 이어져요.</p></div>'

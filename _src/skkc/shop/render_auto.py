@@ -4,6 +4,7 @@
   AI 작성률 자동 개선 / 결제 즉시 시작 · 문서 전체 개선 · 이메일 자동 발송 / 10분 이내 개선 완료 /
   한글·워드·PDF·텍스트 / AI 패턴 제거 · 원문 의미 유지
   대표 12.01 11:44: 카드 알약 '이메일 자동 발송' → '개선 결과물 이메일로 10분 이내 발송'
+  대표 12.01 12:18: 안내 시간 10분 → 5분 이내(알약 · 큰 숫자 · 이용 안내 STEP 02)
   python3 render_auto.py  ->  auto/kc-0.jpg(카피클린 상품 251 새 대표 그림) · auto/{hm,ah,cc}-auto-0.jpg(형제 세 곳 750x750)
                                auto/{hm,ah,cc}-auto-guide.png(디지털 파일 '이용 안내' 1200x800)
 값은 그림에 넣지 않음(상품 값만 바꾸면 되게). 예전 kc-0.jpg · render_kc1.py 는 그대로 둠"""
@@ -85,8 +86,8 @@ def thumb_html(b):
 <div class="hd">%(head)s<span class="dm">%(dom)s</span></div>
 <div class="pn">
  <div class="t1"><i><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i>AI 작성률 자동 개선</div>
- <div class="pl"><span>결제 즉시 시작</span><span>문서 전체 개선</span><span>개선 결과물 이메일로 10분 이내 발송</span></div>
- <div class="big"><b>10</b><span>분 이내</span><em>개선 완료</em></div>
+ <div class="pl"><span>결제 즉시 시작</span><span>문서 전체 개선</span><span>개선 결과물 이메일로 5분 이내 발송</span></div>
+ <div class="big"><b>5</b><span>분 이내</span><em>개선 완료</em></div>
  <div class="ft"><small>한글 · 워드 · PDF · 텍스트</small><strong>AI 패턴 제거 · 원문 의미 유지</strong></div>
 </div>
 <p class="ti">AI 작성률 자동 개선</p>
@@ -118,7 +119,7 @@ h1 em{font-style:normal;color:%(acc)s}
 <p class="sub">결제가 끝나면 결제한 창에서 문서 개선이 바로 시작돼요.<br>창을 닫았다면 결제 완료 메일의 <b>개선된 문서 받기</b> 단추를 눌러 주세요.</p>
 <div class="st">
  <div class="s"><em>STEP 01</em><b>결제 완료</b><p>결제가 확인되면 메일로도 이어서 받는 단추를 보내 드려요.</p></div>
- <div class="s"><em>STEP 02</em><b>자동 개선</b><p>검사한 문서의 AI 패턴 문장을 엔진이 바로 다듬어요. 보통 10분 이내.</p></div>
+ <div class="s"><em>STEP 02</em><b>자동 개선</b><p>검사한 문서의 AI 패턴 문장을 엔진이 바로 다듬어요. 보통 5분 이내.</p></div>
  <div class="s"><em>STEP 03</em><b>파일 받기</b><p>올린 것과 같은 형식의 파일을 화면에서 내려받고 메일로도 받아요.</p></div>
  <div class="s"><em>STEP 04</em><b>확인하기</b><p>개선 전후 AI 작성률을 보고, 숫자 · 인용 · 고유명사는 원문과 대조해요.</p></div>
 </div>
