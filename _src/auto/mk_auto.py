@@ -36,6 +36,9 @@ rep("'<ul class=\"kc-inc\"><li>' + ico('check') + '블라인드된 문장까지 
     "'<ul class=\"kc-inc\">' + (CFG.inc || ['블라인드된 문장까지 한 번에 개선', '올린 파일과 같은 형식으로 받기', '결제 후 바로 시작, 몇 분이면 끝']).map(function (x) { return '<li>' + ico('check') + esc(x) + '</li>'; }).join('') + '</ul>' +")
 rep("              '<div class=\"kc-cta__links\"><a href=\"' + esc(CFG.chatUrl || 'https://skcdesk.channel.io/home') + '\" data-kc-chat=\"prem\" target=\"_blank\" rel=\"noopener\">전문 에디터 직접 첨삭 · 프리미엄(별도 견적)' + ico('arrow') + '</a></div>'\n",
     "              (PREM() ? '<div class=\"kc-cta__links\"><a href=\"' + esc(CFG.chatUrl || 'https://skcdesk.channel.io/home') + '\" data-kc-chat=\"prem\" target=\"_blank\" rel=\"noopener\">전문 에디터 직접 첨삭 · 프리미엄(별도 견적)' + ico('arrow') + '</a></div>' : '')\n")
+# 12.01 12:21 대표 '성균관컨설팅으로 갑자기 보이니까 쿠션멘트': 결제 단추 아래 작은 글을 형제는 '결제는 ○○ 운영사 성균관컨설팅의 안전결제로 진행돼요.'(CFG.fine)
+rep("'<p class=\"kc-cta__fine\">결과 파일은 화면과 메일로 받아요.</p>' +",
+    "'<p class=\"kc-cta__fine\">' + esc(CFG.fine || '결과 파일은 화면과 메일로 받아요.') + '</p>' +")
 rep("L.push('[카피클린 검사 결과] AI 작성률 '", "L.push('[' + BN() + ' 검사 결과] AI 작성률 '")
 rep("    L.push('전문 에디터 직접 첨삭(프리미엄) 견적을 받고 싶어요.');", "    L.push(PREM() ? '전문 에디터 직접 첨삭(프리미엄) 견적을 받고 싶어요.' : '자동 개선 문의예요.');")
 rep("    if (!ok) { copyText(m); window.open(CFG.chatUrl || 'https://skcdesk.channel.io/home', '_blank', 'noopener'); }",
