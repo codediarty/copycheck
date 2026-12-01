@@ -4,11 +4,17 @@
      ② 주문서의 파일 칸: 검사한 문서를 미리 넣어 두고 칸 글을 쉬운 말로 바꿈. 파일 없이 '결제하기'를 누르면 한 번만 알려 줌(다시 누르면 결제됨)
         파일 칸 묶음을 '주문 상품 정보' 바로 아래로 올려 보이게 함(보이는 순서만 바꿈, 11.30 19:1x 대표 '화면이 짤리는데 더 올릴 순 없나')
      ③ 결제 완료 화면에서 /ai-humanizer?kcpaid=주문 번호 로 넘어가 문서 개선이 바로 시작됨(가상계좌는 안내 줄만)
-     주문 번호 · 주문 이메일 · 고른 파일은 이 브라우저에만 둠(결제 뒤 본인 확인과 문서 개선에 씀). 이 코드가 서버로 보내는 것은 없음.
+     주문 번호 · 주문 이메일 · 고른 파일은 이 브라우저에만 둠(결제 뒤 본인 확인과 문서 개선에 씀). 이 코드가 서버로 보내는 것은 없음(12.01 형제 주문만 ③ 에서 주문 번호 · 주문 이메일을 자동 개선 서버로 보내 결제를 확인함. 서버는 이메일을 지문으로만 비교).
      11.30 22:35 대표: 파일 칸 묶음 제목 '추가정보 입력'을 '개선 대상 문서'로 보이게 하고(글자는 그대로 두고 화면에만, 다른 코드가 이 제목으로 칸을 찾음) 그 밑 '개선할 문서'는 뺌.
         미리 넣은 문서 안내는 '✓ 검사한 문서가 자동으로 업로드되었습니다. / AI 문장 패턴 개선 완료 후 결과 파일을 이메일로 보내드립니다.' 두 줄.
         묶음에 다른 칸이 보이면 제목은 그대로 두고 칸 이름만 '개선 대상 문서'
-     상품 251 이 없는 결제에는 아무 일도 하지 않음. 이 덩어리를 지우면 예전 주문서로 돌아감 -->
+     상품 251 이 없는 결제에는 아무 일도 하지 않음. 이 덩어리를 지우면 예전 주문서로 돌아감
+     12.01 넷째 판(대표 09:41 'Humani, AIHuman, 카피체크도 카피클린처럼 풀 자동화로 19,900원'): 형제 세 곳 상품 252 Humani · 253 AIHuman · 254 카피체크
+        ① 같은 방법으로 상품 쪽 건너뜀(가리는 화면의 이름 · 색만 브랜드별)
+        ② 주문서: 문서는 형제 사이트 브라우저에 있으므로 카피클린 파일 칸은 이 주문에서만 화면에서 숨기고, '주문 상품 정보' 아래에 안내 두 줄(결제 뒤 그 사이트로 돌아가 바로 시작 · 결과는 주문자 이메일로도)
+        ③ 결제 완료 화면: 이 브라우저에 둔 주문 번호 · 주문 이메일로 자동 개선 서버(am.kcclaim)에 결제를 확인하고, 서버가 돌려준 그 사이트 주소 ?kcpaid=주문 번호&k=열쇠 로 넘김(이메일은 주소에 싣지 않음)
+           확인이 안 되면 ?kcpaid=주문 번호 로만 넘김(그 사이트 화면이 이메일을 묻거나 결제 완료 안내 메일의 단추로 이어짐). 가상계좌는 안내 줄만
+        상품 251 쪽 동작은 셋째 판과 같음(글자 · 순서 그대로) -->
 <style>
 [data-kc-file]>div:first-child>p{display:none!important}
 [data-kc-file]>div[data-kc-t]:first-child::before{content:attr(data-kc-t);display:block;font-size:14px;font-weight:600;line-height:1.5;color:#212121}
@@ -25,19 +31,30 @@
 [data-kc-col]>[data-kc-up]{order:2}
 @media (min-width:768px){[data-kc-title]{margin-top:28px!important;margin-bottom:32px!important}}
 html.kc-going body>*:not(#kcCover){visibility:hidden!important}
+[data-kc-sib-hide]{display:none!important}
+[data-kc-sib-note]::after{content:attr(data-kc-sib-note);display:block;margin:14px 0 0;padding:12px 14px;border-radius:10px;background:#f1f5ff;color:#1A3FD6;font-size:13px;font-weight:600;line-height:1.6;white-space:pre-line}
+[data-kc-sib-note][data-kc-sib-b="ah"]::after{color:#00113A}
+[data-kc-sib-note][data-kc-sib-b="cc"]::after{background:#f2faf6;color:#066B4B}
 @keyframes kcspin{to{transform:rotate(360deg)}}
 </style>
 <script>
 (function(){try{
 var IDX='251',D=document,p=location.pathname.replace(/\/+$/,'');
+var SIB={'252':{k:'hm',n:'Humani',t:'[Humani]',u:'https://humanai.io.kr/',c:'#1F5BFF',s:'#dbe5ff'},
+ '253':{k:'ah',n:'AIHuman',t:'[AIHuman]',u:'https://aihuman.ai.kr/',c:'#1B5BF5',s:'#d9e3fd'},
+ '254':{k:'cc',n:'카피체크',t:'[카피체크]',u:'https://copycheck.skkc.co.kr/',c:'#07875E',s:'#d3efe3'}};
+var KAPI='https://script.google.com/macros/s/AKfycbyxjGaM4T0uijCQtR6RHHfxTvkzdex1aYvqaq3pRy_Xlc2NvPojXdsgoAmrw-3GkURYnw/exec';
+var sibOfKey=function(k){for(var x in SIB){if(SIB[x].k===k)return SIB[x];}return null;};
+var sibOfText=function(t){t=String(t||'');for(var x in SIB){if(t.indexOf(SIB[x].t+' AI 작성률 자동 개선')>=0)return SIB[x];}return null;};
 var Q=function(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}};
 var LG=function(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}};
 var LP=function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
 var FONT='font-family:Pretendard,"Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;';
 
 /* ① 상품 쪽: 카피클린 쪽에서 넘어오면 건너뛰고 바로 주문서로 */
-if(p==='/shop_view'&&Q('idx')===IDX&&Q('kc')){
-  var back=location.pathname+'?idx='+IDX;
+var SI=SIB[Q('idx')]||null;
+if(p==='/shop_view'&&(Q('idx')===IDX||SI)&&Q('kc')){
+  var back=location.pathname+'?idx='+(SI?Q('idx'):IDX);
   try{history.replaceState(null,'',back);}catch(e){}
   D.documentElement.classList.add('kc-going');
   var reveal=function(){D.documentElement.classList.remove('kc-going');var c=D.getElementById('kcCover');if(c)c.remove();};
@@ -45,7 +62,7 @@ if(p==='/shop_view'&&Q('idx')===IDX&&Q('kc')){
     if(D.getElementById('kcCover')||!D.body)return;
     var c=D.createElement('div');c.id='kcCover';
     c.style.cssText='position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#fff;'+FONT+'color:#0f172a;text-align:center';
-    c.innerHTML='<div><div style="width:34px;height:34px;margin:0 auto 16px;border:3px solid #d7efe3;border-top-color:#0a7a4b;border-radius:50%;animation:kcspin .8s linear infinite"></div><b style="display:block;font-size:17px;letter-spacing:-.02em">결제 화면을 여는 중이에요</b><p style="margin:6px 0 0;font-size:13px;color:#64748b">카피클린 AI 작성률 자동 개선</p></div>';
+    c.innerHTML='<div><div style="width:34px;height:34px;margin:0 auto 16px;border:3px solid '+(SI?SI.s:'#d7efe3')+';border-top-color:'+(SI?SI.c:'#0a7a4b')+';border-radius:50%;animation:kcspin .8s linear infinite"></div><b style="display:block;font-size:17px;letter-spacing:-.02em">결제 화면을 여는 중이에요</b><p style="margin:6px 0 0;font-size:13px;color:#64748b">'+(SI?SI.n:'카피클린')+' AI 작성률 자동 개선</p></div>';
     D.body.appendChild(c);
   };
   window.addEventListener('pageshow',function(e){if(e.persisted)reveal();});   /* 주문서에서 뒤로 돌아온 경우 */
@@ -117,10 +134,21 @@ if(p==='/shop_payment'){
       setTimeout(run,350);
     });
   };
+  var SB=null;
+  var sibFind=function(){var x,s=sec(/주문 상품 정보/);for(x in SIB){if(D.querySelector('a[href*="shop_view/?idx='+x+'"]'))return SIB[x];}return s?sibOfText(s.textContent||''):null;};
+  var sibPaint=function(){   /* 형제 주문: 카피클린 파일 칸은 이 주문서에서만 숨기고(문서는 그 사이트 브라우저에 있음), 주문 상품 아래에 안내 두 줄.
+                                 '추가정보 입력' 묶음 숨기기 · 다시 보이기는 머리 칸의 주문서 이메일 코드(data-amtok-hide)가 맡으므로 여기서는 묶음을 건드리지 않음 */
+    var b=block();if(b&&!b.hasAttribute('data-kc-sib-hide'))b.setAttribute('data-kc-sib-hide','');
+    var s1=sec(/주문 상품 정보/),nt='✓ 결제가 끝나면 '+SB.n+' 화면으로 돌아가 문서 개선이 바로 시작돼요.\n결과 파일은 화면에서 받고, 주문자 이메일로도 보내 드려요.';
+    if(s1&&s1.getAttribute('data-kc-sib-note')!==nt)s1.setAttribute('data-kc-sib-note',nt);
+    if(s1&&s1.getAttribute('data-kc-sib-b')!==SB.k)s1.setAttribute('data-kc-sib-b',SB.k);
+  };
   var apply=function(){try{
+    if(!mine){var sb=sibFind();if(sb){SB=sb;mine=2;var o2=LG('kc_ord');if(!o2||o2.no!==no||o2.b!==sb.k)LP('kc_ord',{no:no,code:code,at:Date.now(),mail:'',pick:0,b:sb.k});}}
+    if(mine===2){sibPaint();if(!late){late=1;setTimeout(run,600);setTimeout(run,1500);setTimeout(run,3000);}return;}
     if(!mine){
       var hit=!!D.querySelector('a[href*="shop_view/?idx='+IDX+'"]'),s=sec(/주문 상품 정보/);
-      if(!hit&&s&&/AI 작성률 자동 개선/.test(s.textContent||''))hit=true;
+      if(!hit&&s&&/AI 작성률 자동 개선/.test(s.textContent||'')&&!sibOfText(s.textContent||''))hit=true;
       if(!hit){if(s&&s.querySelector('li')&&/\d\s*원/.test(s.textContent||'')){if(++miss>=3){mine=-1;if(obs)obs.disconnect();}else setTimeout(run,500);}return;}   /* 다른 상품 주문서: 세 번 확인하고 끝 */
       mine=1;var o=LG('kc_ord');if(!o||o.no!==no)LP('kc_ord',{no:no,code:code,at:Date.now(),mail:'',pick:0});
     }
@@ -142,6 +170,14 @@ if(p==='/shop_payment'){
     setTimeout(run,350);
   }catch(x){}},true);
   D.addEventListener('click',function(e){try{
+    if(mine===2){
+      var t2=e.composedPath?e.composedPath()[0]:e.target,bt2=t2&&t2.closest?t2.closest('button,[role="button"]'):null;
+      if(!bt2||!/결제하기/.test(bt2.textContent||''))return;
+      var em2=D.querySelector('input[name=ordererEmail]'),o3=LG('kc_ord')||{};
+      if(o3.no!==no)o3={no:no,code:code};
+      o3.at=Date.now();o3.b=SB?SB.k:o3.b;o3.pick=0;o3.mail=em2?String(em2.value||'').trim().toLowerCase().slice(0,120):'';LP('kc_ord',o3);
+      return;
+    }
     if(mine!==1)return;
     var t=e.composedPath?e.composedPath()[0]:e.target,btn=t&&t.closest?t.closest('button,[role="button"]'):null;
     if(!btn)return;
@@ -175,6 +211,8 @@ if(p.indexOf('/shop_payment_complete')===0){
     var n=match?o.no:n2;if(!n){var m=/주문\s*번호[^0-9]{0,12}([0-9]{8,20})/.exec(txt);n=m?m[1]:'';}
     if(!n)return;
     var again=false;try{again=!!sessionStorage.getItem('kc_go_'+n);sessionStorage.setItem('kc_go_'+n,'1');}catch(e){}
+    var SB=match&&o.b?sibOfKey(o.b):sibOfText(txt);
+    if(SB){sibDone(SB,n,txt,match?o:null,again);return;}
     var url='/ai-humanizer?kcpaid='+n,dep=/가상계좌|입금 ?계좌|입금 ?기한|무통장/.test(txt);
     var bar=D.createElement('div');
     bar.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;padding:16px 20px calc(16px + env(safe-area-inset-bottom));background:#0f172a;color:#fff;font-weight:600;font-size:15px;line-height:1.5;'+FONT+'box-shadow:0 -10px 30px rgba(15,23,42,.25)';
@@ -182,6 +220,35 @@ if(p.indexOf('/shop_payment_complete')===0){
     D.body.appendChild(bar);
     if(!dep&&!again)setTimeout(function(){location.replace(url);},1500);
   }catch(e){clearInterval(iv);}},300);
+  /* 형제 주문: 결제 확인 → 그 사이트로(서버가 돌려준 주소 · 열쇠). 이메일은 주소에 싣지 않음 */
+  var sibDone=function(SB,n,txt,o,again){
+    var dep=/가상계좌|입금 ?계좌|입금 ?기한|무통장/.test(txt),base=SB.u+'?kcpaid='+n,cur=base,t0=Date.now(),tries=0,done=false;
+    var bar=D.createElement('div'),msg=D.createElement('span'),a=D.createElement('a');
+    bar.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;padding:16px 20px calc(16px + env(safe-area-inset-bottom));background:#0f172a;color:#fff;font-weight:600;font-size:15px;line-height:1.5;'+FONT+'box-shadow:0 -10px 30px rgba(15,23,42,.25)';
+    a.style.cssText='padding:10px 18px;border-radius:10px;background:'+SB.c+';color:#fff;font-weight:800;text-decoration:none';
+    msg.textContent=dep?'입금이 확인되면 이메일로 시작 단추를 보내 드려요.':'결제가 끝났어요. '+SB.n+' 화면에서 문서 개선을 시작해요.';
+    a.textContent=dep?'진행 화면 열기':'문서 개선 시작';a.href=base;
+    bar.appendChild(msg);bar.appendChild(a);D.body.appendChild(bar);
+    if(dep||again)return;
+    var go=function(u){if(done)return;done=true;a.href=u;location.replace(u);};
+    var cid='kcf'+Math.random().toString(36).slice(2,10);
+    var ask=function(){
+      if(done)return;
+      if(!o||!o.mail||Date.now()-t0>45000){go(cur);return;}
+      tries++;
+      var ctl='AbortController' in window?new AbortController():null,tm=ctl?setTimeout(function(){ctl.abort();},20000):0;
+      fetch(KAPI,{method:'POST',body:JSON.stringify({action:'am.kcclaim',_o:location.hostname,cid:cid,no:n,mail:o.mail}),redirect:'follow',signal:ctl?ctl.signal:undefined})
+        .then(function(r){return r.json();})
+        .then(function(r){
+          if(tm)clearTimeout(tm);
+          if(r&&r.ok&&r.page&&r.k&&/^https:\/\/[a-z0-9.-]+\//i.test(r.page)){cur=r.page+(r.page.indexOf('?')<0?'?':'&')+'kcpaid='+n+'&k='+encodeURIComponent(r.k);go(cur);return;}
+          if(r&&r.ok&&(r.state==='wait'||r.state==='need')&&tries<12){setTimeout(ask,2500);return;}
+          if(r&&r.ok&&(r.state==='none'||r.state==='bad')){msg.textContent='주문을 확인하지 못했어요. '+SB.n+' 화면에서 이어서 확인해 주세요.';return;}
+          go(cur);
+        },function(){if(tm)clearTimeout(tm);if(tries<4){setTimeout(ask,2500);return;}go(cur);});
+    };
+    setTimeout(ask,400);
+  };
 }
 }catch(e){}})();
 </script>
