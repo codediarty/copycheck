@@ -14,6 +14,7 @@
 | skkc-logo-dark.png · skkc-logo-dark-200.png | 투명, 흰 글자 | 어두운 바탕 |
 | skkc-mark-512.png | 512 투명 | 집 마크 일반용 |
 | skkc-mark-512-white.png | 512 흰 바탕 | 검색용 조직 로고(JSON-LD Organization.logo) |
-| favicon.ico | 16 · 32 · 48 흰 둥근 타일 | 아임웹 파비콘(밝은 · 어두운 탭 모두 보이게) |
+| favicon.ico | 16 · 32 · 48 흰 둥근 타일 | 아임웹 파비콘 .ico(밝은 · 어두운 탭 모두 보이게) |
+| skkc-favicon-512.png | 512 흰 바탕, 마크 폭 90% | 아임웹 파비콘 .png(휴대폰 홈 화면 · 검색 결과 아이콘 152 · 196 이 여기서 만들어짐) |
 | skkc-icon-196.png · skkc-icon-180.png | 흰 바탕 | 아임웹 모바일 아이콘 · 홈 화면 |
 | og-skkc.png | 1200x630 남색 | 링크 미리보기(대표 공유 그림) |
