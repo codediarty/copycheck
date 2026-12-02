@@ -25,3 +25,10 @@
 - A 안: 한글 여섯 글자 사이를 원본 기준 8px 씩 벌림(글자 사이 약 12px → 20px, 한글 줄 폭 970 → 1010). 영어 줄은 1.2배(글자 높이 35 → 42px)로 키우고 글자 사이를 줄여 한글 줄 폭에 맞춤(왼쪽 들여쓰기 · 오른쪽 끝은 원래와 같게). 한글 글자 크기 · 마크 · 세로줄은 그대로.
 - 만드는 스크립트: respace.py(`python3 respace.py 원본큰판.png 결과.png 8 1.2`). 큰 판: skkc-logo-master-a.png(1740x356) · skkc-logo-dark-master-a.png(1746x357). 예전 큰 판은 그대로 둠.
 - brand/skkc 의 skkc-logo · skkc-logo-200 · skkc-logo-dark · skkc-logo-dark-200 · og-skkc 를 A 안으로 바꿈(같은 이름). 집 마크 · 파비콘 파일은 그대로.
+
+## 2026.12.02 21:4x 2안(대표 선택): 집 마크 78% · 전체 높이 46 → 39px · 한글 살짝 크게
+
+- 대표 21:37 '로고 사이즈가 좀 커서 줄여줘, 비율이 안 맞는다, 한글 성균관컨설팅 크기는 살짝 키우고' → 현재 · 1안(마크 85%) · 2안(마크 78%) 시안을 보여 드리고 **2안** 선택.
+- A 안 큰 판에서 집 마크만 0.78 배로 줄이고(글자 · 세로줄 그대로) 세로줄 가운데에 맞춰 다시 놓음(recompose.py, `python3 recompose.py A안큰판.png 결과.png 0.78`). 큰 판 skkc-logo-master-b.png(1600x279) · skkc-logo-dark-master-b.png.
+- 한글 높이 비율 0.458 → 0.584. 사이트 높이 PC 46 → 39px · 휴대폰 34 → 29px · 펼침 메뉴 32 → 27px · 바닥글 폭 198 → 195px. 한글 글자는 각각 약 8% 커짐.
+- brand/skkc 의 skkc-logo · -200 · -dark · -dark-200 · og-skkc 를 2안으로 바꿈(같은 이름).
