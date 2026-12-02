@@ -8,7 +8,7 @@ body { margin: 0; background: #fff; color: #0f172a; font-family: 'Pretendard Var
 .dm-ribbon a[aria-current="page"] { background: #10a366; }
 .dm-hd { position: sticky; top: 0; z-index: 800; display: flex; align-items: center; gap: 28px; height: 84px; padding: 0 40px; background: rgba(255,255,255,0.97); border-bottom: 1px solid #eef1f5; }
 .dm-logo { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-decoration: none; }
-.dm-logo img { display: block; height: 36px; width: auto; }
+.dm-logo img { display: block; height: 41px; width: auto; }   /* 2026.12.02 새 로고(한옥 마크): 한글 글자 크기를 예전과 같게 36 → 41 */
 .dm-rise { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; border: 1.5px solid #1a5cf5; color: #1a5cf5; font-size: 11.5px; font-weight: 800; line-height: 1.3; white-space: nowrap; }
 .dm-rise svg { width: 13px; height: 13px; stroke: #1a5cf5; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .dm-nav { display: flex; align-items: center; gap: 34px; margin: 0 auto; }
@@ -19,12 +19,12 @@ body { margin: 0; background: #fff; color: #0f172a; font-family: 'Pretendard Var
 .dm-burger { display: none; width: 30px; height: 22px; margin-left: auto; background: linear-gradient(#0f172a, #0f172a) 0 0/100% 2.5px no-repeat, linear-gradient(#0f172a, #0f172a) 0 50%/100% 2.5px no-repeat, linear-gradient(#0f172a, #0f172a) 0 100%/100% 2.5px no-repeat; }
 .dm-ft { padding: 40px 40px 48px; background: #f7f8fa; border-top: 1px solid #eceff3; color: #6b7280; font-size: 13px; line-height: 1.9; }
 .dm-ft__in { max-width: 1200px; margin: 0 auto; }
-.dm-ft__logo { display: block; height: 30px; width: auto; margin-bottom: 16px; opacity: 0.9; }
+.dm-ft__logo { display: block; height: 34px; width: auto; margin-bottom: 16px; opacity: 0.9; }
 .dm-ft a { color: #374151; text-decoration: none; font-weight: 700; }
 .dm-ft p { margin: 0; }
 @media (max-width: 1100px) {
   .dm-hd { height: 70px; padding: 0 18px; }
-  .dm-logo img { height: 30px; }
+  .dm-logo img { height: 34px; }
   .dm-rise { display: none; }
   .dm-nav, .dm-my { display: none; }
   .dm-burger { display: block; }
