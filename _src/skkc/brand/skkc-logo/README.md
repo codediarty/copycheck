@@ -45,3 +45,13 @@
 - 만드는 순서: `respace.py 원본큰판 r.png 22 1.2` → `recompose.py r.png m.png 0.78` → `recolor.py m.png 결과.png '#143171' '#64748b' '#cbd5e1'`(어두운 바탕 판은 글씨 흰색 그대로라 recolor 안 함).
 - 큰 판 skkc-logo-master-d.png(1670x279) · skkc-logo-dark-master-d.png(1675x280). brand/skkc 의 로고 다섯 파일 · og-skkc 를 이 판으로 바꿈.
 - 사이트 높이는 그대로(PC 39 · 휴대폰 29 · 펼침 메뉴 27), 폭만 조금 넓어짐(PC 약 233px). 바닥글 폭 204px.
+
+## 2026.12.02 22:17 대표가 보낸 새 로고 묶음(벡터) = 지금 쓰는 판(v2)
+
+- 대표가 skkc-logo_1.svg 와 skkc-logo-files_1.zip 을 보내며 '이걸로 잘 반영해봐'. 묶음 그대로 docs/brand/skkc/v2/ 에 둠(https://copycheck.skkc.co.kr/brand/skkc/v2/).
+  - 가로 로고: skkc-logo.svg(912.74x157.49) · skkc-logo.png(3490x600) · skkc-logo-header.png(908x156)
+  - 어두운 바탕용 흰 로고: skkc-logo-white.svg · .png · -header.png / 한 색: skkc-logo-mono.svg · .png
+  - 집 마크: skkc-symbol.svg · .png / 앱 아이콘(파랑 둥근 타일 + 흰 집): skkc-app-icon.svg · -512.png · -180.png · favicon-32.png
+- 색: 한글 #173273 · 영어 #4B5563 · 세로줄 #D1D5DB · 지붕 #0B1F4D→#173B8F · 기둥 아래 #175DF6 · 땅 곡선 #10A366→#0A794A→#132E6E. 앱 아이콘 바탕 #173273→#0C42BE.
+- 여기서 더 만든 것(같은 폴더): favicon.ico(앱 아이콘 16 · 32 · 48) · skkc-app-icon-square.svg / -512-square.png / -180-square.png(모서리 둥글림 없앤 판, 휴대폰 홈 화면은 기기가 알아서 둥글게 자르기 때문) · skkc-symbol-512-white.png(흰 바탕 512, 검색용 조직 로고) · og-skkc.png(1200x630, 앱 아이콘과 같은 파랑 바탕에 흰 로고 폭 600).
+- 한글 높이 비율 0.585(이전 판과 같음) → 사이트 높이 PC 39 · 휴대폰 29 · 펼침 메뉴 27 그대로, 바닥글 폭 197px.
