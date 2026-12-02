@@ -32,8 +32,8 @@ rep("  function won() { return n2(CFG.price || 39000) + '원'; }\n",
 rep("M.critName = String(M.critName || '').replace(/AIMarker/g, '카피클린');", "M.critName = String(M.critName || '').replace(/AIMarker/g, BN());")
 rep("'<div class=\"kc-price\"><b>' + n2(CFG.price || 39000) + '<i>원</i></b><span>문서 1건 · 20만 자까지</span></div>' +",
     "'<div class=\"kc-price\">' + (CFG.was ? '<s class=\"kc-was\"><span class=\"kc-sr\">정가 </span>' + n2(CFG.was) + '원</s>' : '') + '<b>' + n2(CFG.price || 39000) + '<i>원</i></b><span>' + esc(CFG.priceNote || '문서 1건 · 20만 자까지') + '</span></div>' +")   # 12.01 10:36 대표 '정가 39,000원에서 19,900원으로 보여줘'(형제만 CFG.was)
-rep("'<ul class=\"kc-inc\"><li>' + ico('check') + '블라인드된 문장까지 한 번에 개선</li><li>' + ico('check') + '올린 파일과 같은 형식으로 받기</li><li>' + ico('check') + '결제 후 바로 시작, 몇 분이면 끝</li></ul>' +",
-    "'<ul class=\"kc-inc\">' + (CFG.inc || ['블라인드된 문장까지 한 번에 개선', '올린 파일과 같은 형식으로 받기', '결제 후 바로 시작, 몇 분이면 끝']).map(function (x) { return '<li>' + ico('check') + esc(x) + '</li>'; }).join('') + '</ul>' +")
+rep("'<ul class=\"kc-inc\"><li>' + ico('check') + '블라인드된 문장까지 한 번에 개선</li><li>' + ico('check') + '올린 파일과 같은 형식으로 받기</li><li>' + ico('check') + 'AI 작성률 검사 결과확인서(PDF) 함께 제공</li><li>' + ico('check') + '결제 후 바로 시작, 몇 분이면 끝</li></ul>' +",
+    "'<ul class=\"kc-inc\">' + (CFG.inc || ['블라인드된 문장까지 한 번에 개선', '올린 파일과 같은 형식으로 받기', 'AI 작성률 검사 결과확인서(PDF) 함께 제공', '결제 후 바로 시작, 몇 분이면 끝']).map(function (x) { return '<li>' + ico('check') + esc(x) + '</li>'; }).join('') + '</ul>' +")
 rep("              '<div class=\"kc-cta__links\"><a href=\"' + esc(CFG.chatUrl || 'https://skcdesk.channel.io/home') + '\" data-kc-chat=\"prem\" target=\"_blank\" rel=\"noopener\">전문 에디터 직접 첨삭 · 프리미엄(별도 견적)' + ico('arrow') + '</a></div>'\n",
     "              (PREM() ? '<div class=\"kc-cta__links\"><a href=\"' + esc(CFG.chatUrl || 'https://skcdesk.channel.io/home') + '\" data-kc-chat=\"prem\" target=\"_blank\" rel=\"noopener\">전문 에디터 직접 첨삭 · 프리미엄(별도 견적)' + ico('arrow') + '</a></div>' : '')\n")
 # 12.01 12:21 대표 '성균관컨설팅으로 갑자기 보이니까 쿠션멘트': 결제 단추 아래 작은 글을 형제는 '결제는 ○○ 운영사 성균관컨설팅의 안전결제로 진행돼요.'(CFG.fine)
@@ -46,7 +46,8 @@ rep("    if (!ok) { copyText(m); window.open(CFG.chatUrl || 'https://skcdesk.cha
 n = js.count("'카피클린 자동 개선")
 assert n == 10, n
 js = js.replace("'카피클린 자동 개선", "BN() + ' 자동 개선")
-rep("var name = function (ext) { return base + '_카피클린.' + ext; };", "var name = function (ext) { return base + '_' + (CFG.fileTag || '카피클린') + '.' + ext; };")
+# 2026.12.02 받는 파일 이름은 카피클린 · 형제 모두 '원본 이름_개선본.확장자'(대표 12:43). kc-check.js 에서 바꿨으므로 여기서는 그대로인지만 봄(CFG.fileTag 는 안 씀)
+assert js.count("var name = function (ext) { return base + '_개선본.' + ext; };") == 1
 rep("</button><a href=\"' + esc(CFG.chatUrl || 'https://skcdesk.channel.io/home') + '\" target=\"_blank\" rel=\"noopener\" data-kc-chat=\"fin\" data-kc-msg=\"전문 에디터 직접 첨삭(프리미엄) 견적을 받고 싶어요.\">전문 에디터 직접 첨삭 · 프리미엄' + ico('arrow') + '</a></div>' +",
     "</button>' + (PREM() ? '<a href=\"' + esc(CFG.chatUrl || 'https://skcdesk.channel.io/home') + '\" target=\"_blank\" rel=\"noopener\" data-kc-chat=\"fin\" data-kc-msg=\"전문 에디터 직접 첨삭(프리미엄) 견적을 받고 싶어요.\">전문 에디터 직접 첨삭 · 프리미엄' + ico('arrow') + '</a>' : '') + '</div>' +")
 # 남은 '카피클린' 은 주석과 BN() 기본값뿐이어야 함

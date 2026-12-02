@@ -523,7 +523,7 @@ KC_DEMO_API = "https://script.google.com/macros/s/AKfycbz3qUbNNd_21wHvi6EGHAz1_l
 KC_CHAT_KEY = "c35b386f-d5db-4309-9a8b-18dd319b323d"   # skkc.co.kr 쪽에 이미 공개돼 있는 채널톡 플러그인 키
 KC_FAQ = [   # 2026.11.30 자동 개선 판(대표: '설명은 구구절절 적지 말 것'). 11.28 상담 견적 판은 git 기록에
     ("무료 검사는 정말 무료인가요?", "네. 회원가입 없이 파일을 올리면 바로 검사해요."),
-    ("결제하면 어떻게 진행되나요?", "결제한 창에서 문서 개선이 자동으로 시작돼요. 끝나면 같은 형식의 파일을 화면에서 내려받고, 주문서에 적은 이메일로도 받아요."),
+    ("결제하면 어떻게 진행되나요?", "결제한 창에서 문서 개선이 자동으로 시작돼요. 끝나면 같은 형식의 파일과 AI 작성률 검사 결과확인서(PDF)를 화면에서 받고, 주문서에 적은 이메일로도 받아요."),
     ("얼마나 걸리나요?", "분량에 따라 몇 분 걸려요. 창을 닫아도 결제 완료 안내 메일의 단추로 이어서 받을 수 있어요."),
     ("어떤 파일을 올릴 수 있나요?", "한글(HWP · HWPX), 워드(DOCX), PDF, 텍스트 파일이에요. 문서 1건은 20만 자(A4 약 160쪽)까지예요."),
     ("내용이 바뀌지는 않나요?", "뜻은 그대로 두고 문장 표현만 다듬어요. 숫자 · 인용 · 고유명사는 받은 뒤 원문과 한 번 대조해 주세요."),
@@ -603,7 +603,7 @@ KC_HUM_PATCH = [
     ('<b role="rowheader">뜻 · 전문 용어</b><span role="cell" data-k="자동 휴머나이징">뜻이 바뀌거나 용어가 어색해질 수 있어 다시 읽어 봐야 합니다</span><span role="cell" class="is-us" data-k="카피클린 전문 에디터">원문의 의미 · 논지 · 데이터와 전공 용어를 지킵니다</span>',
      '<b role="rowheader">걸리는 시간</b><span role="cell" class="is-us" data-k="자동 개선">결제 후 몇 분</span><span role="cell" data-k="프리미엄">분량에 따라 며칠</span>'),
     ('<b role="rowheader">결과 확인</b><span role="cell" data-k="자동 휴머나이징">바뀐 글을 직접 다시 검사해야 합니다</span><span role="cell" class="is-us" data-k="카피클린 전문 에디터">개선 뒤 AI 작성률을 다시 검사해 함께 전달합니다</span>',
-     '<b role="rowheader">받는 것</b><span role="cell" class="is-us" data-k="자동 개선">같은 형식의 파일과 개선 전후 AI 작성률</span><span role="cell" data-k="프리미엄">에디터가 다듬은 문서</span>'),
+     '<b role="rowheader">받는 것</b><span role="cell" class="is-us" data-k="자동 개선">같은 형식의 파일과 AI 작성률 검사 결과확인서(PDF)</span><span role="cell" data-k="프리미엄">에디터가 다듬은 문서</span>'),
     ('<b role="rowheader">속도 · 비용</b><span role="cell" data-k="자동 휴머나이징">빠르고 비용이 낮은 편입니다</span><span role="cell" class="is-us" data-k="카피클린 전문 에디터">분량 · 개선 구간 · 마감일에 맞춘 맞춤 견적</span>',
      '<b role="rowheader">비용</b><span role="cell" class="is-us" data-k="자동 개선">문서 1건 {{PRICE}}</span><span role="cell" data-k="프리미엄">별도 견적</span>'),
     ('<b role="rowheader">알맞은 글</b><span role="cell" data-k="자동 휴머나이징">짧은 글을 빠르게 바꿔 볼 때</span><span role="cell" class="is-us" data-k="카피클린 전문 에디터">논문 · 과제 · 자기소개서처럼 뜻과 완성도가 중요한 글</span>',
