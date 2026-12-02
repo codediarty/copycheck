@@ -46,7 +46,7 @@
 - 큰 판 skkc-logo-master-d.png(1670x279) · skkc-logo-dark-master-d.png(1675x280). brand/skkc 의 로고 다섯 파일 · og-skkc 를 이 판으로 바꿈.
 - 사이트 높이는 그대로(PC 39 · 휴대폰 29 · 펼침 메뉴 27), 폭만 조금 넓어짐(PC 약 233px). 바닥글 폭 204px.
 
-## 2026.12.02 22:17 대표가 보낸 새 로고 묶음(벡터) = 지금 쓰는 판(v2)
+## 2026.12.02 22:17 대표가 보낸 새 로고 묶음(벡터) = v2(22:55 v3 전까지 쓰던 판)
 
 - 대표가 skkc-logo_1.svg 와 skkc-logo-files_1.zip 을 보내며 '이걸로 잘 반영해봐'. 묶음 그대로 docs/brand/skkc/v2/ 에 둠(https://copycheck.skkc.co.kr/brand/skkc/v2/).
   - 가로 로고: skkc-logo.svg(912.74x157.49) · skkc-logo.png(3490x600) · skkc-logo-header.png(908x156)
@@ -55,3 +55,11 @@
 - 색: 한글 #173273 · 영어 #4B5563 · 세로줄 #D1D5DB · 지붕 #0B1F4D→#173B8F · 기둥 아래 #175DF6 · 땅 곡선 #10A366→#0A794A→#132E6E. 앱 아이콘 바탕 #173273→#0C42BE.
 - 여기서 더 만든 것(같은 폴더): favicon.ico(앱 아이콘 16 · 32 · 48) · skkc-app-icon-square.svg / -512-square.png / -180-square.png(모서리 둥글림 없앤 판, 휴대폰 홈 화면은 기기가 알아서 둥글게 자르기 때문) · skkc-symbol-512-white.png(흰 바탕 512, 검색용 조직 로고) · og-skkc.png(1200x630, 앱 아이콘과 같은 파랑 바탕에 흰 로고 폭 600).
 - 한글 높이 비율 0.585(이전 판과 같음) → 사이트 높이 PC 39 · 휴대폰 29 · 펼침 메뉴 27 그대로, 바닥글 폭 197px.
+
+## 2026.12.02 22:55 대표가 보낸 새 로고 묶음 2(벡터) = 지금 쓰는 판(v3)
+
+- 대표가 skkc-logo_2.svg 와 skkc-logo-files_2.zip 을 보내며 '이걸로 해줘'. 묶음 그대로 docs/brand/skkc/v3/ 에 둠(https://copycheck.skkc.co.kr/brand/skkc/v3/).
+- v2 와 다른 점: 가로 로고 세 가지(skkc-logo · skkc-logo-white · skkc-logo-mono)의 한글 글자 사이가 넓어짐(높이 200px 기준 약 21px → 28~33px), 전체 폭 912.74 → 950.41, 세로줄 x 312 → 316. 한글 높이 비율 0.585 → 0.575. 색은 같음.
+- 집 마크(skkc-symbol) · 앱 아이콘(skkc-app-icon)은 그림이 v2 와 똑같음(파일 안 서명 정보만 다름). 그래서 파비콘 · 휴대폰 홈 화면 아이콘 · 검색용 조직 로고는 v2 파일을 그대로 씀.
+- 여기서 더 만든 것(같은 폴더): skkc-logo-200.png(1207x200, 사이트 위 메뉴 · 바닥글 로고, svg 의 width · height 를 viewBox 값으로 맞춘 뒤 rsvg-convert -h 200) · og-skkc.png(1200x630, v2 와 같은 바탕(대각선 #173273 → #0C42BE + 가운데 은은한 빛)에 새 흰 로고 폭 600).
+- 사이트 높이 PC 39 · 휴대폰 29 · 펼침 메뉴 27 그대로(한글 높이 차이 0.4px 정도), 폭만 넓어짐(PC 약 235px). 바닥글 폭 205px.
