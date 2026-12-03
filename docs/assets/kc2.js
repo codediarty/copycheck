@@ -1071,11 +1071,12 @@
     var Ts = $$('[data-kc-tool]').map(init);
     if (!Ts.length) return;
     ST.tool = Ts[0];
-    if (!route(Ts[0])) {
-      var fin = lget('kc_fin');
-      if (fin && !fin.hide && Date.now() - (fin.at || 0) < DAY && !jobGet()) { F.T = Ts[0]; finShow(fin, true); }
-      else restore(Ts[0]);
-    }
+    /* 2026.12.03 12:48 대표 '이제 자동으로 메일 발송되고 자동 다운로드 되니깐 나갔다 들어오면 새문서 검사로 되게 해줘 저렇게 저장되지말고':
+       그냥 다시 들어오면(결제 완료 ?kcpaid · 메일 단추 · 결제한 개선을 이어서 하는 경우가 아니면) 지난 검사 결과 · 끝난 화면을 다시 띄우지 않고 새 문서 검사 화면으로.
+       결제하러 가며 맡긴 문서(kc_job)는 결제하고 돌아올 때(?kcpaid) 쓰려고 하루 동안 그대로 둠. 예전 동작: 끝난 화면(kc_fin) 또는 restore()로 지난 결과 보이기 */
+    route(Ts[0]);
+    /* 뒤로 가기로 돌아와 브라우저가 떠날 때 화면을 그대로 되살린 경우(bfcache)도 새로 열어 새 문서 검사로(결제한 개선이 이어지는 중이면 그대로) */
+    window.addEventListener('pageshow', function (e) { if (e && e.persisted && !F.no && !F.pass && !lget('kc_run')) { try { location.reload(); } catch (e2) { /* 그대로 */ } } });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
