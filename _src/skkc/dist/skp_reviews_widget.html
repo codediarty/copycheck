@@ -68,7 +68,7 @@ var TOTAL = 470;
 var counts = document.querySelectorAll('.skp-rvcount');
 for (var c = 0; c < counts.length; c++) counts[c].textContent = TOTAL;
 function txt(card, sel) { var e = card.querySelector(sel); return e ? (e.textContent || '').replace(/\s+/g, ' ') : ''; }
-var BIZ = /기업|기관|스타트업|연구원|담당|기획자|대리|사업|정책|로드맵|평가 대응|카피클린|피드백/;
+var BIZ = /기업|기관|스타트업|연구원|담당|기획자|대리|사업|정책|로드맵|평가 대응|전문 검토|결과 분석|카피클린|피드백/;
 var THESIS = /논문|학위|학술|SCI|KCI|통계|설문|입시/;
 var groups = { all: [], thesis: [], biz: [], verified: [] };
 for (var i = 0; i < n; i++) {
