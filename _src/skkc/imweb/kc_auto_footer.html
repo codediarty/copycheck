@@ -93,7 +93,7 @@ var FONT='font-family:Pretendard,"Pretendard Variable",-apple-system,"Apple SD G
 var docTake=function(SB){try{var m=/(?:^#|&)kcdoc=([A-Za-z0-9_-]{8,4000})/.exec(location.hash||'');if(!m)return;var b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';
  var o=JSON.parse(decodeURIComponent(escape(atob(b))));if(!o||o.v!==1||!(o.b===SB.n||String(o.u||'').indexOf(SB.u)===0))return;o.k2=SB.k;o.at=Date.now();sessionStorage.setItem('kc_doc',JSON.stringify(o));}catch(e){}};
 var docGet=function(SB){try{var o=JSON.parse(sessionStorage.getItem('kc_doc')||'null');if(!o||o.v!==1||o.k2!==SB.k||Date.now()-(o.at||0)>108e5)return null;return o;}catch(e){return null;}};
-var H=function(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+var H=function(t){var d=D.createElement('div');d.textContent=String(t==null?'':t);return d.innerHTML.replace(/"/g,'&'+'#34;').replace(/'/g,'&'+'#39;');};   /* 아임웹 저장이 코드 속 문자 참조를 글자로 바꾸므로 붙여 쓰지 않음 */
 var N2=function(x){return String(Math.round(+x||0)).replace(/\B(?=(\d{3})+(?!\d))/g,',');};
 var docCard=function(SB,o){
   var file=o.f===1,paste=o.p===1,ext=String(o.k||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5),tag=file?(ext==='hwpx'?'HWP':(ext||'FILE').toUpperCase()):'TXT';
