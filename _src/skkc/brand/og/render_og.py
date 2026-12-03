@@ -1,7 +1,7 @@
 # 카피클린 공유 · 검색 대표 그림 후보 3개 (1200x630). 네이버는 가운데 정사각형을 잘라 보여 주므로 로고 · 이름은 가운데 560px 안에
 import asyncio, os
 from playwright.async_api import async_playwright
-OUT='/home/claude/scratch/ogkc'
+OUT=os.environ.get('OGOUT','/home/claude/scratch/ogkc')
 FONT="file:///home/claude/ccwork/node_modules/pretendard/dist/web/variable/woff2/PretendardVariable.woff2"
 WM=open('/home/claude/codediarty/copycheck_ro/_src/skkc/brand/copyclean-wordmark.inline.svg',encoding='utf-8').read()
 WM_W=WM.replace('#373c3e','#ffffff').replace('#0b7a4b','#6ee7b7')
@@ -27,7 +27,7 @@ A=("""
 .a p{margin-top:26px;font-size:33px;font-weight:700;color:#bbf7d0;letter-spacing:-0.02em}
 .a .ft{color:rgba(236,253,245,.62)}
 """ % GREEN_BG, """<div class="og a"><span class="ring" style="width:760px;height:760px;right:-300px;top:-330px"></span><span class="ring" style="width:520px;height:520px;left:-220px;bottom:-300px"></span>
-<div class="c"><span class="lg">%s</span><h1>카피클린</h1><p>무료 AI 작성률 검사 · AI 작성률 낮추기</p></div><div class="ft">skkc.co.kr · 성균관컨설팅</div></div>""" % DOC)
+<div class="c"><span class="lg">%s</span><h1>카피클린</h1><p>무료 AI 작성률 검사 · AI 작성률 낮추기</p></div></div>""" % DOC)
 B=("""
 .b{background:radial-gradient(640px 420px at 90% 0%,rgba(16,163,102,.16),rgba(16,163,102,0) 70%),radial-gradient(560px 380px at 6% 100%,rgba(16,163,102,.10),rgba(16,163,102,0) 70%),linear-gradient(180deg,#f7faf9,#ffffff)}
 .b .lg{width:136px;height:136px;background:linear-gradient(135deg,#12a86a,#0b7a4b);box-shadow:0 26px 50px -20px rgba(11,122,75,.55)}
@@ -37,16 +37,16 @@ B=("""
 .b .ring{border-color:rgba(11,122,75,.10)}
 .b .ft{color:#64748b}
 """, """<div class="og b"><span class="ring" style="width:760px;height:760px;right:-300px;top:-330px"></span><span class="ring" style="width:520px;height:520px;left:-220px;bottom:-300px"></span>
-<div class="c"><span class="lg">%s</span><h1>카피클린</h1><p>무료 AI 작성률 검사 · AI 작성률 낮추기</p></div><div class="ft">skkc.co.kr · 성균관컨설팅</div></div>""" % DOC)
+<div class="c"><span class="lg">%s</span><h1>카피클린</h1><p>무료 AI 작성률 검사 · AI 작성률 낮추기</p></div></div>""" % DOC)
 C=("""
 .cc{%s}
-.cc .wm{width:560px}
+.cc .wm{width:584px}
 .cc .wm svg{width:100%%;height:auto;display:block}
-.cc h1{margin-top:34px;font-size:62px;font-weight:820;color:#fff;letter-spacing:-0.03em;line-height:1}
-.cc p{margin-top:22px;font-size:31px;font-weight:700;color:#bbf7d0}
+.cc h1{margin-top:36px;font-size:68px;font-weight:820;color:#fff;letter-spacing:-0.03em;line-height:1}
+.cc p{margin-top:24px;font-size:33px;font-weight:700;color:#bbf7d0}
 .cc .ft{color:rgba(236,253,245,.62)}
 """ % GREEN_BG, """<div class="og cc"><span class="ring" style="width:760px;height:760px;right:-300px;top:-330px"></span><span class="ring" style="width:520px;height:520px;left:-220px;bottom:-300px"></span>
-<div class="c"><div class="wm">%s</div><h1>카피클린</h1><p>무료 AI 작성률 검사 · AI 작성률 낮추기</p></div><div class="ft">skkc.co.kr · 성균관컨설팅</div></div>""" % WM_W)
+<div class="c"><div class="wm">%s</div><h1>카피클린</h1><p>무료 AI 작성률 검사 · AI 작성률 낮추기</p></div></div>""" % WM_W)
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch()
