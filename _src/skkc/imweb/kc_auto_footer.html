@@ -20,7 +20,8 @@
         형제 상품 쪽을 건너뛸 때 가리는 화면에 '운영사 성균관컨설팅 안전결제로 연결돼요' 한 줄. 상품 251 쪽은 그대로
      12.01 12:58 대표('저기에 파일이 처음에 업로드한게 안들어가고 결제가 끝나면 다시 업로드해야하는거야?'): 형제 주문서 안내 두 줄을
         '✓ 검사한 문서 그대로 개선돼요. 다시 올릴 필요 없어요. / 결제가 끝나면 ○○ 화면으로 자동으로 돌아가 바로 시작하고, 결과 파일은 화면과 주문자 이메일로 받아요.'로
-        (예전: '✓ 결제가 끝나면 ○○ 화면으로 돌아가 문서 개선이 바로 시작돼요. / 결과 파일은 화면에서 받고, 주문자 이메일로도 보내 드려요.') -->
+        (예전: '✓ 결제가 끝나면 ○○ 화면으로 돌아가 문서 개선이 바로 시작돼요. / 결과 파일은 화면에서 받고, 주문자 이메일로도 보내 드려요.')
+     12.03 19:2x 카피체크 상품(254) 이름을 '[카피체크] AI 작성률 낮추기'로 바꿈(대표 표): 이름으로 형제 상품을 알아보는 곳(sibOfText · 결제 완료 화면)이 새 이름도 알아보게 함 -->
 <style>
 [data-kc-file]>div:first-child>p{display:none!important}
 [data-kc-file]>div[data-kc-t]:first-child::before{content:attr(data-kc-t);display:block;font-size:14px;font-weight:600;line-height:1.5;color:#212121}
@@ -56,7 +57,7 @@ var SIB={'252':{k:'hm',n:'Humani',t:'[Humani]',u:'https://humanai.io.kr/',c:'#1F
  '254':{k:'cc',n:'카피체크',t:'[카피체크]',u:'https://copycheck.skkc.co.kr/',c:'#07875E',s:'#d3efe3'}};
 var KAPI='https://script.google.com/macros/s/AKfycbyxjGaM4T0uijCQtR6RHHfxTvkzdex1aYvqaq3pRy_Xlc2NvPojXdsgoAmrw-3GkURYnw/exec';
 var sibOfKey=function(k){for(var x in SIB){if(SIB[x].k===k)return SIB[x];}return null;};
-var sibOfText=function(t){t=String(t||'');for(var x in SIB){if(t.indexOf(SIB[x].t+' AI 작성률 자동 개선')>=0)return SIB[x];}return null;};
+var sibOfText=function(t){t=String(t||'');for(var x in SIB){if(t.indexOf(SIB[x].t+' AI 작성률 자동 개선')>=0||t.indexOf(SIB[x].t+' AI 작성률 낮추기')>=0)return SIB[x];}return null;};
 var Q=function(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}};
 var LG=function(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}};
 var LP=function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
@@ -226,7 +227,7 @@ if(p.indexOf('/shop_payment_complete')===0){
     var txt=D.body?D.body.innerText:'',ready=/주문번호|결제 ?금액|결제 ?완료|주문 ?완료/.test(txt);
     if(!ready&&waited<6000)return;
     clearInterval(iv);
-    if(!match&&!/AI 작성률 자동 개선/.test(txt))return;
+    if(!match&&!/AI 작성률 자동 개선/.test(txt)&&!sibOfText(txt))return;
     var n=match?o.no:n2;if(!n){var m=/주문\s*번호[^0-9]{0,12}([0-9]{8,20})/.exec(txt);n=m?m[1]:'';}
     if(!n)return;
     var again=false;try{again=!!sessionStorage.getItem('kc_go_'+n);sessionStorage.setItem('kc_go_'+n,'1');}catch(e){}
