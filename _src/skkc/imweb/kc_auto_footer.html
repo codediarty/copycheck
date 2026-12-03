@@ -21,7 +21,11 @@
      12.01 12:58 대표('저기에 파일이 처음에 업로드한게 안들어가고 결제가 끝나면 다시 업로드해야하는거야?'): 형제 주문서 안내 두 줄을
         '✓ 검사한 문서 그대로 개선돼요. 다시 올릴 필요 없어요. / 결제가 끝나면 ○○ 화면으로 자동으로 돌아가 바로 시작하고, 결과 파일은 화면과 주문자 이메일로 받아요.'로
         (예전: '✓ 결제가 끝나면 ○○ 화면으로 돌아가 문서 개선이 바로 시작돼요. / 결과 파일은 화면에서 받고, 주문자 이메일로도 보내 드려요.')
-     12.03 19:2x 카피체크 상품(254) 이름을 '[카피체크] AI 작성률 낮추기'로 바꿈(대표 표): 이름으로 형제 상품을 알아보는 곳(sibOfText · 결제 완료 화면)이 새 이름도 알아보게 함 -->
+     12.03 19:2x 카피체크 상품(254) 이름을 '[카피체크] AI 작성률 낮추기'로 바꿈(대표 표): 이름으로 형제 상품을 알아보는 곳(sibOfText · 결제 완료 화면)이 새 이름도 알아보게 함
+     12.03 20시 대표('여기에서 파일을 확인할수있도록 … 수정가능하도록 … 조잡하지않게' → '반영해줘'): 형제 주문서 '주문 상품 정보' 안에 '개선할 문서' 칸.
+        형제 auto.js 가 결제로 갈 때 주소 # 뒤(kcdoc=)에 문서 정보(이름 · 글자 수 · 종류 · 검사한 AI 작성률 · 돌아갈 주소)를 실어 보냄(서버로 가지 않음)
+        → ① 상품 쪽에서 이 탭에만(sessionStorage kc_doc, 3시간) 두고 주소에서 바로 지움 → ② 주문서에 칸(파일 줄 · 붙여 넣은 글이면 노란 안내 · 초록 안내 한 줄)
+        '다른 파일로 바꾸기'(붙여 넣은 글이면 '파일로 바꾸기')는 그 형제 사이트 검사 칸(#kcchange)으로. 정보가 없으면 예전 초록 안내 두 줄 그대로 -->
 <style>
 [data-kc-file]>div:first-child>p{display:none!important}
 [data-kc-file]>div[data-kc-t]:first-child::before{content:attr(data-kc-t);display:block;font-size:14px;font-weight:600;line-height:1.5;color:#212121}
@@ -48,6 +52,29 @@ html.kc-going body>*:not(#kcCover){visibility:hidden!important}
 #kcSibTop b{display:block;font-size:14px;font-weight:700;letter-spacing:-.01em;word-break:keep-all}
 #kcSibTop span{display:block;margin-top:2px;font-size:13px;font-weight:500;color:#475569;word-break:keep-all}
 @keyframes kcspin{to{transform:rotate(360deg)}}
+#kcDoc{margin:14px 0 0;border:1px solid #d9e6de;border-radius:10px;overflow:hidden;background:#fff;font-family:Pretendard,"Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;text-align:left;color:#111827;line-height:1.5}
+#kcDoc[data-b="hm"],#kcDoc[data-b="ah"]{border-color:#dbe5ff}
+#kcDoc .kd-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 0}
+#kcDoc .kd-t{font-size:13px;font-weight:700;color:#4b5563;letter-spacing:-.01em}
+#kcDoc .kd-chg{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:#1f2937;text-decoration:none;border:1px solid #d1d5db;border-radius:999px;padding:5px 11px 5px 9px;background:#fff;white-space:nowrap}
+#kcDoc .kd-chg:hover{background:#f8fafc}
+#kcDoc .kd-chg svg{width:14px;height:14px;flex:0 0 auto}
+#kcDoc .kd-f{display:flex;align-items:center;gap:13px;padding:11px 16px 15px}
+#kcDoc .kd-ic{position:relative;flex:0 0 auto;width:38px;height:46px;border-radius:6px;background:#eef3fb;border:1px solid #d7e2f3}
+#kcDoc .kd-ic::before{content:"";position:absolute;left:8px;right:8px;top:10px;height:2px;border-radius:2px;background:#bccbe6;box-shadow:0 6px 0 #bccbe6,0 12px 0 #bccbe6}
+#kcDoc .kd-ic em{position:absolute;left:-5px;bottom:5px;font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.02em;line-height:1.3;color:#fff;background:var(--kd,#64748b);border-radius:3px;padding:1px 4px}
+#kcDoc .kd-m{min-width:0;display:grid;gap:3px}
+#kcDoc .kd-m b{font-size:15px;font-weight:700;color:#111827;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#kcDoc .kd-m small{font-size:13px;font-weight:500;color:#6b7280;line-height:1.4;word-break:keep-all}
+#kcDoc .kd-m em{font-style:normal;font-weight:700}
+#kcDoc .kd-m em.r3{color:#b42318}#kcDoc .kd-m em.r2{color:#b45309}#kcDoc .kd-m em.r1{color:#047857}
+#kcDoc .kd-tip,#kcDoc .kd-nt{display:flex;gap:8px;margin:0;padding:11px 16px;font-size:13px;font-weight:500;line-height:1.55;word-break:keep-all}
+#kcDoc .kd-tip{background:#fff8e6;border-top:1px solid #f3e6c2;color:#7a4b00}
+#kcDoc .kd-nt{background:#f0f8f3;border-top:1px solid #dcebe2;color:#1d5f3a}
+#kcDoc[data-b="hm"] .kd-nt,#kcDoc[data-b="ah"] .kd-nt{background:#f1f5ff;border-top-color:#dbe5ff;color:#1A3FD6}
+#kcDoc .kd-tip svg,#kcDoc .kd-nt svg{width:15px;height:15px;flex:0 0 auto;margin-top:2px;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#kcDoc .kd-tip svg{stroke:#b26b00}#kcDoc .kd-nt svg{stroke:currentColor}
+@media (max-width:520px){#kcDoc .kd-h{padding:13px 14px 0}#kcDoc .kd-f{padding:10px 14px 14px}#kcDoc .kd-tip,#kcDoc .kd-nt{padding:11px 14px}}
 </style>
 <script>
 (function(){try{
@@ -62,10 +89,29 @@ var Q=function(k){try{return new URLSearchParams(location.search).get(k)||'';}ca
 var LG=function(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}};
 var LP=function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
 var FONT='font-family:Pretendard,"Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;';
+/* 12.03 20시 형제 '개선할 문서': 주소 # 뒤 kcdoc= 를 이 탭에만 둠 · 주문서에서 칸으로 */
+var docTake=function(SB){try{var m=/(?:^#|&)kcdoc=([A-Za-z0-9_-]{8,4000})/.exec(location.hash||'');if(!m)return;var b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';
+ var o=JSON.parse(decodeURIComponent(escape(atob(b))));if(!o||o.v!==1||!(o.b===SB.n||String(o.u||'').indexOf(SB.u)===0))return;o.k2=SB.k;o.at=Date.now();sessionStorage.setItem('kc_doc',JSON.stringify(o));}catch(e){}};
+var docGet=function(SB){try{var o=JSON.parse(sessionStorage.getItem('kc_doc')||'null');if(!o||o.v!==1||o.k2!==SB.k||Date.now()-(o.at||0)>108e5)return null;return o;}catch(e){return null;}};
+var H=function(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+var N2=function(x){return String(Math.round(+x||0)).replace(/\B(?=(\d{3})+(?!\d))/g,',');};
+var docCard=function(SB,o){
+  var file=o.f===1,paste=o.p===1,ext=String(o.k||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5),tag=file?(ext==='hwpx'?'HWP':(ext||'FILE').toUpperCase()):'TXT';
+  var col={hwp:'#1e6fd9',hwpx:'#1e6fd9',docx:'#2b579a',pdf:'#d93025'}[ext]||'#64748b',KN={hwp:'한글 파일',hwpx:'한글 파일',docx:'워드 파일',pdf:'PDF 파일',txt:'텍스트 파일',md:'텍스트 파일'};
+  var r=typeof o.r==='number'&&o.r>=0?Math.round(o.r):-1,u=String(o.u||'');if(u.indexOf(SB.u)!==0)u=SB.u;
+  var meta=(file&&KN[ext]?KN[ext]+' · ':'')+N2(o.c)+'자'+(o.e===1?' · 고친 글은 워드 파일로 받아요':'')+(r>=0?' · 검사한 AI 작성률 <em class="r'+(r>=40?3:r>=20?2:1)+'">'+r+'%</em>':'');
+  var ok='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',al='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>';
+  var re='<svg viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>';
+  return '<div class="kd-h"><span class="kd-t">개선할 문서</span><a class="kd-chg" href="'+H(u.split('#')[0]+'#kcchange')+'">'+re+'<span>'+(paste?'파일로 바꾸기':'다른 파일로 바꾸기')+'</span></a></div>'
+   +'<div class="kd-f"><span class="kd-ic" style="--kd:'+col+'"><em>'+H(tag)+'</em></span><div class="kd-m"><b>'+H(paste?'붙여 넣은 글':(String(o.n||'')||'검사한 글'))+'</b><small>'+meta+'</small></div></div>'
+   +(paste?'<p class="kd-tip">'+al+'<span>붙여 넣은 글 <b>'+N2(o.c)+'자</b>만 개선돼요. 문서 전체를 개선하려면 <b>파일로 바꾸기</b>를 눌러 원본 파일을 올려 주세요.</span></p>':'')
+   +'<p class="kd-nt">'+ok+'<span>결제가 끝나면 '+H(SB.n)+' 화면으로 돌아가 이 문서 개선이 바로 시작돼요. 결과 파일은 화면과 주문자 이메일로 받아요.</span></p>';
+};
 
 /* ① 상품 쪽: 카피클린 쪽에서 넘어오면 건너뛰고 바로 주문서로 */
 var SI=SIB[Q('idx')]||null;
 if(p==='/shop_view'&&(Q('idx')===IDX||SI)&&Q('kc')){
+  if(SI)docTake(SI);   /* 12.03 형제: '개선할 문서'를 이 탭에만(주소의 # 는 아래 replaceState 로 바로 지워짐) */
   var back=location.pathname+'?idx='+(SI?Q('idx'):IDX);
   try{history.replaceState(null,'',back);}catch(e){}
   D.documentElement.classList.add('kc-going');
@@ -151,8 +197,12 @@ if(p==='/shop_payment'){
   var sibPaint=function(){   /* 형제 주문: 카피클린 파일 칸은 이 주문서에서만 숨기고(문서는 그 사이트 브라우저에 있음), 주문 상품 아래에 안내 두 줄.
                                  '추가정보 입력' 묶음 숨기기 · 다시 보이기는 머리 칸의 주문서 이메일 코드(data-amtok-hide)가 맡으므로 여기서는 묶음을 건드리지 않음 */
     var b=block();if(b&&!b.hasAttribute('data-kc-sib-hide'))b.setAttribute('data-kc-sib-hide','');
-    var s1=sec(/주문 상품 정보/),nt='✓ 검사한 문서 그대로 개선돼요. 다시 올릴 필요 없어요.\n결제가 끝나면 '+SB.n+' 화면으로 자동으로 돌아가 바로 시작하고, 결과 파일은 화면과 주문자 이메일로 받아요.';
-    if(s1&&s1.getAttribute('data-kc-sib-note')!==nt)s1.setAttribute('data-kc-sib-note',nt);
+    var s1=sec(/주문 상품 정보/),nt='✓ 검사한 문서 그대로 개선돼요. 다시 올릴 필요 없어요.\n결제가 끝나면 '+SB.n+' 화면으로 자동으로 돌아가 바로 시작하고, 결과 파일은 화면과 주문자 이메일로 받아요.',od=docGet(SB);
+    if(od&&s1){   /* 12.03 '개선할 문서' 칸(초록 안내는 칸 안 한 줄로) */
+      if(s1.hasAttribute('data-kc-sib-note'))s1.removeAttribute('data-kc-sib-note');
+      var kd=D.getElementById('kcDoc');if(!kd){kd=D.createElement('div');kd.id='kcDoc';kd.setAttribute('role','group');kd.setAttribute('aria-label','개선할 문서');kd.setAttribute('data-b',SB.k);kd.innerHTML=docCard(SB,od);}
+      if(kd.parentNode!==s1)s1.appendChild(kd);
+    }else if(s1&&s1.getAttribute('data-kc-sib-note')!==nt)s1.setAttribute('data-kc-sib-note',nt);
     if(s1&&s1.getAttribute('data-kc-sib-b')!==SB.k)s1.setAttribute('data-kc-sib-b',SB.k);
     /* 다섯째 판: 주문서 맨 위 안내 상자(성균관컨설팅 화면이 갑자기 보여 놀라지 않게) */
     var tb=D.getElementById('kcSibTop');
