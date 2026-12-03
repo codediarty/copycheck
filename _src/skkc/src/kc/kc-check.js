@@ -193,6 +193,13 @@
     if (why.length) return mk('risk', why);
     return mk('safe', ['AI 작성률 ' + s.rate + '%(안전 기준 ' + J.RISK_RATE + '% 미만)', 'AI 검출 구간 없음', 'AI 점수 ' + J.MID + ' 이상 문장 없음']);
   }
+  function rateBand(M) {
+    var B = M.band; if (!B || B.key === 'short') return B;
+    var r = Math.round(+M.rate || 0), k = r >= J.UNFIT_RATE ? 'unfit' : r >= J.RISK_RATE ? 'risk' : 'safe';
+    var why = ['AI 작성률 ' + r + '% · ' + (k === 'unfit' ? '기준치 초과' : k === 'risk' ? '고위험 구간(' + J.RISK_RATE + '~' + (J.UNFIT_RATE - 1) + '%)' : '안전 기준(' + J.RISK_RATE + '% 미만) 이내')];
+    if (M.segN) why.push('AI 검출 구간 ' + (M.segAi || 0) + '/' + M.segN);
+    return { key: k, ko: J.B[k][0], label: J.B[k][1], why: why };
+  }
   function whyFix(w) { return String(w || '').replace(/AI 가능성 중간 이상 문장/g, 'AI 점수 ' + J.MID + ' 이상 문장').replace(/^(AI 작성률 \d+%)\((\d+)% 미만\)$/, '$1(안전 기준 $2% 미만)'); }
   function merge(rs) {
     var M = { sentences: [], chars: 0, aiChars: 0, aiN: 0, n: 0, lv: { hi: 0, mid: 0, low: 0 }, segN: 0, segAi: 0, chat: 0, feat: {}, crit: '', critName: '' }, one = null;
@@ -209,6 +216,7 @@
     M.rate = M.chars ? Math.round(M.aiChars / M.chars * 100) : 0;
     if (one && one.band) M.band = { key: one.band.key, ko: one.band.ko, label: one.band.label, why: (one.band.why || []).map(whyFix) };
     else M.band = judge({ chars: M.chars, rate: M.rate, segN: M.segN, segAi: M.segAi, chat: M.chat, hi: M.lv.hi, mid: M.lv.mid });
+    M.band = rateBand(M);   /* 2026.12.03 대표: 판정은 AI 작성률로만(20% 미만 안전 · 20~39% 고위험 · 40% 이상 부적합) */
     var open = [];   /* 무료: 글 전체에서 가장 뚜렷한 2개만 열고 나머지는 블라인드 */
     M.sentences.forEach(function (s, i) { if (!s.lock && (s.g || s.ai)) open.push(i); });
     open.sort(function (a, b) { return (M.sentences[b].p || 0) - (M.sentences[a].p || 0) || a - b; });
