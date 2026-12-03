@@ -14,9 +14,9 @@
         <h1 id="kcpTitle" class="ccd-title">{{TITLE}}</h1>
         <p class="ccd-desc">{{DESC}}</p>
         <ol class="kcp-steps" aria-label="진행 순서">
-          <li><b>1</b><span>무료 검사<small>{{S1}}</small></span></li>
+          <li><b>1</b><span>AI 작성률 무료 검사<small>{{S1}}</small></span></li>
           <li><b>2</b><span>AI 작성률 낮추기<small>문서당 {{PRICE}}</small></span></li>
-          <li><b>3</b><span>개선 문서 이메일 발송<small>기존 파일 형식 유지</small></span></li>
+          <li><b>3</b><span>개선 문서 이메일 수신<small>기존 파일 형식 유지</small></span></li>
         </ol>
         <ul class="ccd-trust">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>회원가입 없이 즉시 이용</li>
@@ -39,14 +39,15 @@
     <div class="cch-inner">
       <div class="cch-head">
         <span class="cch-eb">HOW IT WORKS</span>
-        <h2 class="cch-h2">AI 작성률을 낮춘 문서,<br><em>평균 5분이면 받아보실 수 있습니다.</em></h2>
+        <h2 class="cch-h2">AI 작성률은 낮추고,<br><em>평균 5분 만에 개선된 문서를 받아보세요.</em></h2>
       </div>
       <ol class="kcp-flow">
-        <li><span class="kcp-flow__n">STEP 01</span><span class="kcp-flow__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></span><b>AI 작성률 무료 검사</b><p>파일 업로드 즉시 AI 작성률을 정밀하게 분석합니다.</p></li>
-        <li><span class="kcp-flow__n">STEP 02</span><span class="kcp-flow__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><b>문서당 {{PRICE}}</b><p>문서당 {{PRICE}}, 한 번의 결제로 자동 개선을 시작합니다.</p></li>
-        <li><span class="kcp-flow__n">STEP 03</span><span class="kcp-flow__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><b>AI 작성률 낮추기</b><p>원문의 의미는 그대로 유지하고,<br>AI 문장 패턴만 제거하여 AI 작성률을 낮춥니다.</p></li>
-        <li class="is-key"><span class="kcp-flow__n">STEP 04</span><span class="kcp-flow__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></span><b>개선 문서 즉시 수령</b><p>개선된 문서를 기존 파일 형식 그대로 다운로드하거나 이메일로 받아보세요.<br>AI 작성률 검사 결과확인서(PDF)도 함께 드려요.</p></li>
+        <li><span class="kcp-flow__n">STEP 01</span><span class="kcp-flow__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></span><b>AI 작성률 무료 검사</b><p>문서 업로드 한 번으로 AI 작성률을 무료로 확인하세요.</p></li>
+        <li><span class="kcp-flow__n">STEP 02</span><span class="kcp-flow__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><b>문서당 {{PRICE}}</b><p>한 번의 결제로 문서 전체의 AI 작성률 개선을 시작합니다.</p></li>
+        <li><span class="kcp-flow__n">STEP 03</span><span class="kcp-flow__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><b>AI 작성률 낮추기</b><p>원문의 핵심 내용을 유지하면서<br>AI Pattern을 정밀하게 개선합니다.</p></li>
+        <li class="is-key"><span class="kcp-flow__n">STEP 04</span><span class="kcp-flow__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></span><b>개선 문서 이메일 수신</b><p>개선된 문서를 기존 파일 형식 그대로 이메일로 받아보세요.<br>AI 작성률 검사 결과확인서(PDF)도 함께 제공됩니다.</p></li>
       </ol>
+      <p class="kcp-next__note">평균 처리 시간 5분 · 문서 분량에 따라 상이</p>
     </div>
   </section>
 <!--/KC:next-->
@@ -62,18 +63,18 @@
       </div>
       <div class="cch-compare">
         <div class="cch-cmp cch-cmp--before"><small>AI 작성률 개선 전</small><b>92<i>%</i></b><span>높은 AI 작성률</span><div class="cch-bar"><i></i></div></div>
-        <div class="cch-cmp__mid"><span>AI 패턴 제거</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></i></div>
+        <div class="cch-cmp__mid"><span>AI Pattern 정밀 개선</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></i></div>
         <div class="cch-cmp cch-cmp--after"><small>AI 작성률 개선 후</small><b>16<i>%</i></b><span>낮아진 AI 작성률</span><div class="cch-bar"><i></i></div></div>
       </div>
       <div class="kcp-ex">
         <div class="kcp-ex__c is-b"><small>개선 전</small><p>최근 생성형 인공지능 기술이 급속도로 발전함에 따라 교육 현장에서도 이를 활용하려는 시도가 증가하고 있다. 특히 대학에서는 과제 작성과 학습 지원에 인공지능을 활용하는 사례가 늘어나고 있으며, 이에 대한 윤리적 기준 마련의 필요성이 대두되고 있다.</p></div>
         <div class="kcp-ex__c is-a"><small>개선 후</small><p>최근 생성형 인공지능 기술이 빠르게 발전함에 따라서 교육 현장에서도 이를 활용하려는 시도가 늘어나고 있다. 대학에서는 과제 작성과 학습 지원에 인공지능을 사용하는 사례가 늘어나고 있고 이에 관한 윤리적 기준 마련의 필요성이 대두되고 있다.</p></div>
       </div>
-      <p class="kcp-pro__src">* AI로 쓴 논문 서론 한 문단을 실제로 돌린 결과예요(2026.11.30). 수치는 글마다 달라요.</p>
+      <p class="kcp-pro__src">※ 실제 개선 사례이며, AI 탐지 서비스별 분석 기준에 따라 측정 수치가 다를 수 있습니다.</p>
       <div class="kcp-vals">
-        <div class="kcp-val"><span class="kcp-val__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><b>문서 전체 AI 작성률 개선</b><p>일부 문장이 아닌 문서 전체의 AI 작성 패턴을 개선합니다.</p></div>
-        <div class="kcp-val"><span class="kcp-val__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></span><b>원본 파일 형식 유지</b><p>한글 · 워드의 기존 서식과 문서 구조를 유지합니다.</p></div>
-        <div class="kcp-val"><span class="kcp-val__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span><b>AI 작성률 감소 확인</b><p>개선 전후 AI 작성률을 수치로 비교할 수 있습니다.</p></div>
+        <div class="kcp-val"><span class="kcp-val__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><b>문서 전체 AI 작성률 낮추기</b><p>문서 전체의 AI Pattern을 정밀 분석하여 AI 작성률을 낮춥니다.</p></div>
+        <div class="kcp-val"><span class="kcp-val__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></span><b>기존 파일 형식 그대로</b><p>원문의 핵심 내용과 기존 문서 서식을 유지한 개선본을 제공합니다.</p></div>
+        <div class="kcp-val"><span class="kcp-val__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span><b>수치로 확인하는 개선 효과</b><p>개선 전후 AI 작성률을 비교하여 감소 효과를 한눈에 확인하세요.</p></div>
       </div>
       <div class="kcp-pro__cta">
         <a class="cch-btn cch-btn--lg" href="#kcCheck"><span>AI 작성률 무료 검사하기</span><span class="cch-btn__arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></span></a>
@@ -89,13 +90,13 @@
       <div>
         <span class="cch-eb">RESULT ANALYSIS</span>
         <h2 class="cch-h2">내 문서의 AI 작성률,<br><em>무료로 확인하세요.</em></h2>
-        <p class="cch-sub">문서 전체의 AI 작성 패턴을 분석하고 AI 작성률을 수치로 제공합니다. 개선 전후 AI 작성률을 비교하여 감소 효과를 확인할 수 있습니다.</p>
-        <p class="kcp-read__note">AI 작성률은 문장 패턴에 기반한 분석 지표이며, 검사 모델과 판정 기준에 따라 차이가 발생할 수 있습니다.</p>
+        <p class="cch-sub">문서 전체의 AI Pattern을 정밀 분석하여 AI 작성률과 분석 등급을 제공합니다. 개선 전후 수치를 비교하여 AI 작성률 감소 효과를 확인하세요.</p>
+        <p class="kcp-read__note">AI 탐지 서비스별 분석 기준에 따라 측정 수치에 차이가 있을 수 있습니다.</p>
       </div>
       <div class="kcp-bands">
-        <div class="kcp-band is-s"><span class="kcp-band__pill">안전</span><b>0~19%</b><p>AI 작성 패턴이 적은 편이에요.</p></div>
-        <div class="kcp-band is-r"><span class="kcp-band__pill">고위험</span><b>20~39%</b><p>일부 구간에 AI 작성 패턴이 몰려 있어요.</p></div>
-        <div class="kcp-band is-u"><span class="kcp-band__pill">부적합</span><b>40~100%</b><p>AI 작성 패턴이 많은 편이에요.</p></div>
+        <div class="kcp-band is-s"><span class="kcp-band__pill">안전</span><b>0~19%</b><p>AI Pattern 검출 비율이 낮은 상태입니다.</p></div>
+        <div class="kcp-band is-r"><span class="kcp-band__pill">고위험</span><b>20~39%</b><p>AI Pattern이 일부 구간에서 집중적으로 검출된 상태입니다.</p></div>
+        <div class="kcp-band is-u"><span class="kcp-band__pill">부적합</span><b>40~100%</b><p>AI Pattern 검출 비율이 높은 상태입니다.</p></div>
       </div>
     </div>
   </section>

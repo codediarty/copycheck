@@ -285,8 +285,8 @@
               '<p class="kc-rep__note">AI 작성률은 판별 모델이 문장마다 매긴 점수로 계산한 추정값이에요. 검사기마다 기준이 달라 다른 검사기의 수치와 다를 수 있고, 결과만으로 글쓴이를 단정하지 마세요.</p>' +
             '</div>' +
           '</article>' +
-          '<aside class="kc-cta kc-rise" aria-label="AI 작성률 자동 개선">' +
-            '<span class="kc-cta__eb">' + ico('bolt') + 'AI 작성률 자동 개선</span>' +
+          '<aside class="kc-cta kc-rise" aria-label="AI 작성률 정밀 개선">' +
+            '<span class="kc-cta__eb">' + ico('bolt') + 'AI 작성률 정밀 개선</span>' +
             '<h3>' + hd.h + '</h3><p>' + esc(hd.p) + '</p>' +
             (can ?
               '<div class="kc-price"><b>' + n2(CFG.price || 39000) + '<i>원</i></b><span>문서 1건 · 20만 자까지</span></div>' +
@@ -592,7 +592,7 @@
   function flowHead(on) {
     var T = F.T, b = T && T.tool ? $('.kc-tool__bar', T.tool) : null; if (!b) return;
     var l = $('.kc-tool__live', b);
-    if (on) { if (!F.head) F.head = [l ? l.innerHTML : '']; if (l) l.innerHTML = '<i></i>AI 작성률 자동 개선'; tagSet(T.tool, 'flow'); }
+    if (on) { if (!F.head) F.head = [l ? l.innerHTML : '']; if (l) l.innerHTML = '<i></i>AI 작성률 정밀 개선'; tagSet(T.tool, 'flow'); }
     else if (F.head) { if (l) l.innerHTML = F.head[0]; F.head = null; tagSet(T.tool, T.doneEl && !T.doneEl.hidden ? 'new' : 'idle'); }
   }
   /* 검사 칸 오른쪽 위 이름표: idle 처음 화면(쪽 이름표, '무료 정밀 검사'면 숨김) · new 결과가 나온 뒤 '새 문서 검사' 단추 · flow 자동 개선 중 '자동 진행' */
