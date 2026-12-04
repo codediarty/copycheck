@@ -68,6 +68,7 @@
   /* 글 나누기: 형제 사이트 humanize.js chunk 와 같은 규칙(같은 글은 언제나 같게) */
   function chunk(text) {
     var t = String(text).replace(/\r\n?/g, '\n'), parts = [];
+    EN_DOC = enAll(t);   // 2026.12.04 영어 1.0: 나눌 글(글 전체)이 영어인지
     if (t.length <= CHUNK) return [t];
     var ps = t.split(/\n{2,}/), cur = '';
     var push = function (s) { if (!s.trim()) return; parts.push(s); };
@@ -89,7 +90,10 @@
     return parts;
   }
 
+  var EN_DOC = false;   // 2026.12.04 영어 1.0: 지금 다루는 글 전체가 영어인지(chunk 가 정함)
+  function enAll(s) { s = String(s || ''); var la = (s.match(/[A-Za-z]/g) || []).length, hg = (s.match(/[\uAC00-\uD7A3\u3131-\u318E]/g) || []).length; return la >= 80 && hg <= Math.max(5, la * 0.01); }
   function post(body, ms) {
+    if (EN_DOC && (body.action === 'am.style' || body.action === 'am.humanize') && body.en == null) body.en = 1;   // 2026.12.04 영어 1.0: 글 전체가 영어인 문서만 en:1. 한국어 · 섞인 글은 그대로
     var ctl = 'AbortController' in window ? new AbortController() : null;
     var t = ctl ? setTimeout(function () { ctl.abort(); }, ms || 120000) : 0;
     return fetch(API, { method: 'POST', body: JSON.stringify(body), redirect: 'follow', signal: ctl ? ctl.signal : undefined })
