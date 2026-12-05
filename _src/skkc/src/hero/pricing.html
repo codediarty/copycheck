@@ -2,7 +2,8 @@
      2026.12.03 대표 표 · '상단 배너를 더 작게, 결제 금액 선택 영역이 스크롤 없이 보이게': 가운데 정렬 한 단, 오른쪽 결제금 보호 절차 상자 · 채팅 상담 줄 · 셋째 강조 항목(환불은 아래 환불 정책에 이미 있음) 뺌.
      아래 위젯 안의 '바로 결제'(#spcPay) 칸을 이 배너 바로 밑으로 옮김(스크립트가 안 돌면 원래 자리에 그대로 남음)
      2026.12.05 대표 '요금 플랜이 위로 오게, 바로 결제는 그 아래': 바로 결제 칸을 요금 플랜(.skk-pricing, 위젯 w202607087bc977b377b35) 바로 밑으로.
-     요금 플랜을 못 찾으면 예전처럼 이 배너 밑 -->
+     요금 플랜을 못 찾으면 예전처럼 이 배너 밑
+     2026.12.05 21:25 대표 '왜 이렇게 휑해 보이지': PC(769px 이상)에서 옅은 파랑 판 안 두 단(왼쪽 글 · 단추, 오른쪽 11.28 판의 결제금 보호 절차 상자). 글은 12.03 판 그대로, 휴대폰은 12.03 판 그대로(상자 숨김) -->
 <section class="shp shp--pay" aria-labelledby="shpT"><div class="shp-in">
 <div class="shp-copy">
 <span class="shp-eb"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></i>성균관컨설팅 · <em>안전결제</em></span>
@@ -11,6 +12,9 @@
 <div class="shp-row"><ul class="shp-chk"><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg></i>안전결제</li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg></i>전문가 직접 참여</li></ul>
 <a class="shp-go" href="#spcPay">결제하기<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></i></a></div>
 </div>
+<aside class="shp-card" aria-label="결제금 보호 절차"><div class="shp-card__hd"><b>결제금 보호 절차</b><span>ESCROW</span></div>
+<ol class="shp-steps"><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg></i><div><small>STEP 1</small><strong>결제</strong><p>전문가와 협의한 금액을 결제해요.</p></div></li><li class="is-key"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M12 15v2"/></svg></i><div><small>STEP 2</small><strong>성균관컨설팅 보관</strong><p>작업물 전달 전까지 결제금은 전문가에게 지급되지 않아요.</p></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></i><div><small>STEP 3</small><strong>품질 검수 · 전달 후 지급</strong><p>내부 품질 검수를 거쳐 작업물이 전달되면 전문가에게 지급돼요.</p></div></li></ol>
+<div class="shp-card__ft"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>성균관대학교 RISE 사업단 지원</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 12.9 17 22l-5-3-5 3 1.5-9.1"/></svg>한국AI윤리위원회 인증</span></div></aside>
 </div></section>
 <script>(function () {
   function mv() {

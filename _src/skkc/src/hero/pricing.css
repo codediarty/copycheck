@@ -1,3 +1,27 @@
 /* 2026.12.05 바로 결제 칸이 요금 플랜 바로 밑에 올 때(대표 '요금 플랜 위, 바로 결제 그 아래') */
 .shp-payroot.shp-payroot--plan { margin: 64px 0 8px; }
 @media (max-width: 768px) { .shp-payroot.shp-payroot--plan { margin: 44px 0 8px; } }
+
+/* 2026.12.05 21:25 대표 '왜 이렇게 휑해 보이지': PC 에서 첫 화면을 옅은 파랑 판 하나 안에 두 단으로(왼쪽 글 · 단추, 오른쪽 결제금 보호 절차). 휴대폰은 12.03 판 그대로 */
+.shp.shp--pay .shp-card { display: none; }
+@media (min-width: 769px) {
+  .shp.shp--pay { padding: 6px 0 16px; text-align: left; }
+  .shp.shp--pay .shp-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 430px); align-items: center; gap: 56px; max-width: none; margin: 0; padding: 34px 44px 34px 52px; border-radius: 24px; background: linear-gradient(115deg, #eef4ff 0%, #f8faff 46%, #ffffff 100%); border: 1px solid #e1e9f7; box-shadow: 0 30px 60px -52px rgba(23,93,246,.55); }
+  .shp.shp--pay .shp-copy { align-items: flex-start; }
+  .shp.shp--pay .shp-h1 { margin-top: 18px; font-size: clamp(28px, 2.5vw, 36px); }
+  .shp.shp--pay .shp-lead { margin-top: 14px; text-wrap: pretty; }
+  .shp.shp--pay .shp-row { justify-content: flex-start; margin-top: 24px; }
+  .shp.shp--pay .shp-chk { justify-content: flex-start; }
+  .shp.shp--pay .shp-card { display: block; padding: 20px 22px 14px; }
+  .shp.shp--pay .shp-steps { margin-top: 12px; }
+  .shp.shp--pay .shp-steps li { gap: 12px; padding: 9px 0; }
+  .shp.shp--pay .shp-steps li > i { width: 36px; height: 36px; border-radius: 11px; }
+  .shp.shp--pay .shp-steps li > i svg { width: 18px; height: 18px; }
+  .shp.shp--pay .shp-steps strong { font-size: 14.5px; }
+  .shp.shp--pay .shp-steps p { font-size: 12.5px; }
+  .shp.shp--pay .shp-card__ft { margin-top: 8px; padding-top: 12px; }
+}
+@media (min-width: 769px) and (max-width: 1100px) {
+  .shp.shp--pay .shp-in { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 28px; padding: 28px 26px 28px 32px; }
+  .shp.shp--pay .shp-row { flex-direction: column; align-items: flex-start; gap: 14px; }
+}
