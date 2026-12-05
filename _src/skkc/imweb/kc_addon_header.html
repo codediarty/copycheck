@@ -53,7 +53,7 @@ header[data-kc-h][data-kc-h2]::before{content:attr(data-kc-h2)!important}
 #kcTokTop b{display:block;font-size:14px;font-weight:700;letter-spacing:-.01em;word-break:keep-all}
 #kcTokTop span{display:block;margin-top:2px;font-size:13px;font-weight:500;color:#475569;word-break:keep-all}
 html[data-kc-enc] #sgkHeader .sgk-hd__nav,html[data-kc-enc] #sgkHeader .sgk-hd__actions,html[data-kc-enc] #sgkHeader .sgk-hd__badge:not(.sgk-hd__badge--pay),html[data-kc-enc] #sgkHeader .sgk-hd__badge--pay::before{display:none!important}
-@media (max-width:520px){#kcDoc2 .kd-h,#kcDoc[data-v="2"] .kd-h{padding:13px 14px 0}#kcDoc2 .kd-f,#kcDoc[data-v="2"] .kd-f{flex-wrap:wrap;padding:10px 14px 14px}#kcDoc2 .kd-tip,#kcDoc2 .kd-nt{padding:11px 14px}#kcDoc2 .kd-r,#kcDoc[data-v="2"] .kd-r{flex-direction:row;align-items:center;justify-content:space-between;width:100%;margin-left:51px}#kcDoc2 .kd-bk,#kcDoc[data-v="2"] .kd-bk{padding-left:65px}}
+@media (max-width:520px){#kcTokTop[data-c]{padding:11px 14px;margin-bottom:12px}#kcTokTop[data-c] span{display:none}#kcDoc2 .kd-h,#kcDoc[data-v="2"] .kd-h{padding:13px 14px 0}#kcDoc2 .kd-f,#kcDoc[data-v="2"] .kd-f{flex-wrap:wrap;padding:10px 14px 14px}#kcDoc2 .kd-tip,#kcDoc2 .kd-nt{padding:11px 14px}#kcDoc2 .kd-r,#kcDoc[data-v="2"] .kd-r{flex-direction:row;align-items:center;justify-content:space-between;width:100%;margin-left:51px}#kcDoc2 .kd-bk,#kcDoc[data-v="2"] .kd-bk{padding-left:65px}}
 </style>
 <script>
 (function(){try{
@@ -187,7 +187,8 @@ if(p==='/shop_payment'){
       if(!kd){kd=D.createElement('div');kd.id='kcDoc2';kd.setAttribute('data-t','');kd.setAttribute('data-b',TB.k);kd.setAttribute('role','group');kd.setAttribute('aria-label','이어서 낮출 문서');
         var o={f:od.f===1?1:0,k:od.k,nm:od.p===1?'붙여 넣은 글':(String(od.n||'')||'검사한 글'),c:+od.c||0,r:typeof od.r==='number'?od.r:-1};
         kd.innerHTML=card(o,{t:'이어서 낮출 문서',nt:on('t1')?'결제가 끝나면 '+TB.n+' 화면으로 돌아가 이 문서부터 바로 이어서 낮춰요. 토큰 코드는 이메일로도 보내 드려요.':'토큰 코드는 보통 1분 안에 이메일로 가요. 메일의 단추를 누르면 이 문서부터 이어서 낮춰요.'});}
-      if(kd.parentNode!==s1)s1.appendChild(kd);}}
+      if(kd.parentNode!==s1)s1.appendChild(kd);
+      var tb2=D.getElementById('kcTokTop');if(tb2&&!tb2.hasAttribute('data-c'))tb2.setAttribute('data-c','');}}
   };
   var apply=function(){try{
     if(!kind){kind=detect();if(kind===-1){kind=0;if(++miss>=3){kind=-1;if(obs)obs.disconnect();}else setTimeout(run,500);return;}if(!kind)return;}
@@ -200,8 +201,9 @@ if(p==='/shop_payment'){
     else if(kind===3)tokPaint();
   }catch(x){}};
   var run=function(){if(T||kind<0)return;T=setTimeout(function(){T=0;apply();},120);};
-  try{obs=new MutationObserver(run);obs.observe(D.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['data-kc-file','data-kc-d']});}catch(x){}
+  try{obs=new MutationObserver(run);obs.observe(D.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['data-kc-file','data-kc-d']});}catch(x){}
   run();
+  D.addEventListener('change',function(e){if(e.target&&e.target.type==='file')setTimeout(run,450);},true);
   D.addEventListener('click',function(e){try{   /* a1 카피클린 카드의 바꾸기 · 되돌리기 */
     if(kind!==1||!on('a1'))return;
     var t=e.target&&e.target.closest?e.target.closest('#kcDoc2 [data-kc-chg],#kcDoc2 [data-kc-back]'):null;if(!t)return;
