@@ -11,6 +11,7 @@
      12.05 11:20 대표: 카드 제목 '개선 대상 문서'(카피클린 · 형제), 카드 아래 안내 줄(검사한~ · 결제가~)은 공간만 차지해 뺌(토큰 카드도), 위 메뉴를 감출 때 '성균관대학교 RISE사업단지원' 표시는 남김,
      결제 완료 뒤에는 누르지 않아도 넘어감(넘어가는 중 안내만, 단추는 다시 들어왔을 때만)
      12.05 12:02 대표 '결제 완료 후 화면 전환이 최대한 빨라야': t1 이 기다리지 않고 바로 물음(예전 1.2초 뒤) · 기다림이면 0.3~0.7초 뒤 다시(예전 2.5초) · 서버와 돌아갈 사이트에 미리 연결
+     12.05 휴대폰 문서 카드: '다른 파일로 바꾸기'가 카드 오른쪽 밖으로 잘리던 것 고침(줄 너비에서 왼쪽 띄움만큼 뺌)
      12.05 12:05 대표 '구매자 정보 대신 좀더 거부감 없는 편한거 · 이름 대신 닉네임': b1 이 상품들(a1 · 토큰) 주문서에서 '구매자 정보' 제목을 '받으실 분'으로,
         이름 칸 안내 글자를 '닉네임'으로(화면 글자만. 아임웹 칸 이름 · 적은 값 · 다른 상품 주문서는 그대로) -->
 <style>
@@ -62,7 +63,7 @@ header[data-kc-h][data-kc-h2]::before{content:attr(data-kc-h2)!important}
 html[data-kc-enc] #sgkHeader .sgk-hd__nav,html[data-kc-enc] #sgkHeader .sgk-hd__actions{display:none!important}
 [data-kc-lb]{position:relative!important;visibility:hidden!important}
 [data-kc-lb]::before{content:attr(data-kc-lb);position:absolute;visibility:visible;white-space:nowrap}
-@media (max-width:520px){#kcTokTop[data-c]{padding:11px 14px;margin-bottom:12px}#kcTokTop[data-c] span{display:none}#kcDoc2 .kd-h,#kcDoc[data-v="2"] .kd-h{padding:13px 14px 0}#kcDoc2 .kd-f,#kcDoc[data-v="2"] .kd-f{flex-wrap:wrap;padding:10px 14px 14px}#kcDoc2 .kd-tip,#kcDoc2 .kd-nt{padding:11px 14px}#kcDoc2 .kd-r,#kcDoc[data-v="2"] .kd-r{flex-direction:row;align-items:center;justify-content:space-between;width:100%;margin-left:51px}#kcDoc2 .kd-bk,#kcDoc[data-v="2"] .kd-bk{padding-left:65px}}
+@media (max-width:520px){#kcTokTop[data-c]{padding:11px 14px;margin-bottom:12px}#kcTokTop[data-c] span{display:none}#kcDoc2 .kd-h,#kcDoc[data-v="2"] .kd-h{padding:13px 14px 0}#kcDoc2 .kd-f,#kcDoc[data-v="2"] .kd-f{flex-wrap:wrap;padding:10px 14px 14px}#kcDoc2 .kd-tip,#kcDoc2 .kd-nt{padding:11px 14px}#kcDoc2 .kd-r,#kcDoc[data-v="2"] .kd-r{flex-direction:row;align-items:center;justify-content:space-between;width:calc(100% - 51px);margin-left:51px}#kcDoc2 .kd-bk,#kcDoc[data-v="2"] .kd-bk{padding-left:65px}}
 </style>
 <script>
 (function(){try{
