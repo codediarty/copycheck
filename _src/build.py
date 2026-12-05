@@ -37,7 +37,7 @@ SITE = "https://copycheck.skkc.co.kr"
 HOST = "copycheck.skkc.co.kr"
 BRAND = "카피체크"
 BRAND_KO = "CopyCheck"
-VER = "20261204d"   # 2026.12.04 영어 1.0(en:1) 판(예전 20261204c). 2026.11.26 18:1x 대표 '응 같이 바꿔': 단계 설명 · 권유 띠 · 바닥글 · 충전 안내도 'AI 패턴 문장'(예전 20261126c). 18:1x 대표: 예시 창 'AI 작성 의심 문장' → 'AI 패턴 문장'(예전 20261126b: 밝은 바탕 · 새 로고 · 첫 화면 문구, 그 전 20261125c)
+VER = "20261205a"   # 2026.12.04 영어 1.0(en:1) 판(예전 20261204c). 2026.11.26 18:1x 대표 '응 같이 바꿔': 단계 설명 · 권유 띠 · 바닥글 · 충전 안내도 'AI 패턴 문장'(예전 20261126c). 18:1x 대표: 예시 창 'AI 작성 의심 문장' → 'AI 패턴 문장'(예전 20261126b: 밝은 바탕 · 새 로고 · 첫 화면 문구, 그 전 20261125c)
 TODAY = "2026-12-01"   # 12.01 자동 개선 판(예전 2026-11-26)
 # 카피체크 배포(AIMarker 서버 프로젝트 버전 55, 엔진은 AIMarker 와 같음 · 2026.11.25 22:48, CC서버.gs 1.0.0)
 API = "https://script.google.com/macros/s/AKfycbz3qUbNNd_21wHvi6EGHAz1_lrRJ7LAzzIYlIeg4U0bm8m-ioqHLPJV1UzatPmpOfkOFg/exec"

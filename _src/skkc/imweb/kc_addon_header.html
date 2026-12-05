@@ -1,13 +1,15 @@
 
 <!-- 결제창 손질 덧붙임(2026.12.05 · 대표 09:46 '너가 수정하고 수정 전 후 화면을 각각 모두 보여줘 · 보고 판단할게' · '결제 페이지에서는 자동 다 유지').
      바닥 코드의 '카피클린 AI 작성률 자동 개선' 덩어리는 한 글자도 바꾸지 않고, 이 덩어리만 더함. 지우면 예전 그대로.
-     대표가 고르기 전까지 손님에게는 안 보이고, 이 브라우저에 미리보기 표시가 있을 때만 켜짐(주소 끝 ?kcpv=1 켬 · ?kcpv=0 끔). 고르면 ON 의 그 칸을 1 로
+     ON 의 칸이 1 이면 손님 모두에게 켜짐(12.05 11:20 대표 결정 뒤 모두 1). 0 으로 두면 미리보기 표시가 있는 브라우저에서만(주소 끝 ?kcpv=1 켬 · ?kcpv=0 끔)
      a1 자동 개선 주문서 문서 칸을 한 장짜리 카드로(파일 이름 · 종류 · 글자 수 · 검사한 AI 작성률 · 첨부 완료).
         카피클린은 아임웹 파일 칸을 화면에서만 감추고(파일은 그 칸에 그대로), 지우기 대신 작은 '다른 파일로 바꾸기', 다른 파일을 고르면 '처음 검사한 문서로 되돌리기'.
         형제(252 · 253 · 254)는 바꾸기 알약을 작은 글자 링크로(붙여 넣은 글이면 그대로 눈에 띄게)
      t4 토큰 주문서 맨 위 안전결제 안내 · t2 토큰 주문서 '이어서 낮출 문서'(사이트가 주소 # 뒤 tkdoc= 로 보낸 이름 · 글자 수 · AI 작성률을 이 탭에만, 서버로 가지 않음. 주소에서는 늘 바로 지움)
      c1 이 상품들 주문서에서 성균관컨설팅 위 메뉴를 감춤(로고 · 안전결제 표시 · 채팅은 그대로)
-     t1 토큰 결제 완료 화면: 주문 번호 · 주문서 이메일로 서버(am.tkgo)에 확인하고 받은 코드로 그 사이트를 열어 코드가 들어간 채 하던 글을 이어서 함(코드 메일은 그대로 감 · 가상계좌는 안내만) -->
+     t1 토큰 결제 완료 화면: 주문 번호 · 주문서 이메일로 서버(am.tkgo)에 확인하고 받은 코드로 그 사이트를 열어 코드가 들어간 채 하던 글을 이어서 함(코드 메일은 그대로 감 · 가상계좌는 안내만)
+     12.05 11:20 대표: 카드 제목 '개선 대상 문서'(카피클린 · 형제), 카드 아래 안내 줄(검사한~ · 결제가~)은 공간만 차지해 뺌(토큰 카드도), 위 메뉴를 감출 때 '성균관대학교 RISE사업단지원' 표시는 남김,
+     결제 완료 뒤에는 누르지 않아도 넘어감(넘어가는 중 안내만, 단추는 다시 들어왔을 때만) -->
 <style>
 #kcDoc2{margin:6px 0 2px;border:1px solid #d9e6de;border-radius:10px;overflow:hidden;background:#fff;font-family:Pretendard,"Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;text-align:left;color:#111827;line-height:1.5}
 #kcDoc2[data-t]{margin:14px 0 0;border-color:#dbe5ff}
@@ -52,13 +54,15 @@ header[data-kc-h][data-kc-h2]::before{content:attr(data-kc-h2)!important}
 #kcTokTop svg{flex:0 0 auto;width:20px;height:20px;margin-top:1px}
 #kcTokTop b{display:block;font-size:14px;font-weight:700;letter-spacing:-.01em;word-break:keep-all}
 #kcTokTop span{display:block;margin-top:2px;font-size:13px;font-weight:500;color:#475569;word-break:keep-all}
-html[data-kc-enc] #sgkHeader .sgk-hd__nav,html[data-kc-enc] #sgkHeader .sgk-hd__actions,html[data-kc-enc] #sgkHeader .sgk-hd__badge:not(.sgk-hd__badge--pay),html[data-kc-enc] #sgkHeader .sgk-hd__badge--pay::before{display:none!important}
+@keyframes kcspin{to{transform:rotate(360deg)}}
+.kc-spin{display:inline-block;flex:0 0 auto;width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:kcspin .8s linear infinite}
+html[data-kc-enc] #sgkHeader .sgk-hd__nav,html[data-kc-enc] #sgkHeader .sgk-hd__actions{display:none!important}
 @media (max-width:520px){#kcTokTop[data-c]{padding:11px 14px;margin-bottom:12px}#kcTokTop[data-c] span{display:none}#kcDoc2 .kd-h,#kcDoc[data-v="2"] .kd-h{padding:13px 14px 0}#kcDoc2 .kd-f,#kcDoc[data-v="2"] .kd-f{flex-wrap:wrap;padding:10px 14px 14px}#kcDoc2 .kd-tip,#kcDoc2 .kd-nt{padding:11px 14px}#kcDoc2 .kd-r,#kcDoc[data-v="2"] .kd-r{flex-direction:row;align-items:center;justify-content:space-between;width:100%;margin-left:51px}#kcDoc2 .kd-bk,#kcDoc[data-v="2"] .kd-bk{padding-left:65px}}
 </style>
 <script>
 (function(){try{
 var D=document,p=location.pathname.replace(/\/+$/,'');
-var ON={a1:0,t2:0,t4:0,c1:0,t1:0};
+var ON={a1:1,t2:1,t4:1,c1:1,t1:1};   /* 12.05 11:20 대표가 1~6번을 고르고 손질을 정함 → 모두 켬(끄려면 그 칸을 0 으로) */
 var PV=false;try{var pq=new URLSearchParams(location.search).get('kcpv');if(pq==='1')localStorage.setItem('kc_pv','1');else if(pq==='0')localStorage.removeItem('kc_pv');PV=localStorage.getItem('kc_pv')==='1';}catch(e){}
 var on=function(k){return !!ON[k]||PV;};
 var Q=function(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}};
@@ -143,7 +147,7 @@ if(p==='/shop_payment'){
     var st=b.getAttribute('data-kc-file');if(!st)return;
     if(!b.hasAttribute('data-kc-card'))b.setAttribute('data-kc-card','');
     var s3=sec(/추가정보 입력/),hd=s3?s3.querySelector('header'):null;
-    if(hd&&hd.hasAttribute('data-kc-h')&&hd.getAttribute('data-kc-h2')!=='AI 작성률 낮추기 대상 문서')hd.setAttribute('data-kc-h2','AI 작성률 낮추기 대상 문서');
+    if(hd&&hd.hasAttribute('data-kc-h')&&hd.getAttribute('data-kc-h2')!=='개선 대상 문서')hd.setAttribute('data-kc-h2','개선 대상 문서');
     var t0=b.firstElementChild,dd=t0?String(t0.getAttribute('data-kc-d')||''):'';
     var j=LG('kc_job');if(j&&(j.v!==1||!j.id||Date.now()-(j.at||0)>864e5))j=null;
     var nm=st==='need'?'':fname(b),base=j?(String(j.name||'').replace(/\.[A-Za-z0-9]{2,5}$/,'').replace(/[\\\/:*?"<>|]/g,' ').trim().slice(0,60)||'검사한 글'):'';
@@ -158,11 +162,10 @@ if(p==='/shop_payment'){
       if(isA){o.c=j.chars;o.r=typeof j.rate==='number'?j.rate:-1;if(isTxt){o.f=0;o.nm='붙여 넣은 글';P.chg={x:'파일로 바꾸기',big:true};P.tip='붙여 넣은 글 <b>'+N2(j.chars)+'자</b>만 개선돼요. 문서 전체를 개선하려면 <b>파일로 바꾸기</b>를 눌러 원본 파일을 올려 주세요.';}}
       else{o.x='새로 고른 파일';if(j)P.back='처음 검사한 문서로 되돌리기';}
       if(st==='warn'){P.tip='이 형식은 AI 작성률 낮추기가 안 돼요. 한글 · 워드(docx) · PDF · 텍스트 파일로 바꿔 주세요.';P.tipc='w';}
-      if(st==='ok')P.nt=(isA?(isTxt?'검사한 글이 자동으로 첨부되었습니다. ':'검사한 문서가 자동으로 첨부되었습니다. '):'고른 문서가 첨부되었습니다. ')+'결제가 끝나면 바로 AI 작성률 낮추기를 시작하고, 결과 문서는 화면과 이메일로 보내 드려요.';
       h=card(o,P);
     }
     var kd=D.getElementById('kcDoc2');
-    if(!kd){kd=D.createElement('div');kd.id='kcDoc2';kd.setAttribute('data-b','kc');kd.setAttribute('role','group');kd.setAttribute('aria-label','AI 작성률 낮추기 대상 문서');}
+    if(!kd){kd=D.createElement('div');kd.id='kcDoc2';kd.setAttribute('data-b','kc');kd.setAttribute('role','group');kd.setAttribute('aria-label','개선 대상 문서');}
     if(kd._h!==h){kd._h=h;kd.innerHTML=h;}
     if(kd.parentNode!==b)b.appendChild(kd);
   };
@@ -171,9 +174,8 @@ if(p==='/shop_payment'){
     var od=docGet(SB);if(!od)return;
     var paste=od.p===1,u=String(od.u||'');if(u.indexOf(SB.u)!==0)u=SB.u;
     var o={f:od.f===1?1:0,k:od.k,nm:paste?'붙여 넣은 글':(String(od.n||'')||'검사한 글'),c:+od.c||0,r:typeof od.r==='number'?od.r:-1,x:od.e===1?'고친 글은 워드 파일로 받아요':''};
-    kd.innerHTML=card(o,{t:'AI 작성률 낮추기 대상 문서',ok:1,chg:{x:paste?'파일로 바꾸기':'다른 파일로 바꾸기',big:paste,h:u.split('#')[0]+'#kcchange'},
-      tip:paste?'붙여 넣은 글 <b>'+N2(od.c)+'자</b>만 개선돼요. 문서 전체를 개선하려면 <b>파일로 바꾸기</b>를 눌러 원본 파일을 올려 주세요.':'',
-      nt:(paste?'검사한 글이 자동으로 첨부되었습니다. ':'검사한 문서가 자동으로 첨부되었습니다. ')+'결제가 끝나면 '+SB.n+' 화면으로 돌아가 바로 낮추기를 시작하고, 결과 문서는 화면과 이메일로 받아요.'});
+    kd.innerHTML=card(o,{t:'개선 대상 문서',ok:1,chg:{x:paste?'파일로 바꾸기':'다른 파일로 바꾸기',big:paste,h:u.split('#')[0]+'#kcchange'},
+      tip:paste?'붙여 넣은 글 <b>'+N2(od.c)+'자</b>만 개선돼요. 문서 전체를 개선하려면 <b>파일로 바꾸기</b>를 눌러 원본 파일을 올려 주세요.':''});
     kd.setAttribute('data-v','2');
   };
   var tokPaint=function(){   /* t4 · t2: 토큰 주문서 */
@@ -186,7 +188,7 @@ if(p==='/shop_payment'){
     if(on('t2')){var od=tdocGet(TB);if(od){var kd=D.getElementById('kcDoc2');
       if(!kd){kd=D.createElement('div');kd.id='kcDoc2';kd.setAttribute('data-t','');kd.setAttribute('data-b',TB.k);kd.setAttribute('role','group');kd.setAttribute('aria-label','이어서 낮출 문서');
         var o={f:od.f===1?1:0,k:od.k,nm:od.p===1?'붙여 넣은 글':(String(od.n||'')||'검사한 글'),c:+od.c||0,r:typeof od.r==='number'?od.r:-1};
-        kd.innerHTML=card(o,{t:'이어서 낮출 문서',nt:on('t1')?'결제가 끝나면 '+TB.n+' 화면으로 돌아가 이 문서부터 바로 이어서 낮춰요. 토큰 코드는 이메일로도 보내 드려요.':'토큰 코드는 보통 1분 안에 이메일로 가요. 메일의 단추를 누르면 이 문서부터 이어서 낮춰요.'});}
+        kd.innerHTML=card(o,{t:'이어서 낮출 문서'});}
       if(kd.parentNode!==s1)s1.appendChild(kd);
       var tb2=D.getElementById('kcTokTop');if(tb2&&!tb2.hasAttribute('data-c'))tb2.setAttribute('data-c','');}}
   };
@@ -229,19 +231,21 @@ if(p.indexOf('/shop_payment_complete')===0&&on('t1')){
   var TB1=tokKey(tko.b);if(!TB1)return;
   var again=false;try{again=!!sessionStorage.getItem('kc_go_t'+tko.no);sessionStorage.setItem('kc_go_t'+tko.no,'1');}catch(e){}
   var n=tko.no,t0=Date.now(),tries=0,done=false,cid='tkf'+Math.random().toString(36).slice(2,10),api=TB1.k==='ch'?CHAPI:TAPI;
-  var bar=D.createElement('div'),msg=D.createElement('span'),a=D.createElement('a');
-  bar.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;padding:16px 20px calc(16px + env(safe-area-inset-bottom));background:#0f172a;color:#fff;font-weight:600;font-size:15px;line-height:1.5;word-break:keep-all;text-align:center;'+FONT+'box-shadow:0 -10px 30px rgba(15,23,42,.25)';
+  var bar=D.createElement('div'),sp=D.createElement('i'),msg=D.createElement('span'),a=D.createElement('a');
+  bar.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center;padding:16px 20px calc(16px + env(safe-area-inset-bottom));background:#0f172a;color:#fff;font-weight:600;font-size:15px;line-height:1.5;word-break:keep-all;text-align:center;'+FONT+'box-shadow:0 -10px 30px rgba(15,23,42,.25)';
   a.style.cssText='padding:10px 18px;border-radius:10px;background:'+(TB1.k==='cc'?'#07875E':'#2F5BFF')+';color:#fff;font-weight:800;text-decoration:none';
-  msg.textContent=again?'결제가 끝났어요. '+TB1.n+' 화면에서 이어서 할 수 있어요.':'결제가 끝났어요. '+TB1.n+' 화면으로 돌아가 이어서 낮춰요.';
-  a.textContent=TB1.n+'에서 이어서 하기';a.href=TB1.u+(TB1.k==='ch'?'':'humanize/');
-  var put=function(){if(!D.body){setTimeout(put,100);return;}bar.appendChild(msg);bar.appendChild(a);D.body.appendChild(bar);};put();
+  sp.className='kc-spin';sp.setAttribute('aria-hidden','true');bar.setAttribute('role','status');
+  msg.textContent=again?'결제가 끝났어요. '+TB1.n+' 화면에서 이어서 할 수 있어요.':'결제가 끝났어요. '+TB1.n+' 화면으로 넘어가 하던 문서를 이어서 낮춰요.';
+  a.textContent=TB1.n+' 열기';a.href=TB1.u+(TB1.k==='ch'?'':'humanize/');
+  var put=function(){if(!D.body){setTimeout(put,100);return;}if(!again)bar.appendChild(sp);bar.appendChild(msg);if(again)bar.appendChild(a);D.body.appendChild(bar);};put();   /* 누르지 않아도 넘어감: 단추는 다시 들어왔을 때만 */
   if(again)return;
-  var mailed=function(){msg.textContent='토큰 코드를 이메일로 보내 드렸어요. 메일의 단추를 누르면 바로 이어서 할 수 있어요.';};
-  var go=function(u){if(done)return;done=true;a.href=u;location.replace(u);};
+  var stop=function(t){sp.style.display='none';msg.textContent=t;};
+  var mailed=function(){stop('토큰 코드는 보통 1분 안에 주문서에 적은 이메일로 가요. 메일의 단추를 누르면 바로 이어서 할 수 있어요.');};
+  var go=function(u){if(done)return;done=true;a.href=u;msg.textContent='토큰 코드를 넣고 '+TB1.n+' 화면을 여는 중이에요.';location.replace(u);};
   var ask=function(){
     if(done)return;
     var txt=D.body?D.body.innerText:'';
-    if(/가상계좌|입금 ?계좌|입금 ?기한|무통장/.test(txt)){msg.textContent='입금이 확인되면 토큰 코드를 이메일로 보내 드려요.';a.style.display='none';return;}
+    if(/가상계좌|입금 ?계좌|입금 ?기한|무통장/.test(txt)){stop('입금이 확인되면 토큰 코드를 이메일로 보내 드려요.');return;}
     if(Date.now()-t0>50000){mailed();return;}
     tries++;
     var ctl='AbortController' in window?new AbortController():null,tm=ctl?setTimeout(function(){ctl.abort();},20000):0;
@@ -251,7 +255,7 @@ if(p.indexOf('/shop_payment_complete')===0&&on('t1')){
         if(tm)clearTimeout(tm);
         var T2=r&&r.b?tokKey(r.b):null;
         if(r&&r.ok&&r.state==='ready'&&T2&&/^[2-9A-HJ-NP-Z]{4}(-[2-9A-HJ-NP-Z]{4}){3}$/.test(String(r.pass||''))){go(T2.k==='ch'?T2.u+'?code='+encodeURIComponent(r.pass)+'#check':T2.u+'humanize/?pass='+encodeURIComponent(r.pass));return;}
-        if(r&&r.ok&&r.state==='dep'){msg.textContent='입금이 확인되면 토큰 코드를 이메일로 보내 드려요.';a.style.display='none';return;}
+        if(r&&r.ok&&r.state==='dep'){stop('입금이 확인되면 토큰 코드를 이메일로 보내 드려요.');return;}
         if(r&&r.ok&&r.state==='wait'&&tries<18){setTimeout(ask,2500);return;}
         mailed();
       },function(){if(tm)clearTimeout(tm);if(tries<5){setTimeout(ask,2500);return;}mailed();});
