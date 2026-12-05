@@ -1,6 +1,8 @@
 <!-- 2026.11.28 11:36 대표 문구 · '디자인도 좀 더 신뢰감 있게' : /pricing 첫 화면. 예전 텍스트 위젯 w20260708447dc6617897e 는 지우지 않고 숨김. 11.29 결제 칸으로 바로 내려가는 단추 덧붙임
      2026.12.03 대표 표 · '상단 배너를 더 작게, 결제 금액 선택 영역이 스크롤 없이 보이게': 가운데 정렬 한 단, 오른쪽 결제금 보호 절차 상자 · 채팅 상담 줄 · 셋째 강조 항목(환불은 아래 환불 정책에 이미 있음) 뺌.
-     아래 위젯 안의 '바로 결제'(#spcPay) 칸을 이 배너 바로 밑으로 옮김(스크립트가 안 돌면 원래 자리에 그대로 남음) -->
+     아래 위젯 안의 '바로 결제'(#spcPay) 칸을 이 배너 바로 밑으로 옮김(스크립트가 안 돌면 원래 자리에 그대로 남음)
+     2026.12.05 대표 '요금 플랜이 위로 오게, 바로 결제는 그 아래': 바로 결제 칸을 요금 플랜(.skk-pricing, 위젯 w202607087bc977b377b35) 바로 밑으로.
+     요금 플랜을 못 찾으면 예전처럼 이 배너 밑 -->
 <section class="shp shp--pay" aria-labelledby="shpT"><div class="shp-in">
 <div class="shp-copy">
 <span class="shp-eb"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></i>성균관컨설팅 · <em>안전결제</em></span>
@@ -14,8 +16,10 @@
   function mv() {
     var p = document.getElementById('spcPay'), h = document.querySelector('.shp.shp--pay');
     if (!p || !h || p.getAttribute('data-mv')) return;
-    var w = document.createElement('div'); w.className = 'spc-root shp-payroot'; p.setAttribute('data-mv', '1'); w.appendChild(p);
-    h.parentNode.insertBefore(w, h.nextSibling);
+    var w = document.createElement('div'), plan = document.querySelector('.skk-pricing');
+    w.className = 'spc-root shp-payroot'; p.setAttribute('data-mv', '1'); w.appendChild(p);
+    if (plan && plan.parentNode) { w.className += ' shp-payroot--plan'; plan.parentNode.insertBefore(w, plan.nextSibling); }
+    else h.parentNode.insertBefore(w, h.nextSibling);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mv); else mv();
   window.addEventListener('load', mv);

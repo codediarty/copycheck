@@ -1,0 +1,3 @@
+/* 2026.12.05 바로 결제 칸이 요금 플랜 바로 밑에 올 때(대표 '요금 플랜 위, 바로 결제 그 아래') */
+.shp-payroot.shp-payroot--plan { margin: 64px 0 8px; }
+@media (max-width: 768px) { .shp-payroot.shp-payroot--plan { margin: 44px 0 8px; } }

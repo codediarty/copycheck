@@ -307,7 +307,9 @@ def build_hero():
     for name, old_id in (("pricing", "w20260708447dc6617897e"), ("copyclean", "w202607089821035f1b604")):
         html = compact_html(open(os.path.join(SRC, "hero", name + ".html"), encoding="utf-8").read())
         hide = "\n#" + old_id + " { display: none; }\n"
-        snippet = "<style>" + minify(importantize(css + hide)) + "</style>\n" + html + "\n"
+        own = os.path.join(SRC, "hero", name + ".css")   # 2026.12.05 그 쪽에만 쓰는 규칙(pricing.css: 바로 결제 칸이 요금 플랜 밑에 올 때)
+        extra = ("\n" + open(own, encoding="utf-8").read()) if os.path.exists(own) else ""
+        snippet = "<style>" + minify(importantize(css + extra + hide)) + "</style>\n" + html + "\n"
         open(os.path.join(DIST, "hero_" + name + "_widget.html"), "w", encoding="utf-8", newline="").write(snippet)
         out[name] = len(snippet)
     return out
