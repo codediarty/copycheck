@@ -110,6 +110,7 @@ setVal(deep(sr, e => e.placeholder === '브랜드를 입력해 주세요.')[0], 
 // 7. 판매가
 const p0 = deep(sr, e => e.tagName === 'INPUT' && e.placeholder === '0' && vis(e));
 setVal(p0[0], String(PRICE));
+if (B.was && p0[1]) setVal(p0[1], String(B.was));   /* 12.07 hg: 정상가(줄 그은 값). 두 번째 '0' 칸이 정상가 */
 // 8. 할인 끔
 for (const t of ['쇼핑 등급 할인', '쿠폰 할인']) {
   const cb = deep(sr, e => e.tagName === 'INPUT' && e.type === 'checkbox' && e.closest('label') && e.closest('label').textContent.trim() === t)[0];
@@ -134,7 +135,7 @@ const sw = lab && lab.parentElement.querySelector('[role=switch]');
 if (sw && sw.getAttribute('aria-checked') !== 'true') { sw.click(); await sleep(300); }
 // 확인
 const okName = deep(sr, e => e.placeholder === '상품명을 입력해 주세요.')[0].value === NAME;
-const okPrice = p0[0].value.replace(/,/g, '') === String(PRICE);
+const okPrice = p0[0].value.replace(/,/g, '') === String(PRICE) && (!B.was || (p0[1] && p0[1].value.replace(/,/g, '') === String(B.was)));
 const okCat = !B.cat || deep(sr, e => e.tagName === 'BUTTON' && (e.textContent || '').trim().startsWith(B.cat)).length > 0;
 const okDisc = ['쇼핑 등급 할인', '쿠폰 할인'].every(t => { const cb = deep(sr, e => e.tagName === 'INPUT' && e.type === 'checkbox' && e.closest('label') && e.closest('label').textContent.trim() === t)[0]; return cb && !cb.checked; });
 const okFile = deep(sr, e => e.children.length === 0 && /이용-안내\.png/.test(e.textContent || '')).length + deep(sr, e => /이용-안내\.png\d/.test(e.textContent || '') && e.children.length < 3).length > 0;
