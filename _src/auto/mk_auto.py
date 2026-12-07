@@ -65,6 +65,24 @@ import auto_home as AH  # noqa: E402
 KC = os.path.join(REPO, "_src", "skkc", "src", "kc")
 CODE = os.path.dirname(REPO)
 DEST = {"hm": os.path.join(CODE, "humani"), "ah": os.path.join(CODE, "aihuman"), "cc": REPO}
+# 2026.12.07 한국휴머나이징(hg) 더함(대표 17:26 '자동화로 전환 · 19000원'). 형제 셋의 auto.js · auto.css · auto_kc.json 은 예전과 한 글자도 다르지 않게,
+#   hg 는 손님 글에 '자동'이 없는 auto.js(아래 HG_JS)와 hg 만의 auto_kc.json 을 받음
+DEST_HG = {"hg": os.path.join(CODE, "humanizing")}
+HG_JS = [("BN() + ' 자동 개선", "BN() + ' 문서 개선", 10), ("'자동 개선 문의예요.'", "'문서 개선 문의예요.'", 1), ("'자동 진행'", "'개선 진행 중'", 3),
+         ("'자동 개선 주문을 찾지 못했어요'", "'문서 개선 주문을 찾지 못했어요'", 1), ("이 창을 열어 두면 자동으로 시작돼요.", "이 창을 열어 두면 바로 시작돼요.", 1)]
+
+
+def hg_js(t):
+    for a, b, n in HG_JS:
+        assert t.count(a) == n, (t.count(a), a)
+        t = t.replace(a, b)
+    # 주석(/* */)을 뺀 코드의 따옴표 안 글에 '자동'이 남으면 멈춤
+    code = re.sub(r"/\*.*?\*/", "", t, flags=re.S)
+    for ln in code.split("\n"):
+        if ln.strip().startswith("//"):
+            continue
+        assert not re.search(r"'[^'\n]*자동[^'\n]*'", ln), ln[:160]
+    return "/* 한국휴머나이징판(2026.12.07): 손님에게 보이는 '자동' 글만 바꿈(문서 개선 · 바로). 동작은 형제판과 같음 */\n" + t
 SHOP = os.path.join(REPO, "_src", "skkc", "shop", "auto")
 sha8 = lambda t: hashlib.sha256(t.encode("utf-8")).hexdigest()[:8]
 
@@ -100,6 +118,9 @@ tool = re.sub(r"<!--.*?-->", "", tool, flags=re.S)
 tool = re.sub(r">\s+<", "><", tool).strip()
 css = {k: brand_css(k) for k in DEST}
 meta = {"tool": tool, "js_ver": sha8(js), "css_ver": {k: sha8(v) for k, v in css.items()}}
+js_hg = hg_js(js)
+css_hg = {k: brand_css(k) for k in DEST_HG}
+meta_hg = {"tool": tool, "js_ver": sha8(js_hg), "css_ver": {k: sha8(v) for k, v in css_hg.items()}}
 for k, repo in DEST.items():
     os.makedirs(os.path.join(repo, "docs", "assets", "img"), exist_ok=True)
     if repo != REPO:
@@ -110,3 +131,11 @@ for k, repo in DEST.items():
     json.dump(meta, open(os.path.join(repo, "_src", "auto_kc.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     shutil.copyfile(os.path.join(SHOP, k + "-auto-0.jpg"), os.path.join(repo, "docs", "assets", "img", "auto-card.jpg"))
     print(k, repo, "css", len(css[k]), meta["css_ver"][k])
+for k, repo in DEST_HG.items():
+    os.makedirs(os.path.join(repo, "docs", "assets", "img"), exist_ok=True)
+    open(os.path.join(repo, "docs", "assets", "auto.js"), "w", encoding="utf-8", newline="").write(js_hg)
+    open(os.path.join(repo, "docs", "assets", "auto.css"), "w", encoding="utf-8", newline="").write(css_hg[k])
+    shutil.copyfile(os.path.join(HERE, "auto_home.py"), os.path.join(repo, "_src", "auto_home.py"))
+    json.dump(meta_hg, open(os.path.join(repo, "_src", "auto_kc.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    shutil.copyfile(os.path.join(SHOP, k + "-auto-0.jpg"), os.path.join(repo, "docs", "assets", "img", "auto-card.jpg"))
+    print(k, repo, "js", len(js_hg), meta_hg["js_ver"], "css", len(css_hg[k]), meta_hg["css_ver"][k])
