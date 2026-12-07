@@ -13,7 +13,8 @@
      12.05 12:02 대표 '결제 완료 후 화면 전환이 최대한 빨라야': t1 이 기다리지 않고 바로 물음(예전 1.2초 뒤) · 기다림이면 0.3~0.7초 뒤 다시(예전 2.5초) · 서버와 돌아갈 사이트에 미리 연결
      12.05 휴대폰 문서 카드: '다른 파일로 바꾸기'가 카드 오른쪽 밖으로 잘리던 것 고침(줄 너비에서 왼쪽 띄움만큼 뺌)
      12.05 12:05 대표 '구매자 정보 대신 좀더 거부감 없는 편한거 · 이름 대신 닉네임': b1 이 상품들(a1 · 토큰) 주문서에서 '구매자 정보' 제목을 '받으실 분'으로,
-        이름 칸 안내 글자를 '닉네임'으로(화면 글자만. 아임웹 칸 이름 · 적은 값 · 다른 상품 주문서는 그대로) -->
+        이름 칸 안내 글자를 '닉네임'으로(화면 글자만. 아임웹 칸 이름 · 적은 값 · 다른 상품 주문서는 그대로)
+     12.07 형제 SIB 에 260 '[한국휴머나이징] AI 작성률 낮추기'를 더함(대표 17:26 '한국휴머나이징 … 자동화로 전환'). 다른 동작 그대로 -->
 <style>
 #kcDoc2{margin:6px 0 2px;border:1px solid #d9e6de;border-radius:10px;overflow:hidden;background:#fff;font-family:Pretendard,"Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;text-align:left;color:#111827;line-height:1.5}
 #kcDoc2[data-t]{margin:14px 0 0;border-color:#dbe5ff}
@@ -83,7 +84,7 @@ var TOK=[{k:'ch',n:'카피휴먼',re:/카피휴먼|CopyHuman/,u:'https://copyhum
 var tokOf=function(t){t=String(t||'');if(!/토큰/.test(t))return null;for(var i=0;i<TOK.length;i++){if(TOK[i].re.test(t))return TOK[i];}return null;};
 var tokKey=function(k){for(var i=0;i<TOK.length;i++){if(TOK[i].k===k)return TOK[i];}return null;};
 var CHAPI='https://script.google.com/macros/s/AKfycbw2amdqseWPg3x6IX86IlFujRDN3EDAncVjHi6O6De-GUh5aFO56LNUs6wbezxsEriL_A/exec',TAPI='https://script.google.com/macros/s/AKfycby6Mo_qORon9V0ZnMeN4xUFx-yzD1gOh5xBbyZJl25vBsHbF6aealbLYs3gWGqeMrsr7Q/exec';
-var SIB={'252':{k:'hm',n:'Humani',t:'[Humani]',u:'https://humanai.io.kr/'},'253':{k:'ah',n:'AIHuman',t:'[AIHuman]',u:'https://aihuman.ai.kr/'},'254':{k:'cc',n:'카피체크',t:'[카피체크]',u:'https://copycheck.skkc.co.kr/'}};
+var SIB={'252':{k:'hm',n:'Humani',t:'[Humani]',u:'https://humanai.io.kr/'},'253':{k:'ah',n:'AIHuman',t:'[AIHuman]',u:'https://aihuman.ai.kr/'},'254':{k:'cc',n:'카피체크',t:'[카피체크]',u:'https://copycheck.skkc.co.kr/'},'260':{k:'hg',n:'한국휴머나이징',t:'[한국휴머나이징]',u:'https://humanizing.ai.kr/'}};
 var sibOfText=function(t){t=String(t||'');for(var x in SIB){if(t.indexOf(SIB[x].t+' AI 작성률 자동 개선')>=0||t.indexOf(SIB[x].t+' AI 작성률 낮추기')>=0)return SIB[x];}return null;};
 /* 토큰 사이트가 결제로 갈 때 주소 # 뒤 tkdoc= 에 실어 보낸 문서 정보: 이 탭에만 두고 주소에서는 늘 바로 지움 */
 (function(){try{var m=/(?:^#|&)tkdoc=([A-Za-z0-9_-]{8,4000})/.exec(location.hash||'');if(!m)return;

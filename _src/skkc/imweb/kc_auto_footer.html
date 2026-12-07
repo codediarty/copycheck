@@ -25,7 +25,8 @@
      12.03 20시 대표('여기에서 파일을 확인할수있도록 … 수정가능하도록 … 조잡하지않게' → '반영해줘'): 형제 주문서 '주문 상품 정보' 안에 '개선할 문서' 칸.
         형제 auto.js 가 결제로 갈 때 주소 # 뒤(kcdoc=)에 문서 정보(이름 · 글자 수 · 종류 · 검사한 AI 작성률 · 돌아갈 주소)를 실어 보냄(서버로 가지 않음)
         → ① 상품 쪽에서 이 탭에만(sessionStorage kc_doc, 3시간) 두고 주소에서 바로 지움 → ② 주문서에 칸(파일 줄 · 붙여 넣은 글이면 노란 안내 · 초록 안내 한 줄)
-        '다른 파일로 바꾸기'(붙여 넣은 글이면 '파일로 바꾸기')는 그 형제 사이트 검사 칸(#kcchange)으로. 정보가 없으면 예전 초록 안내 두 줄 그대로 -->
+        '다른 파일로 바꾸기'(붙여 넣은 글이면 '파일로 바꾸기')는 그 형제 사이트 검사 칸(#kcchange)으로. 정보가 없으면 예전 초록 안내 두 줄 그대로
+     12.07 대표 17:26('한국휴머나이징 … 자동화로 전환 … 19000원에'): 형제에 260 '[한국휴머나이징] AI 작성률 낮추기'(19,000원)를 더함. SIB 한 줄만, 다른 동작 그대로 -->
 <style>
 [data-kc-file]>div:first-child>p{display:none!important}
 [data-kc-file]>div[data-kc-t]:first-child::before{content:attr(data-kc-t);display:block;font-size:14px;font-weight:600;line-height:1.5;color:#212121}
@@ -81,7 +82,8 @@ html.kc-going body>*:not(#kcCover){visibility:hidden!important}
 var IDX='251',D=document,p=location.pathname.replace(/\/+$/,'');
 var SIB={'252':{k:'hm',n:'Humani',t:'[Humani]',u:'https://humanai.io.kr/',c:'#1F5BFF',s:'#dbe5ff'},
  '253':{k:'ah',n:'AIHuman',t:'[AIHuman]',u:'https://aihuman.ai.kr/',c:'#1B5BF5',s:'#d9e3fd'},
- '254':{k:'cc',n:'카피체크',t:'[카피체크]',u:'https://copycheck.skkc.co.kr/',c:'#07875E',s:'#d3efe3'}};
+ '254':{k:'cc',n:'카피체크',t:'[카피체크]',u:'https://copycheck.skkc.co.kr/',c:'#07875E',s:'#d3efe3'},
+ '260':{k:'hg',n:'한국휴머나이징',t:'[한국휴머나이징]',u:'https://humanizing.ai.kr/',c:'#145CE0',s:'#dbe5ff'}};
 var KAPI='https://script.google.com/macros/s/AKfycbyxjGaM4T0uijCQtR6RHHfxTvkzdex1aYvqaq3pRy_Xlc2NvPojXdsgoAmrw-3GkURYnw/exec';
 var sibOfKey=function(k){for(var x in SIB){if(SIB[x].k===k)return SIB[x];}return null;};
 var sibOfText=function(t){t=String(t||'');for(var x in SIB){if(t.indexOf(SIB[x].t+' AI 작성률 자동 개선')>=0||t.indexOf(SIB[x].t+' AI 작성률 낮추기')>=0)return SIB[x];}return null;};
