@@ -19,7 +19,9 @@
         주문 요약 · 결제 수단 · 약관 세 상자를 한 장으로 잇고, 결제 수단은 두 칸씩 타일(고른 칸 진한 테두리, 카드 · 계좌 같은 회색 그림은 숨김),
         같은 금액 두 줄(상품가격 = 총 주문금액)이면 '총 주문금액' 한 줄만. 고른 수단 · 금액 · 약관 글 · 결제 동작은 아임웹 그대로
         14:24 대표 '응 그렇게 해줘' → 켬. 화면 글자만 바꿈(14:29~14:33 대표): 총 주문금액 → 결제금액(한 줄일 때) · 결제 수단 → 결제수단 ·
-        실시간계좌이체 → 계좌이체 · 주문 후 168시간 동안 미입금 시 자동 취소 → 7일 이내 입금 · 구매조건 확인 및 결제진행 동의 → 구매조건 및 결제 동의 -->
+        실시간계좌이체 → 계좌이체 · 주문 후 168시간 동안 미입금 시 자동 취소 → 7일 이내 입금 · 구매조건 확인 및 결제진행 동의 → 구매조건 및 결제 동의
+     12.12 14:3x 미리보기(ON 0, ?kcpv=1 브라우저에서만): q2 카피클린 · 형제 결제 단추로 오면 상품 쪽 없이 바로 결제 화면 · q3 우리 상품 썸네일을 선명한 그림으로 ·
+        q4 입력 칸 자동 채우기 · 자판, 이메일 오타 알림, 휴대폰 채팅 단추를 결제하기 줄 위로, 결제하기 단추에 금액 -->
 <style>
 #kcDoc2{margin:6px 0 2px;border:1px solid #d9e6de;border-radius:10px;overflow:hidden;background:#fff;font-family:Pretendard,"Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;text-align:left;color:#111827;line-height:1.5}
 #kcDoc2[data-t]{margin:14px 0 0;border-color:#dbe5ff}
@@ -65,6 +67,10 @@ header[data-kc-h][data-kc-h2]::before{content:attr(data-kc-h2)!important}
 #kcTokTop b{display:block;font-size:14px;font-weight:700;letter-spacing:-.01em;word-break:keep-all}
 #kcTokTop span{display:block;margin-top:2px;font-size:13px;font-weight:500;color:#475569;word-break:keep-all}
 @keyframes kcspin{to{transform:rotate(360deg)}}
+html.kc-q2{background:#fff!important}
+html.kc-q2 body{visibility:hidden!important}
+html.kc-q2::before{content:"";position:fixed;left:50%;top:calc(50% - 46px);width:34px;height:34px;margin-left:-17px;box-sizing:border-box;border:3px solid var(--kcs,#d7efe3);border-top-color:var(--kcq,#0a7a4b);border-radius:50%;animation:kcspin .8s linear infinite;z-index:2147483647}
+html.kc-q2::after{content:"결제 화면을 여는 중이에요";position:fixed;left:0;right:0;top:calc(50% + 4px);text-align:center;font:700 17px/1.5 Pretendard,"Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.02em;color:#0f172a;z-index:2147483647}
 .kc-spin{display:inline-block;flex:0 0 auto;width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:kcspin .8s linear infinite}
 html[data-kc-enc] #sgkHeader .sgk-hd__nav,html[data-kc-enc] #sgkHeader .sgk-hd__actions{display:none!important}
 [data-kc-lb]{position:relative!important;visibility:hidden!important}
@@ -101,12 +107,17 @@ html[data-kc-p1] [data-kc-pay] label span[data-kc-lbx]{font-size:0!important}
 html[data-kc-p1] [data-kc-pay] label span[data-kc-lbx]::before{font-size:14px}
 html[data-kc-p1] [data-kc-pay] fieldset>div>div>[data-kc-lbx]{font-size:0!important}
 html[data-kc-p1] [data-kc-pay] fieldset>div>div>[data-kc-lbx]::before{font-size:12px}
+html[data-kc-p1] button[data-kc-lbx]::before{font-size:16px}
+html[data-kc-p1] img[data-kc-th]{object-position:-9999px 0!important;background-color:#fff!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;border-radius:12px!important}
+#kcEmTypo{margin:6px 2px 0;font-size:13px;line-height:1.5;color:#b45309;word-break:keep-all}
+#kcEmTypo b{color:#92400e;font-weight:700}
+#kcEmTypo button{margin-left:6px;padding:2px 10px;border:1px solid #f59e0b;border-radius:999px;background:#fffbeb;color:#92400e;font-size:12.5px;font-weight:700;cursor:pointer}
 @media (max-width:520px){#kcTokTop[data-c]{padding:11px 14px;margin-bottom:12px}#kcTokTop[data-c] span{display:none}#kcDoc2 .kd-h,#kcDoc[data-v="2"] .kd-h{padding:13px 14px 0}#kcDoc2 .kd-f,#kcDoc[data-v="2"] .kd-f{flex-wrap:wrap;padding:10px 14px 14px}#kcDoc2 .kd-tip,#kcDoc2 .kd-nt{padding:11px 14px}#kcDoc2 .kd-r,#kcDoc[data-v="2"] .kd-r{flex-direction:row;align-items:center;justify-content:space-between;width:calc(100% - 51px);margin-left:51px}#kcDoc2 .kd-bk,#kcDoc[data-v="2"] .kd-bk{padding-left:65px}}
 </style>
 <script>
 (function(){try{
 var D=document,p=location.pathname.replace(/\/+$/,'');
-var ON={a1:1,t2:1,t4:1,c1:1,t1:1,b1:1,p1:1};   /* 12.05 11:20 대표가 1~6번을 고르고 손질을 정함 → 모두 켬 · 12:05 b1(받으실 분 · 닉네임) 더함(끄려면 그 칸을 0 으로) · 12.12 14:24 대표 '응 그렇게 해줘' → p1 결제 칸 정돈 켬 */
+var ON={a1:1,t2:1,t4:1,c1:1,t1:1,b1:1,p1:1,q2:0,q3:0,q4:0};   /* 12.05 11:20 대표가 1~6번을 고르고 손질을 정함 → 모두 켬 · 12:05 b1(받으실 분 · 닉네임) 더함(끄려면 그 칸을 0 으로) · 12.12 14:24 대표 '응 그렇게 해줘' → p1 결제 칸 정돈 켬 */
 var PV=false;try{var pq=new URLSearchParams(location.search).get('kcpv');if(pq==='1')localStorage.setItem('kc_pv','1');else if(pq==='0')localStorage.removeItem('kc_pv');PV=localStorage.getItem('kc_pv')==='1';}catch(e){}
 var on=function(k){return !!ON[k]||PV;};
 var Q=function(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}};
@@ -130,7 +141,32 @@ var sibOfText=function(t){t=String(t||'');for(var x in SIB){if(t.indexOf(SIB[x].
   var o=JSON.parse(decodeURIComponent(escape(atob(b))));if(!o||o.v!==1)return;
   var TB=null;for(var i=0;i<TOK.length;i++){if(TOK[i].n===o.b||String(o.u||'').indexOf(TOK[i].u)===0){TB=TOK[i];break;}}if(!TB)return;
   o.k2=TB.k;o.at=Date.now();sessionStorage.setItem('kc_tdoc',JSON.stringify(o));}catch(e){}})();
-if(!(on('a1')||on('t2')||on('t4')||on('c1')||on('t1')||on('b1')||on('p1')))return;
+/* q2 12.12 대표 '주문상품정보 저거 뜨고 넘어가는게 부자연스러운가? 바로 저화면으로 가야 이탈이 적을까?':
+   카피클린 · 형제 결제 단추(?kc=)로 상품 쪽에 오면 첫 그림부터 덮개를 씌우고, 아임웹 주문 만들기(OMS_add_order, 위원회 AIEP 결제와 같은 방법)를
+   바로 불러 결제 화면으로. 형제가 # 뒤에 보낸 문서 정보(kcdoc)는 바닥 코드와 같은 규칙으로 이 탭에 둠. 주소의 kc 표시를 지워 바닥 코드의 상품 쪽 길은 돌지 않음.
+   주문 만들기가 안 되면(7초 안에 답 없음 · 실패) 예전 길(구매하기 · 장바구니 창이면 '이 상품만 구매')로 */
+if(p==='/shop_view'&&Q('kc')&&on('q2')){(function(){
+  var idx=Q('idx'),SB=SIB[idx]||null,CL={'251':['#0a7a4b','#d7efe3'],'252':['#1F5BFF','#dbe5ff'],'253':['#1B5BF5','#d9e3fd'],'254':['#07875E','#d3efe3'],'260':['#145CE0','#dbe5ff']}[idx];
+  if(!CL)return;
+  var R=D.documentElement;try{R.style.setProperty('--kcq',CL[0]);R.style.setProperty('--kcs',CL[1]);}catch(e){}R.classList.add('kc-going','kc-q2');
+  if(SB){try{var m=/(?:^#|&)kcdoc=([A-Za-z0-9_-]{8,4000})/.exec(location.hash||'');if(m){var b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';
+    var o=JSON.parse(decodeURIComponent(escape(atob(b))));if(o&&o.v===1&&(o.b===SB.n||String(o.u||'').indexOf(SB.u)===0)){o.k2=SB.k;o.at=Date.now();sessionStorage.setItem('kc_doc',JSON.stringify(o));}}}catch(e){}}
+  var back=location.pathname+'?idx='+idx;try{history.replaceState(null,'',back);}catch(e){}
+  var done=false,reveal=function(){R.classList.remove('kc-going','kc-q2');};
+  window.addEventListener('pageshow',function(e){if(e.persisted){done=true;reveal();}});
+  var old=function(){if(done)return;done=true;var k=0;(function go(){var S=window.SITE_SHOP_DETAIL;
+      if(S&&typeof S.confirmOrderWithCartItems==='function'&&D.readyState!=='loading'){try{S.confirmOrderWithCartItems('normal',location.origin+back);}catch(e){reveal();return;}
+        var j=0;(function only(){var bb=D.getElementById('buy_now');if(bb&&bb.offsetParent!==null){bb.click();return;}if(j++<30)setTimeout(only,150);})();setTimeout(reveal,9000);return;}
+      if(k++<100)setTimeout(go,100);else reveal();})();};
+  if(!window.fetch||!window.URLSearchParams){old();return;}
+  var ac=window.AbortController?new AbortController():null,to=setTimeout(function(){try{if(ac)ac.abort();}catch(e){}old();},7000);
+  var F=new URLSearchParams({backurl:location.origin+back,prodIdx:idx,orderCount:'1',type:'normal',deliv_type:'download',deliv_pay_type:'price',deliv_country:'KR',order_type:'',is_gift_buy:'false',shipping_template_code:'T202607089dad04a149b55',infoUrl:location.origin,ace_pid:''});
+  fetch('/shop/oms/OMS_add_order.cm',{method:'POST',credentials:'same-origin',signal:ac?ac.signal:undefined,headers:{'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8','X-Requested-With':'XMLHttpRequest','imweb-landing-url':location.origin+back},body:F.toString()})
+   .then(function(r){return r.json();}).then(function(e){if(done)return;var t=e&&e.c3_result;clearTimeout(to);
+     if(e&&e.msg==='SUCCESS'&&t&&t.orderCode&&t.orderNo){done=true;location.replace('/shop_payment/?order_code='+encodeURIComponent(t.orderCode)+'&order_no='+encodeURIComponent(t.orderNo)+(t.memberCode?'&order_member='+encodeURIComponent(t.memberCode):''));}
+     else old();}).catch(function(){clearTimeout(to);old();});
+})();}
+if(!(on('a1')||on('t2')||on('t4')||on('c1')||on('t1')||on('b1')||on('p1')||on('q2')))return;
 var tdocGet=function(TB){try{var o=JSON.parse(sessionStorage.getItem('kc_tdoc')||'null');if(!o||o.v!==1||o.k2!==TB.k||Date.now()-(o.at||0)>108e5)return null;return o;}catch(e){return null;}};
 var docGet=function(SB){try{var o=JSON.parse(sessionStorage.getItem('kc_doc')||'null');if(!o||o.v!==1||o.k2!==SB.k||Date.now()-(o.at||0)>108e5)return null;return o;}catch(e){return null;}};
 var OKI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',ALI='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>';
@@ -157,6 +193,42 @@ var idb=function(mode,fn){return new Promise(function(ok){try{var rq=indexedDB.o
 
 /* ② 주문서 */
 if(p==='/shop_payment'){
+  /* q3 12.12 대표 '주문상품정보 안에도 화질도 별로고': 우리 상품 썸네일(글자 많은 카드를 80px 로 줄여 뭉개짐)을 작은 칸에 맞는 선명한 그림으로(화면만, 아임웹 그림은 그대로) */
+  var THB={kc:['카피클린','#0a7a4b','#e4f4ec'],hm:['Humani','#155eef','#ebf1ff'],ah:['AIHuman','#0b63f6','#e8f1ff'],cc:['카피체크','#087a55','#e5f6ef'],hg:['한국휴머나이징','#145ce0','#eaf1fd'],hz:['한국휴머나이저','#0e1f47','#eceff5'],ch:['카피휴먼','#5b5ae6','#eeeeff'],am:['AIMarker','#0e1f47','#eceff5']};
+  var thUri=function(b){var c=b[1],w="fill='#fff' fill-opacity='.92'";return 'url("data:image/svg+xml,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' rx='12' fill='"+b[2]+"'/><g transform='translate(27 13)'><path d='M3 0h14l9 9v21a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3z' fill='"+c+"'/><path d='M17 0v6a3 3 0 0 0 3 3h6z' fill='#fff' fill-opacity='.45'/><rect x='5' y='14' width='12' height='2.6' rx='1.3' "+w+"/><rect x='5' y='19.6' width='16' height='2.6' rx='1.3' "+w+"/><rect x='5' y='25.2' width='9' height='2.6' rx='1.3' "+w+"/></g><text x='40' y='64' text-anchor='middle' font-family='Pretendard,Apple SD Gothic Neo,Malgun Gothic,Noto Sans KR,sans-serif' font-size='"+(b[0].length>=6?10.5:11.5)+"' font-weight='700' letter-spacing='-0.2' fill='"+c+"'>"+b[0]+"</text></svg>")+'")';};
+  var thumbs=function(){var hs=D.querySelectorAll('[data-order-form-section] header'),s=null;for(var i=0;i<hs.length;i++){if(String(hs[i].textContent||'').trim()==='주문 상품 정보'){s=hs[i].parentElement;break;}}if(!s)return;
+    var ls=s.querySelectorAll('li');for(var j=0;j<ls.length;j++){var li=ls[j],img=li.querySelector('img');if(!img)continue;var t=String(li.textContent||''),k='';
+      if(t.indexOf('[카피클린]')>=0)k='kc';else{for(var x in SIB){if(t.indexOf(SIB[x].t)>=0){k=SIB[x].k;break;}}if(!k){var tb=tokOf(t);if(tb)k=tb.k;}}
+      if(k&&THB[k]&&img.getAttribute('data-kc-th')!==k){img.setAttribute('data-kc-th',k);img.style.backgroundImage=thUri(THB[k]);}}};
+  /* q4 12.12 대표 '결제이탈을 막는 간결하게 바꿀만한게': ① 이름 · 연락처 · 이메일 칸 자동 채우기 · 숫자/이메일 자판 ② 이메일 오타 알림(naver.con → naver.com)
+     ③ 휴대폰에서 채팅 단추를 아래 결제하기 줄 위로 ④ 결제하기 단추에 금액(39,000원 결제하기). 아임웹 칸 이름 · 값 · 결제 동작은 그대로 */
+  var EFIX={'naver.con':'naver.com','naver.co':'naver.com','naver.cm':'naver.com','naver.om':'naver.com','naver.cmo':'naver.com','naver.cpm':'naver.com','naver.comm':'naver.com','navr.com':'naver.com','nave.com':'naver.com','naer.com':'naver.com','naevr.com':'naver.com','nvaer.com':'naver.com',
+    'gmail.con':'gmail.com','gmail.co':'gmail.com','gmail.cm':'gmail.com','gmail.cpm':'gmail.com','gmail.net':'gmail.com','gmial.com':'gmail.com','gamil.com':'gmail.com','gmai.com':'gmail.com','gmaill.com':'gmail.com','gmali.com':'gmail.com','gnail.com':'gmail.com',
+    'daum.ner':'daum.net','daum.nte':'daum.net','daum.com':'daum.net','duam.net':'daum.net','hanmail.ner':'hanmail.net','hanmail.com':'hanmail.net','hanmial.net':'hanmail.net','hamail.net':'hanmail.net',
+    'kakao.con':'kakao.com','nate.con':'nate.com','icloud.con':'icloud.com','hotmail.con':'hotmail.com','outlook.con':'outlook.com'};
+  var SV=function(el,v){try{var d=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');d.set.call(el,v);}catch(e){el.value=v;}el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));};
+  var q4=function(){
+    var SA=function(e,k,v){if(e&&e.getAttribute(k)!==v)e.setAttribute(k,v);};
+    var nm=D.querySelector('input[name=ordererName]'),tel=D.querySelector('input[name=ordererCall]'),em=D.querySelector('input[name=ordererEmail]');
+    SA(nm,'autocomplete','name');SA(tel,'autocomplete','tel');SA(tel,'inputmode','tel');SA(em,'autocomplete','email');SA(em,'inputmode','email');SA(em,'autocapitalize','off');SA(em,'spellcheck','false');
+    if(em&&!em.__kcTypo){em.__kcTypo=1;
+      var tip=function(){var h=D.getElementById('kcEmTypo');var v=String(em.value||'').trim(),m=/^([^@\s]+)@([^@\s]+)$/.exec(v),fx=m?EFIX[m[2].toLowerCase()]:null;
+        if(!fx){if(h)h.remove();return;}var nv=m[1]+'@'+fx;
+        if(!h){h=D.createElement('p');h.id='kcEmTypo';h.setAttribute('role','status');var host=em.parentElement;if(!host)return;host.appendChild(h);}
+        h.innerHTML='혹시 <b>'+H(nv)+'</b> 인가요? <button type="button">바꾸기</button>';
+        h.querySelector('button').onclick=function(){SV(em,nv);var x=D.getElementById('kcEmTypo');if(x)x.remove();};};
+      em.addEventListener('blur',tip);em.addEventListener('input',function(){var h=D.getElementById('kcEmTypo');if(h)tip();});tip();}
+    var bs=D.querySelectorAll('button'),amt='',tt=D.querySelector('[data-kc-tot] span:last-child')||null;
+    if(!tt){var ss=D.querySelectorAll('[data-order-form-section]');for(var i=0;i<ss.length;i++){var hd=ss[i].querySelector('header');if(hd&&String(hd.textContent||'').trim()==='주문 요약'){var sp=ss[i].querySelectorAll('span');if(sp.length)tt=sp[sp.length-1];break;}}}
+    if(tt&&/^[\d,]+원$/.test(String(tt.textContent||'').trim()))amt=String(tt.textContent).trim();
+    for(var j=0;j<bs.length;j++){var b=bs[j],bt=String(b.textContent||'').trim();
+      if(bt==='결제하기'&&!b.children.length){if(amt)SA(b,'data-kc-lbx',amt+' 결제하기');else if(b.hasAttribute('data-kc-lbx'))b.removeAttribute('data-kc-lbx');}
+      else if(b.hasAttribute('data-kc-lbx')&&b.getAttribute('data-kc-lbx').slice(-4)==='결제하기')b.removeAttribute('data-kc-lbx');}
+    if(innerWidth<768){var host2=D.querySelector('#ch-plugin-entry > div'),sr=host2&&host2.shadowRoot,bar=null;
+      for(var k=0;k<bs.length;k++){var b2=bs[k];if(/결제하기/.test(b2.textContent||'')&&b2.getBoundingClientRect().height>0){var e2=b2;while(e2&&e2!==D.body){if(getComputedStyle(e2).position==='fixed'){bar=e2;break;}e2=e2.parentElement;}if(bar)break;}}
+      if(sr&&bar){var bh=Math.round(bar.getBoundingClientRect().height)+12,st=sr.getElementById?sr.getElementById('kcChUp'):sr.querySelector('#kcChUp');
+        if(!st){st=D.createElement('style');st.id='kcChUp';sr.appendChild(st);}var css='[data-ch-testid="launcher"]{bottom:'+bh+'px!important}';if(st.textContent!==css)st.textContent=css;}}
+  };
   var p1=function(){try{   /* p1 결제 칸 정돈: 주문 요약 · 결제 수단 · 약관을 한 장으로 잇고, 결제 수단은 두 칸씩 타일, 같은 금액 두 줄이면 '총 주문금액' 한 줄만(표시만 바꿈. 고른 수단 · 금액 · 약관 글 · 결제 동작은 아임웹 그대로) */
     var ss=D.querySelectorAll('[data-order-form-section]'),pay=null,sum=null,trm=null;
     for(var i=0;i<ss.length;i++){var hd=ss[i].querySelector('header'),t=hd?String(hd.textContent||'').trim():'';
@@ -167,9 +239,9 @@ if(p==='/shop_payment'){
     var phs=pay.querySelectorAll('header,p');   /* 12.12 14:31 대표 '결제 수단 > 결제수단': 제목 글자만 화면에서 바꿈(b1 과 같은 data-kc-lb, 아임웹 글자는 그대로라 칸 찾기도 그대로) */
     for(var q=0;q<phs.length;q++){var pe=phs[q];if(!pe.children.length&&String(pe.textContent||'').trim()==='결제 수단')A2(pe,'data-kc-lb','결제수단');}
     var LB=function(e,v){if(e&&!e.children.length&&e.getAttribute('data-kc-lbx')!==v)e.setAttribute('data-kc-lbx',v);};   /* 12.12 14:33 대표: 글자만 화면에서 짧게(아임웹 글자 · 동작은 그대로) */
-    var sps=pay.querySelectorAll('label span');for(var q2=0;q2<sps.length;q2++){if(String(sps[q2].textContent||'').trim()==='실시간계좌이체')LB(sps[q2],'계좌이체');}
-    var pps=pay.querySelectorAll('fieldset p');for(var q3=0;q3<pps.length;q3++){var mm=/^주문 후\s*(\d+)\s*시간 동안 미입금 시 자동 취소$/.exec(String(pps[q3].textContent||'').trim());if(mm){var hh=+mm[1];LB(pps[q3],(hh%24===0?(hh/24)+'일':hh+'시간')+' 이내 입금');}}
-    if(trm){var tds=trm.querySelectorAll('div,p,span');for(var q4=0;q4<tds.length;q4++){if(String(tds[q4].textContent||'').trim()==='구매조건 확인 및 결제진행 동의')LB(tds[q4],'구매조건 및 결제 동의');}}
+    var sps=pay.querySelectorAll('label span');for(var qb=0;qb<sps.length;qb++){if(String(sps[qb].textContent||'').trim()==='실시간계좌이체')LB(sps[qb],'계좌이체');}
+    var pps=pay.querySelectorAll('fieldset p');for(var qc=0;qc<pps.length;qc++){var mm=/^주문 후\s*(\d+)\s*시간 동안 미입금 시 자동 취소$/.exec(String(pps[qc].textContent||'').trim());if(mm){var hh=+mm[1];LB(pps[qc],(hh%24===0?(hh/24)+'일':hh+'시간')+' 이내 입금');}}
+    if(trm){var tds=trm.querySelectorAll('div,p,span');for(var qd=0;qd<tds.length;qd++){if(String(tds[qd].textContent||'').trim()==='구매조건 확인 및 결제진행 동의')LB(tds[qd],'구매조건 및 결제 동의');}}
     var wp=pay.parentElement,ws=sum?sum.parentElement:null,wt=trm?trm.parentElement:null;
     if(ws&&wt&&ws.nextElementSibling===wp&&wp.nextElementSibling===wt){A2(ws,'data-kc-w','s');A2(wp,'data-kc-w','p');A2(wt,'data-kc-w','t');A(sum,'data-kc-sum');A(trm,'data-kc-trm');}
     if(sum){var tot=null,oth=[];
@@ -180,9 +252,11 @@ if(p==='/shop_payment'){
       var tl=tot?tot.querySelector('span'):null;   /* 12.12 14:29 대표 '총 주문금액 > 결제금액': 한 줄일 때 글자만 화면에서 바꿈(b1 과 같은 data-kc-lb) */
       if(one){A(sum,'data-kc-one');A(oth[0],'data-kc-dup');A(tot,'data-kc-tot');if(tl&&/총\s*주문\s*금액/.test(tl.textContent||''))A2(tl,'data-kc-lb','결제금액');}
       else{R(sum,'data-kc-one');for(var k=0;k<oth.length;k++)R(oth[k],'data-kc-dup');if(tl&&tl.getAttribute('data-kc-lb')==='결제금액')R(tl,'data-kc-lb');}}
+    try{if(on('q3'))thumbs();}catch(x){}
+    try{if(on('q4'))q4();}catch(x){}
   }catch(x){}};
   if(on('p1')){var p1t=0,p1go=function(){if(p1t)return;p1t=setTimeout(function(){p1t=0;p1();},60);};
-    try{new MutationObserver(p1go).observe(D.documentElement,{childList:true,subtree:true});}catch(x){}p1go();}
+    try{new MutationObserver(p1go).observe(D.documentElement,{childList:true,subtree:true,characterData:true});}catch(x){}p1go();setTimeout(p1go,1500);setTimeout(p1go,4000);}
   var no=Q('order_no').replace(/\D/g,'').slice(0,20),code=Q('order_code').slice(0,80),kind=0,SB=null,TB=null,T=0,miss=0,obs=null;
   var sec=function(re){var h=D.querySelectorAll('header');for(var i=0;i<h.length;i++){if(re.test(h[i].textContent||''))return h[i].parentElement;}return null;};
   var block=function(){var s=sec(/추가정보 입력/);if(!s)return null;var b=s.querySelectorAll('form > div');for(var i=0;i<b.length;i++){if(/카피클린/.test(b[i].textContent||'')&&b[i].querySelector('input[type=file]'))return b[i];}return null;};
