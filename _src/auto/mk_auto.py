@@ -34,8 +34,8 @@ rep("M.critName = String(M.critName || '').replace(/AIMarker/g, '카피클린');
 #   kc-check.js 가 CFG.was · CFG.priceNote 로 직접 그림(형제도 같은 모양). 예전 바꿔 넣기 대신 그 줄이 있는지만 봄
 assert js.count("(wasN() ? '<p class=\"kc-was\"><span>정가</span><s>' + n2(wasN()) + '원</s><em>' + offPct() + '% 할인</em></p>' : '')") == 1
 assert js.count("esc(CFG.priceNote || '문서 1건 · 20만 자까지')") == 1
-rep("'<ul class=\"kc-inc\"><li>' + ico('check') + '블라인드된 문장까지 한 번에 개선</li><li>' + ico('check') + '올린 파일과 같은 형식으로 받기</li><li>' + ico('check') + 'AI 작성률 검사 결과확인서(PDF) 함께 제공</li><li>' + ico('check') + '결제 후 바로 시작, 몇 분이면 끝</li></ul>' +",
-    "'<ul class=\"kc-inc\">' + (CFG.inc || ['블라인드된 문장까지 한 번에 개선', '올린 파일과 같은 형식으로 받기', 'AI 작성률 검사 결과확인서(PDF) 함께 제공', '결제 후 바로 시작, 몇 분이면 끝']).map(function (x) { return '<li>' + ico('check') + esc(x) + '</li>'; }).join('') + '</ul>' +")
+# 2026.12.12 15:18 대표 표: 카피클린 결제 칸 네 줄을 바꾸면서 kc-check.js 가 CFG.inc 를 직접 씀(형제는 예전처럼 CFG.inc). 예전 바꿔 넣기 대신 있는지만 봄
+assert js.count("'<ul class=\"kc-inc\">' + (CFG.inc || ['문서 전체 AI 패턴 개선', '원본 파일 형식 유지', 'AI 작성률 결과확인서 제공', '결제 즉시 자동 개선']).map(function (x) { return '<li>' + ico('check') + esc(x) + '</li>'; }).join('') + '</ul>' +") == 1
 rep("              '<div class=\"kc-cta__links\"><a href=\"' + esc(CFG.chatUrl || 'https://skcdesk.channel.io/home') + '\" data-kc-chat=\"prem\" target=\"_blank\" rel=\"noopener\">전문 에디터 직접 첨삭 · 프리미엄(별도 견적)' + ico('arrow') + '</a></div>'\n",
     "              (PREM() ? '<div class=\"kc-cta__links\"><a href=\"' + esc(CFG.chatUrl || 'https://skcdesk.channel.io/home') + '\" data-kc-chat=\"prem\" target=\"_blank\" rel=\"noopener\">전문 에디터 직접 첨삭 · 프리미엄(별도 견적)' + ico('arrow') + '</a></div>' : '')\n")
 # 12.01 12:21 대표 '성균관컨설팅으로 갑자기 보이니까 쿠션멘트': 결제 단추 아래 작은 글을 형제는 '결제는 ○○ 운영사 성균관컨설팅의 안전결제로 진행돼요.'(CFG.fine)
@@ -70,7 +70,8 @@ DEST = {"hm": os.path.join(CODE, "humani"), "ah": os.path.join(CODE, "aihuman"),
 # 2026.12.07 한국휴머나이징(hg) 더함(대표 17:26 '자동화로 전환 · 19000원'). 형제 셋의 auto.js · auto.css · auto_kc.json 은 예전과 한 글자도 다르지 않게,
 #   hg 는 손님 글에 '자동'이 없는 auto.js(아래 HG_JS)와 hg 만의 auto_kc.json 을 받음
 DEST_HG = {"hg": os.path.join(CODE, "humanizing")}
-HG_JS = [("BN() + ' 자동 개선", "BN() + ' 문서 개선", 10), ("'자동 개선 문의예요.'", "'문서 개선 문의예요.'", 1), ("'자동 진행'", "'개선 진행 중'", 3),
+HG_JS = [("'결제 즉시 자동 개선'", "'결제 즉시 개선 시작'", 1),   # 2026.12.12 카피클린 기본 네 줄(한국휴머나이징은 CFG.inc 를 써서 보이지 않지만 '자동' 검사에 걸리지 않게)
+         ("BN() + ' 자동 개선", "BN() + ' 문서 개선", 10), ("'자동 개선 문의예요.'", "'문서 개선 문의예요.'", 1), ("'자동 진행'", "'개선 진행 중'", 3),
          ("'자동 개선 주문을 찾지 못했어요'", "'문서 개선 주문을 찾지 못했어요'", 1), ("이 창을 열어 두면 자동으로 시작돼요.", "이 창을 열어 두면 바로 시작돼요.", 1)]
 
 
