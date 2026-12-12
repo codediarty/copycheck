@@ -21,7 +21,7 @@
         14:24 대표 '응 그렇게 해줘' → 켬. 화면 글자만 바꿈(14:29~14:33 대표): 총 주문금액 → 결제금액(한 줄일 때) · 결제 수단 → 결제수단 ·
         실시간계좌이체 → 계좌이체 · 주문 후 168시간 동안 미입금 시 자동 취소 → 7일 이내 입금 · 구매조건 확인 및 결제진행 동의 → 구매조건 및 결제 동의
      12.12 14:3x 미리보기(ON 0, ?kcpv=1 브라우저에서만): q2 카피클린 · 형제 결제 단추로 오면 상품 쪽 없이 바로 결제 화면 · q3 우리 상품 썸네일을 선명한 그림으로 ·
-        q4 입력 칸 자동 채우기 · 자판, 이메일 오타 알림, 휴대폰 채팅 단추를 결제하기 줄 위로, 결제하기 단추에 금액 -->
+        q4 입력 칸 자동 채우기 · 자판, 이메일 오타 알림, 휴대폰 채팅 단추를 결제하기 줄 위로(단추 금액은 대표 14:49 '넣지마'로 뺌) -->
 <style>
 #kcDoc2{margin:6px 0 2px;border:1px solid #d9e6de;border-radius:10px;overflow:hidden;background:#fff;font-family:Pretendard,"Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;text-align:left;color:#111827;line-height:1.5}
 #kcDoc2[data-t]{margin:14px 0 0;border-color:#dbe5ff}
@@ -107,7 +107,6 @@ html[data-kc-p1] [data-kc-pay] label span[data-kc-lbx]{font-size:0!important}
 html[data-kc-p1] [data-kc-pay] label span[data-kc-lbx]::before{font-size:14px}
 html[data-kc-p1] [data-kc-pay] fieldset>div>div>[data-kc-lbx]{font-size:0!important}
 html[data-kc-p1] [data-kc-pay] fieldset>div>div>[data-kc-lbx]::before{font-size:12px}
-html[data-kc-p1] button[data-kc-lbx]::before{font-size:16px}
 html[data-kc-p1] img[data-kc-th]{object-position:-9999px 0!important;background-color:#fff!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;border-radius:12px!important}
 #kcEmTypo{margin:6px 2px 0;font-size:13px;line-height:1.5;color:#b45309;word-break:keep-all}
 #kcEmTypo b{color:#92400e;font-weight:700}
@@ -201,7 +200,7 @@ if(p==='/shop_payment'){
       if(t.indexOf('[카피클린]')>=0)k='kc';else{for(var x in SIB){if(t.indexOf(SIB[x].t)>=0){k=SIB[x].k;break;}}if(!k){var tb=tokOf(t);if(tb)k=tb.k;}}
       if(k&&THB[k]&&img.getAttribute('data-kc-th')!==k){img.setAttribute('data-kc-th',k);img.style.backgroundImage=thUri(THB[k]);}}};
   /* q4 12.12 대표 '결제이탈을 막는 간결하게 바꿀만한게': ① 이름 · 연락처 · 이메일 칸 자동 채우기 · 숫자/이메일 자판 ② 이메일 오타 알림(naver.con → naver.com)
-     ③ 휴대폰에서 채팅 단추를 아래 결제하기 줄 위로 ④ 결제하기 단추에 금액(39,000원 결제하기). 아임웹 칸 이름 · 값 · 결제 동작은 그대로 */
+     ③ 휴대폰에서 채팅 단추를 아래 결제하기 줄 위로(14:49 대표 '결제하기 단추에 금액은 넣지마' → 금액 뺌). 아임웹 칸 이름 · 값 · 결제 동작은 그대로 */
   var EFIX={'naver.con':'naver.com','naver.co':'naver.com','naver.cm':'naver.com','naver.om':'naver.com','naver.cmo':'naver.com','naver.cpm':'naver.com','naver.comm':'naver.com','navr.com':'naver.com','nave.com':'naver.com','naer.com':'naver.com','naevr.com':'naver.com','nvaer.com':'naver.com',
     'gmail.con':'gmail.com','gmail.co':'gmail.com','gmail.cm':'gmail.com','gmail.cpm':'gmail.com','gmail.net':'gmail.com','gmial.com':'gmail.com','gamil.com':'gmail.com','gmai.com':'gmail.com','gmaill.com':'gmail.com','gmali.com':'gmail.com','gnail.com':'gmail.com',
     'daum.ner':'daum.net','daum.nte':'daum.net','daum.com':'daum.net','duam.net':'daum.net','hanmail.ner':'hanmail.net','hanmail.com':'hanmail.net','hanmial.net':'hanmail.net','hamail.net':'hanmail.net',
@@ -218,12 +217,7 @@ if(p==='/shop_payment'){
         h.innerHTML='혹시 <b>'+H(nv)+'</b> 인가요? <button type="button">바꾸기</button>';
         h.querySelector('button').onclick=function(){SV(em,nv);var x=D.getElementById('kcEmTypo');if(x)x.remove();};};
       em.addEventListener('blur',tip);em.addEventListener('input',function(){var h=D.getElementById('kcEmTypo');if(h)tip();});tip();}
-    var bs=D.querySelectorAll('button'),amt='',tt=D.querySelector('[data-kc-tot] span:last-child')||null;
-    if(!tt){var ss=D.querySelectorAll('[data-order-form-section]');for(var i=0;i<ss.length;i++){var hd=ss[i].querySelector('header');if(hd&&String(hd.textContent||'').trim()==='주문 요약'){var sp=ss[i].querySelectorAll('span');if(sp.length)tt=sp[sp.length-1];break;}}}
-    if(tt&&/^[\d,]+원$/.test(String(tt.textContent||'').trim()))amt=String(tt.textContent).trim();
-    for(var j=0;j<bs.length;j++){var b=bs[j],bt=String(b.textContent||'').trim();
-      if(bt==='결제하기'&&!b.children.length){if(amt)SA(b,'data-kc-lbx',amt+' 결제하기');else if(b.hasAttribute('data-kc-lbx'))b.removeAttribute('data-kc-lbx');}
-      else if(b.hasAttribute('data-kc-lbx')&&b.getAttribute('data-kc-lbx').slice(-4)==='결제하기')b.removeAttribute('data-kc-lbx');}
+    var bs=D.querySelectorAll('button');
     if(innerWidth<768){var host2=D.querySelector('#ch-plugin-entry > div'),sr=host2&&host2.shadowRoot,bar=null;
       for(var k=0;k<bs.length;k++){var b2=bs[k];if(/결제하기/.test(b2.textContent||'')&&b2.getBoundingClientRect().height>0){var e2=b2;while(e2&&e2!==D.body){if(getComputedStyle(e2).position==='fixed'){bar=e2;break;}e2=e2.parentElement;}if(bar)break;}}
       if(sr&&bar){var bh=Math.round(bar.getBoundingClientRect().height)+12,st=sr.getElementById?sr.getElementById('kcChUp'):sr.querySelector('#kcChUp');
