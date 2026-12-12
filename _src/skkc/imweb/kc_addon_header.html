@@ -17,7 +17,9 @@
      12.07 형제 SIB 에 260 '[한국휴머나이징] AI 작성률 낮추기'를 더함(대표 17:26 '한국휴머나이징 … 자동화로 전환'). 다른 동작 그대로
      12.12 대표 '결제 화면도 좀 더 정돈 · 우측이 엄청 길던데 · 복잡하게 되면 안 됨': p1 모든 주문서의 결제 칸 정돈(보이는 모양만).
         주문 요약 · 결제 수단 · 약관 세 상자를 한 장으로 잇고, 결제 수단은 두 칸씩 타일(고른 칸 진한 테두리, 카드 · 계좌 같은 회색 그림은 숨김),
-        같은 금액 두 줄(상품가격 = 총 주문금액)이면 '총 주문금액' 한 줄만. 고른 수단 · 금액 · 약관 글 · 결제 동작은 아임웹 그대로 -->
+        같은 금액 두 줄(상품가격 = 총 주문금액)이면 '총 주문금액' 한 줄만. 고른 수단 · 금액 · 약관 글 · 결제 동작은 아임웹 그대로
+        14:24 대표 '응 그렇게 해줘' → 켬. 화면 글자만 바꿈(14:29~14:33 대표): 총 주문금액 → 결제금액(한 줄일 때) · 결제 수단 → 결제수단 ·
+        실시간계좌이체 → 계좌이체 · 주문 후 168시간 동안 미입금 시 자동 취소 → 7일 이내 입금 · 구매조건 확인 및 결제진행 동의 → 구매조건 및 결제 동의 -->
 <style>
 #kcDoc2{margin:6px 0 2px;border:1px solid #d9e6de;border-radius:10px;overflow:hidden;background:#fff;font-family:Pretendard,"Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;text-align:left;color:#111827;line-height:1.5}
 #kcDoc2[data-t]{margin:14px 0 0;border-color:#dbe5ff}
@@ -93,6 +95,12 @@ html[data-kc-p1] [data-kc-sum][data-kc-one]>header,html[data-kc-p1] [data-kc-sum
 html[data-kc-p1] [data-kc-sum][data-kc-one] [data-kc-tot]{align-items:center!important}
 html[data-kc-p1] [data-kc-sum][data-kc-one] [data-kc-tot] span:first-child{font-size:15px!important;font-weight:600!important;color:#212121!important}
 html[data-kc-p1] [data-kc-sum][data-kc-one] [data-kc-tot] span:last-child{font-size:19px!important;font-weight:800!important;color:#212121!important}
+html[data-kc-p1] [data-kc-lbx]{font-size:0!important}
+html[data-kc-p1] [data-kc-lbx]::before{content:attr(data-kc-lbx);font-size:14px}
+html[data-kc-p1] [data-kc-pay] label span[data-kc-lbx]{font-size:0!important}
+html[data-kc-p1] [data-kc-pay] label span[data-kc-lbx]::before{font-size:14px}
+html[data-kc-p1] [data-kc-pay] fieldset>div>div>[data-kc-lbx]{font-size:0!important}
+html[data-kc-p1] [data-kc-pay] fieldset>div>div>[data-kc-lbx]::before{font-size:12px}
 @media (max-width:520px){#kcTokTop[data-c]{padding:11px 14px;margin-bottom:12px}#kcTokTop[data-c] span{display:none}#kcDoc2 .kd-h,#kcDoc[data-v="2"] .kd-h{padding:13px 14px 0}#kcDoc2 .kd-f,#kcDoc[data-v="2"] .kd-f{flex-wrap:wrap;padding:10px 14px 14px}#kcDoc2 .kd-tip,#kcDoc2 .kd-nt{padding:11px 14px}#kcDoc2 .kd-r,#kcDoc[data-v="2"] .kd-r{flex-direction:row;align-items:center;justify-content:space-between;width:calc(100% - 51px);margin-left:51px}#kcDoc2 .kd-bk,#kcDoc[data-v="2"] .kd-bk{padding-left:65px}}
 </style>
 <script>
@@ -158,6 +166,10 @@ if(p==='/shop_payment'){
     A(D.documentElement,'data-kc-p1');A(pay,'data-kc-pay');
     var phs=pay.querySelectorAll('header,p');   /* 12.12 14:31 대표 '결제 수단 > 결제수단': 제목 글자만 화면에서 바꿈(b1 과 같은 data-kc-lb, 아임웹 글자는 그대로라 칸 찾기도 그대로) */
     for(var q=0;q<phs.length;q++){var pe=phs[q];if(!pe.children.length&&String(pe.textContent||'').trim()==='결제 수단')A2(pe,'data-kc-lb','결제수단');}
+    var LB=function(e,v){if(e&&!e.children.length&&e.getAttribute('data-kc-lbx')!==v)e.setAttribute('data-kc-lbx',v);};   /* 12.12 14:33 대표: 글자만 화면에서 짧게(아임웹 글자 · 동작은 그대로) */
+    var sps=pay.querySelectorAll('label span');for(var q2=0;q2<sps.length;q2++){if(String(sps[q2].textContent||'').trim()==='실시간계좌이체')LB(sps[q2],'계좌이체');}
+    var pps=pay.querySelectorAll('fieldset p');for(var q3=0;q3<pps.length;q3++){var mm=/^주문 후\s*(\d+)\s*시간 동안 미입금 시 자동 취소$/.exec(String(pps[q3].textContent||'').trim());if(mm){var hh=+mm[1];LB(pps[q3],(hh%24===0?(hh/24)+'일':hh+'시간')+' 이내 입금');}}
+    if(trm){var tds=trm.querySelectorAll('div,p,span');for(var q4=0;q4<tds.length;q4++){if(String(tds[q4].textContent||'').trim()==='구매조건 확인 및 결제진행 동의')LB(tds[q4],'구매조건 및 결제 동의');}}
     var wp=pay.parentElement,ws=sum?sum.parentElement:null,wt=trm?trm.parentElement:null;
     if(ws&&wt&&ws.nextElementSibling===wp&&wp.nextElementSibling===wt){A2(ws,'data-kc-w','s');A2(wp,'data-kc-w','p');A2(wt,'data-kc-w','t');A(sum,'data-kc-sum');A(trm,'data-kc-trm');}
     if(sum){var tot=null,oth=[];
@@ -169,7 +181,7 @@ if(p==='/shop_payment'){
       if(one){A(sum,'data-kc-one');A(oth[0],'data-kc-dup');A(tot,'data-kc-tot');if(tl&&/총\s*주문\s*금액/.test(tl.textContent||''))A2(tl,'data-kc-lb','결제금액');}
       else{R(sum,'data-kc-one');for(var k=0;k<oth.length;k++)R(oth[k],'data-kc-dup');if(tl&&tl.getAttribute('data-kc-lb')==='결제금액')R(tl,'data-kc-lb');}}
   }catch(x){}};
-  if(on('p1')){var p1t=0,p1go=function(){if(p1t)return;p1t=setTimeout(function(){p1t=0;p1();},150);};
+  if(on('p1')){var p1t=0,p1go=function(){if(p1t)return;p1t=setTimeout(function(){p1t=0;p1();},60);};
     try{new MutationObserver(p1go).observe(D.documentElement,{childList:true,subtree:true});}catch(x){}p1go();}
   var no=Q('order_no').replace(/\D/g,'').slice(0,20),code=Q('order_code').slice(0,80),kind=0,SB=null,TB=null,T=0,miss=0,obs=null;
   var sec=function(re){var h=D.querySelectorAll('header');for(var i=0;i<h.length;i++){if(re.test(h[i].textContent||''))return h[i].parentElement;}return null;};
