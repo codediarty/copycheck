@@ -98,7 +98,7 @@ html[data-kc-p1] [data-kc-sum][data-kc-one] [data-kc-tot] span:last-child{font-s
 <script>
 (function(){try{
 var D=document,p=location.pathname.replace(/\/+$/,'');
-var ON={a1:1,t2:1,t4:1,c1:1,t1:1,b1:1,p1:0};   /* 12.05 11:20 대표가 1~6번을 고르고 손질을 정함 → 모두 켬 · 12:05 b1(받으실 분 · 닉네임) 더함(끄려면 그 칸을 0 으로) · 12.12 p1 결제 칸 정돈(대표가 전/후를 보고 고르면 1) */
+var ON={a1:1,t2:1,t4:1,c1:1,t1:1,b1:1,p1:1};   /* 12.05 11:20 대표가 1~6번을 고르고 손질을 정함 → 모두 켬 · 12:05 b1(받으실 분 · 닉네임) 더함(끄려면 그 칸을 0 으로) · 12.12 14:24 대표 '응 그렇게 해줘' → p1 결제 칸 정돈 켬 */
 var PV=false;try{var pq=new URLSearchParams(location.search).get('kcpv');if(pq==='1')localStorage.setItem('kc_pv','1');else if(pq==='0')localStorage.removeItem('kc_pv');PV=localStorage.getItem('kc_pv')==='1';}catch(e){}
 var on=function(k){return !!ON[k]||PV;};
 var Q=function(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}};
@@ -163,8 +163,9 @@ if(p==='/shop_payment'){
       var one=false;
       if(tot&&oth.length===1&&oth[0].children.length===1){var rs=oth[0].children[0].querySelectorAll('span'),sp=tot.querySelectorAll('span');
         if(rs.length===2&&sp.length===2&&String(rs[1].textContent||'').replace(/\s/g,'')===String(sp[1].textContent||'').replace(/\s/g,''))one=true;}
-      if(one){A(sum,'data-kc-one');A(oth[0],'data-kc-dup');A(tot,'data-kc-tot');}
-      else{R(sum,'data-kc-one');for(var k=0;k<oth.length;k++)R(oth[k],'data-kc-dup');}}
+      var tl=tot?tot.querySelector('span'):null;   /* 12.12 14:29 대표 '총 주문금액 > 결제금액': 한 줄일 때 글자만 화면에서 바꿈(b1 과 같은 data-kc-lb) */
+      if(one){A(sum,'data-kc-one');A(oth[0],'data-kc-dup');A(tot,'data-kc-tot');if(tl&&/총\s*주문\s*금액/.test(tl.textContent||''))A2(tl,'data-kc-lb','결제금액');}
+      else{R(sum,'data-kc-one');for(var k=0;k<oth.length;k++)R(oth[k],'data-kc-dup');if(tl&&tl.getAttribute('data-kc-lb')==='결제금액')R(tl,'data-kc-lb');}}
   }catch(x){}};
   if(on('p1')){var p1t=0,p1go=function(){if(p1t)return;p1t=setTimeout(function(){p1t=0;p1();},150);};
     try{new MutationObserver(p1go).observe(D.documentElement,{childList:true,subtree:true});}catch(x){}p1go();}
