@@ -21,7 +21,11 @@
         14:24 대표 '응 그렇게 해줘' → 켬. 화면 글자만 바꿈(14:29~14:33 대표): 총 주문금액 → 결제금액(한 줄일 때) · 결제 수단 → 결제수단 ·
         실시간계좌이체 → 계좌이체 · 주문 후 168시간 동안 미입금 시 자동 취소 → 7일 이내 입금 · 구매조건 확인 및 결제진행 동의 → 구매조건 및 결제 동의
      12.12 14:3x 미리보기(ON 0, ?kcpv=1 브라우저에서만): q2 카피클린 · 형제 결제 단추로 오면 상품 쪽 없이 바로 결제 화면 · q3 우리 상품 썸네일을 선명한 그림으로 ·
-        q4a 입력 칸 자동 채우기 · 자판(14:52 대표 '응 이거 좋다' → 켬) · q4b 이메일 오타 알림 · q4c 휴대폰 채팅 단추를 결제하기 줄 위로(단추 금액은 대표 14:49 '넣지마'로 뺌) -->
+        q4a 입력 칸 자동 채우기 · 자판(14:52 대표 '응 이거 좋다' → 켬) · q4b 이메일 오타 알림 · q4c 휴대폰 채팅 단추를 결제하기 줄 위로(단추 금액은 대표 14:49 '넣지마'로 뺌)
+        q3 는 15:18 대표 'AI 패턴 제거 원문 의미 유지 저 그림은 좋은데 그냥 저거 쓰게 해줘' → 쓰지 않음(꺼 둠, 아임웹 상품 그림 그대로)
+     12.12 15시 dc(대표 '카피클린 정가 99,000원 · 61% 할인 … 다른 할인 상품도 담백하게'): 정가 있는 상품(형제 19,900원 · 카피클린 정상가 99,000원)의 주문 요약
+        '상품가격 · 상품 할인금액 · 즉시/기간 할인 · 총 주문금액' 네 줄 → '정가(줄 그음) · N% 할인 −금액 · 결제금액' 세 줄, 주문 상품 정보의 줄 그은 금액은 '정가' 글자를 붙여
+        작은 회색으로. 쿠폰 · 적립금 줄이 있거나 금액이 맞지 않으면 아임웹 그대로. 표시만 바꿈 -->
 <style>
 #kcDoc2{margin:6px 0 2px;border:1px solid #d9e6de;border-radius:10px;overflow:hidden;background:#fff;font-family:Pretendard,"Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;text-align:left;color:#111827;line-height:1.5}
 #kcDoc2[data-t]{margin:14px 0 0;border-color:#dbe5ff}
@@ -69,6 +73,7 @@ header[data-kc-h][data-kc-h2]::before{content:attr(data-kc-h2)!important}
 @keyframes kcspin{to{transform:rotate(360deg)}}
 html.kc-q2{background:#fff!important}
 html.kc-q2 body{visibility:hidden!important}
+html.kc-q2 #ch-plugin{display:none!important}
 html.kc-q2::before{content:"";position:fixed;left:50%;top:calc(50% - 46px);width:34px;height:34px;margin-left:-17px;box-sizing:border-box;border:3px solid var(--kcs,#d7efe3);border-top-color:var(--kcq,#0a7a4b);border-radius:50%;animation:kcspin .8s linear infinite;z-index:2147483647}
 html.kc-q2::after{content:"결제 화면을 여는 중이에요";position:fixed;left:0;right:0;top:calc(50% + 4px);text-align:center;font:700 17px/1.5 Pretendard,"Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.02em;color:#0f172a;z-index:2147483647}
 .kc-spin{display:inline-block;flex:0 0 auto;width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:kcspin .8s linear infinite}
@@ -101,10 +106,22 @@ html[data-kc-p1] [data-kc-sum][data-kc-one]>header,html[data-kc-p1] [data-kc-sum
 html[data-kc-p1] [data-kc-sum][data-kc-one] [data-kc-tot]{align-items:center!important}
 html[data-kc-p1] [data-kc-sum][data-kc-one] [data-kc-tot] span:first-child{font-size:15px!important;font-weight:600!important;color:#212121!important}
 html[data-kc-p1] [data-kc-sum][data-kc-one] [data-kc-tot] span:last-child{font-size:19px!important;font-weight:800!important;color:#212121!important}
+/* dc 12.12 15시 대표 '할인혜택을 잘 적어봐 · 담백하지만(줄 그은 정가가 잘 안 보임)': 정가 있는 상품은 주문 요약을 정가(줄 그음) · N% 할인 · 결제금액 세 줄로,
+   주문 상품 정보 값 옆 줄 그은 금액은 '정가' 글자를 붙여 작은 회색으로(15:18 대표 '값 앞에 61%는 별로' → 값 앞 할인율 없음). 표시만 */
+html[data-kc-p1] [data-kc-sum][data-kc-dc]>header{display:none!important}
+html[data-kc-p1] [data-kc-sum] [data-kc-strk]{color:#4b5563!important;text-decoration:line-through!important;text-decoration-thickness:1.5px!important;text-decoration-color:#4b5563!important}
+html[data-kc-p1] [data-kc-sum] [data-kc-red] span{color:#e0352b!important;font-weight:700!important}
+html[data-kc-p1] [data-kc-sum][data-kc-dc] [data-kc-tot]{align-items:center!important}
+html[data-kc-p1] [data-kc-sum][data-kc-dc] [data-kc-tot] span:first-child{font-size:15px!important;font-weight:600!important;color:#212121!important}
+html[data-kc-p1] [data-kc-sum][data-kc-dc] [data-kc-tot] span:last-child{font-size:19px!important;font-weight:800!important;color:#212121!important}
+html[data-kc-p1] p[data-kc-pr]{display:flex!important;flex-wrap:wrap!important;align-items:baseline!important;gap:2px 8px!important}
+html[data-kc-p1] p[data-kc-pr]>[data-kc-prw]{margin:0!important;font-size:13px!important;font-weight:500!important;color:#6b7280!important;text-decoration:line-through!important;text-decoration-thickness:1px!important;text-decoration-color:#6b7280!important}
+html[data-kc-p1] p[data-kc-pr]>[data-kc-prw]::before{content:'정가';display:inline-block;margin-right:4px;text-decoration:none}
+html[data-kc-p1] p[data-kc-pr]>[data-kc-prs]{margin:0!important}
 html[data-kc-p1] [data-kc-lbx]{font-size:0!important}
 html[data-kc-p1] [data-kc-lbx]::before{content:attr(data-kc-lbx);font-size:14px}
 html[data-kc-p1] [data-kc-pay] label span[data-kc-lbx]{font-size:0!important}
-html[data-kc-p1] [data-kc-pay] label span[data-kc-lbx]::before{font-size:14px}
+html[data-kc-p1] [data-kc-pay] label span[data-kc-lbx]::before{font-size:14px;line-height:24px;display:block}
 html[data-kc-p1] [data-kc-pay] fieldset>div>div>[data-kc-lbx]{font-size:0!important}
 html[data-kc-p1] [data-kc-pay] fieldset>div>div>[data-kc-lbx]::before{font-size:12px}
 html[data-kc-p1] img[data-kc-th]{object-position:-9999px 0!important;background-color:#fff!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;border-radius:12px!important}
@@ -116,7 +133,7 @@ html[data-kc-p1] img[data-kc-th]{object-position:-9999px 0!important;background-
 <script>
 (function(){try{
 var D=document,p=location.pathname.replace(/\/+$/,'');
-var ON={a1:1,t2:1,t4:1,c1:1,t1:1,b1:1,p1:1,q2:0,q3:0,q4a:1,q4b:0,q4c:0};   /* 12.05 11:20 대표가 1~6번을 고르고 손질을 정함 → 모두 켬 · 12:05 b1(받으실 분 · 닉네임) 더함(끄려면 그 칸을 0 으로) · 12.12 14:24 대표 '응 그렇게 해줘' → p1 결제 칸 정돈 켬 */
+var ON={a1:1,t2:1,t4:1,c1:1,t1:1,b1:1,p1:1,q2:0,q3:0,q4a:1,q4b:0,q4c:0,dc:0};   /* 12.05 11:20 대표가 1~6번을 고르고 손질을 정함 → 모두 켬 · 12:05 b1(받으실 분 · 닉네임) 더함(끄려면 그 칸을 0 으로) · 12.12 14:24 대표 '응 그렇게 해줘' → p1 결제 칸 정돈 켬 */
 var PV=false;try{var pq=new URLSearchParams(location.search).get('kcpv');if(pq==='1')localStorage.setItem('kc_pv','1');else if(pq==='0')localStorage.removeItem('kc_pv');PV=localStorage.getItem('kc_pv')==='1';}catch(e){}
 var on=function(k){return !!ON[k]||PV;};
 var Q=function(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}};
@@ -223,6 +240,31 @@ if(p==='/shop_payment'){
       if(sr&&bar){var bh=Math.round(bar.getBoundingClientRect().height)+12,st=sr.getElementById?sr.getElementById('kcChUp'):sr.querySelector('#kcChUp');
         if(!st){st=D.createElement('style');st.id='kcChUp';sr.appendChild(st);}var css='[data-ch-testid="launcher"]{bottom:'+bh+'px!important}';if(st.textContent!==css)st.textContent=css;}}
   };
+  /* dc 12.12 15시: 표시만 바꿈(아임웹 금액 · 결제 동작 그대로). 모양이 조금이라도 다르면(쿠폰 · 적립금 줄, 금액이 안 맞음) 손대지 않음 */
+  var SPN=function(e){var o=[];if(!e)return o;for(var i=0;i<e.children.length;i++){if(e.children[i].tagName==='SPAN')o.push(e.children[i]);}return o;};
+  var TX=function(e){return e?String(e.textContent||'').replace(/\s+/g,' ').trim():'';};
+  var WON=function(e){var m=/^(-?)([\d,]+)원$/.exec(TX(e).replace(/\s/g,''));return m?{neg:!!m[1],v:+m[2].replace(/,/g,'')}:null;};
+  var dcOf=function(tot,oth){if(!tot||oth.length!==1||oth[0].children.length!==2)return null;
+    var r0=oth[0].children[0],g=oth[0].children[1],r1=g.children[0],s0=SPN(r0),s1=SPN(r1),st=SPN(tot);
+    if(s0.length!==2||s1.length!==2||st.length!==2||TX(s0[0])!=='상품가격'||TX(s1[0])!=='상품 할인금액'||!/^총\s*주문\s*금액$/.test(TX(st[0])))return null;
+    var a=WON(s0[1]),d=WON(s1[1]),t=WON(st[1]);if(!a||!d||!t||a.neg||!d.neg||t.neg||a.v<=0||d.v<=0||a.v-d.v!==t.v||t.v<=0)return null;
+    var subs=[],sum=0;for(var i=1;i<g.children.length;i++){var ss=SPN(g.children[i]),w=WON(ss[1]);if(ss.length!==2||TX(ss[0])!=='즉시/기간 할인'||!w||!w.neg)return null;sum+=w.v;subs.push(g.children[i]);}
+    if(subs.length&&sum!==d.v)return null;
+    var off=Math.round(d.v*100/a.v);if(off<1||off>99)return null;
+    return {l0:s0[0],a0:s0[1],l1:s1[0],r1:r1,subs:subs,off:off};};
+  var DL=function(e,v){if(!e||e.children.length)return;if(e.getAttribute('data-kc-lbx')!==v)e.setAttribute('data-kc-lbx',v);if(!e.hasAttribute('data-kc-dcl'))e.setAttribute('data-kc-dcl','');};
+  var dcClear=function(sum,keep){if(keep)return;if(sum.hasAttribute('data-kc-dc'))sum.removeAttribute('data-kc-dc');
+    var xs=sum.querySelectorAll('[data-kc-dcl],[data-kc-strk],[data-kc-red],[data-kc-dcd]');
+    for(var i=0;i<xs.length;i++){var x=xs[i];if(x.hasAttribute('data-kc-dcl')){x.removeAttribute('data-kc-dcl');x.removeAttribute('data-kc-lbx');}
+      x.removeAttribute('data-kc-strk');x.removeAttribute('data-kc-red');if(x.hasAttribute('data-kc-dcd')){x.removeAttribute('data-kc-dcd');x.removeAttribute('data-kc-dup');}}};
+  var prl=function(){var hs=D.querySelectorAll('[data-order-form-section] header'),s=null;for(var i=0;i<hs.length;i++){if(TX(hs[i])==='주문 상품 정보'){s=hs[i].parentElement;break;}}if(!s)return;
+    var ps=s.querySelectorAll('li p');for(var j=0;j<ps.length;j++){var pe=ps[j],sp=SPN(pe);
+      var ok=sp.length===2&&pe.children.length===2,sv=ok?WON(sp[0]):null,wv=ok?WON(sp[1]):null,ld='';
+      try{ld=ok?String(getComputedStyle(sp[1]).textDecorationLine||getComputedStyle(sp[1]).textDecoration||''):'';}catch(x){}
+      if(ok&&sv&&wv&&!sv.neg&&!wv.neg&&wv.v>sv.v&&(/line-through/.test(ld)||sp[1].hasAttribute('data-kc-prw'))){var off=Math.round((wv.v-sv.v)*100/wv.v);
+        if(off>=1&&off<=99){if(!pe.hasAttribute('data-kc-pr'))pe.setAttribute('data-kc-pr','');if(!sp[0].hasAttribute('data-kc-prs'))sp[0].setAttribute('data-kc-prs','');if(!sp[1].hasAttribute('data-kc-prw'))sp[1].setAttribute('data-kc-prw','');
+          continue;}}
+      if(pe.hasAttribute('data-kc-pr')){pe.removeAttribute('data-kc-pr');for(var k=0;k<sp.length;k++){sp[k].removeAttribute('data-kc-prs');sp[k].removeAttribute('data-kc-prw');}}}};
   var p1=function(){try{   /* p1 결제 칸 정돈: 주문 요약 · 결제 수단 · 약관을 한 장으로 잇고, 결제 수단은 두 칸씩 타일, 같은 금액 두 줄이면 '총 주문금액' 한 줄만(표시만 바꿈. 고른 수단 · 금액 · 약관 글 · 결제 동작은 아임웹 그대로) */
     var ss=D.querySelectorAll('[data-order-form-section]'),pay=null,sum=null,trm=null;
     for(var i=0;i<ss.length;i++){var hd=ss[i].querySelector('header'),t=hd?String(hd.textContent||'').trim():'';
@@ -244,8 +286,14 @@ if(p==='/shop_payment'){
       if(tot&&oth.length===1&&oth[0].children.length===1){var rs=oth[0].children[0].querySelectorAll('span'),sp=tot.querySelectorAll('span');
         if(rs.length===2&&sp.length===2&&String(rs[1].textContent||'').replace(/\s/g,'')===String(sp[1].textContent||'').replace(/\s/g,''))one=true;}
       var tl=tot?tot.querySelector('span'):null;   /* 12.12 14:29 대표 '총 주문금액 > 결제금액': 한 줄일 때 글자만 화면에서 바꿈(b1 과 같은 data-kc-lb) */
+      var dc=(!one&&on('dc'))?dcOf(tot,oth):null;   /* dc 12.12: 정가 · 할인 줄이 '상품가격 · 상품 할인금액(즉시/기간 할인) · 총 주문금액' 꼴이고 금액이 맞을 때만 */
+      dcClear(sum,!!dc);
       if(one){A(sum,'data-kc-one');A(oth[0],'data-kc-dup');A(tot,'data-kc-tot');if(tl&&/총\s*주문\s*금액/.test(tl.textContent||''))A2(tl,'data-kc-lb','결제금액');}
-      else{R(sum,'data-kc-one');for(var k=0;k<oth.length;k++)R(oth[k],'data-kc-dup');if(tl&&tl.getAttribute('data-kc-lb')==='결제금액')R(tl,'data-kc-lb');}}
+      else{R(sum,'data-kc-one');for(var k=0;k<oth.length;k++)R(oth[k],'data-kc-dup');
+        if(dc){A(sum,'data-kc-dc');DL(dc.l0,'정가');A(dc.a0,'data-kc-strk');DL(dc.l1,dc.off+'% 할인');A(dc.r1,'data-kc-red');for(var kd=0;kd<dc.subs.length;kd++){A(dc.subs[kd],'data-kc-dup');A(dc.subs[kd],'data-kc-dcd');}
+          A(tot,'data-kc-tot');if(tl&&/총\s*주문\s*금액/.test(tl.textContent||''))A2(tl,'data-kc-lb','결제금액');}
+        else if(tl&&tl.getAttribute('data-kc-lb')==='결제금액')R(tl,'data-kc-lb');}}
+    try{if(on('dc'))prl();}catch(x){}
     try{if(on('q3'))thumbs();}catch(x){}
     try{if(on('q4a')||on('q4b')||on('q4c'))q4();}catch(x){}
   }catch(x){}};
