@@ -14,7 +14,10 @@
      12.05 휴대폰 문서 카드: '다른 파일로 바꾸기'가 카드 오른쪽 밖으로 잘리던 것 고침(줄 너비에서 왼쪽 띄움만큼 뺌)
      12.05 12:05 대표 '구매자 정보 대신 좀더 거부감 없는 편한거 · 이름 대신 닉네임': b1 이 상품들(a1 · 토큰) 주문서에서 '구매자 정보' 제목을 '받으실 분'으로,
         이름 칸 안내 글자를 '닉네임'으로(화면 글자만. 아임웹 칸 이름 · 적은 값 · 다른 상품 주문서는 그대로)
-     12.07 형제 SIB 에 260 '[한국휴머나이징] AI 작성률 낮추기'를 더함(대표 17:26 '한국휴머나이징 … 자동화로 전환'). 다른 동작 그대로 -->
+     12.07 형제 SIB 에 260 '[한국휴머나이징] AI 작성률 낮추기'를 더함(대표 17:26 '한국휴머나이징 … 자동화로 전환'). 다른 동작 그대로
+     12.12 대표 '결제 화면도 좀 더 정돈 · 우측이 엄청 길던데 · 복잡하게 되면 안 됨': p1 모든 주문서의 결제 칸 정돈(보이는 모양만).
+        주문 요약 · 결제 수단 · 약관 세 상자를 한 장으로 잇고, 결제 수단은 두 칸씩 타일(고른 칸 진한 테두리, 카드 · 계좌 같은 회색 그림은 숨김),
+        같은 금액 두 줄(상품가격 = 총 주문금액)이면 '총 주문금액' 한 줄만. 고른 수단 · 금액 · 약관 글 · 결제 동작은 아임웹 그대로 -->
 <style>
 #kcDoc2{margin:6px 0 2px;border:1px solid #d9e6de;border-radius:10px;overflow:hidden;background:#fff;font-family:Pretendard,"Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;text-align:left;color:#111827;line-height:1.5}
 #kcDoc2[data-t]{margin:14px 0 0;border-color:#dbe5ff}
@@ -64,12 +67,38 @@ header[data-kc-h][data-kc-h2]::before{content:attr(data-kc-h2)!important}
 html[data-kc-enc] #sgkHeader .sgk-hd__nav,html[data-kc-enc] #sgkHeader .sgk-hd__actions{display:none!important}
 [data-kc-lb]{position:relative!important;visibility:hidden!important}
 [data-kc-lb]::before{content:attr(data-kc-lb);position:absolute;visibility:visible;white-space:nowrap}
+html[data-kc-p1] [data-kc-pay] fieldset>div{display:inline-block!important;vertical-align:top!important;width:calc(50% - 4px)!important;margin:0 0 8px!important;padding:0!important}
+html[data-kc-p1] [data-kc-pay] fieldset>div:nth-child(2n){margin-left:8px!important}
+html[data-kc-p1] [data-kc-pay] fieldset>div>div{padding:0!important;margin:0!important}
+html[data-kc-p1] [data-kc-pay] fieldset label{display:block!important;position:relative!important;height:auto!important;margin:0!important;padding:0!important;cursor:pointer!important}
+html[data-kc-p1] [data-kc-pay] fieldset label>input[type=radio]{position:absolute!important;left:12px!important;top:50%!important;width:1px!important;height:1px!important;margin:0!important;padding:0!important;opacity:0!important;pointer-events:none!important}
+html[data-kc-p1] [data-kc-pay] fieldset label>input[type=radio]+div{display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;width:100%!important;height:48px!important;margin:0!important;padding:0 8px!important;border:1px solid #e1e4e9!important;border-radius:10px!important;background:#fff!important;box-sizing:border-box!important;transition:border-color .15s,background-color .15s,box-shadow .15s}
+html[data-kc-p1] [data-kc-pay] fieldset label:hover>input[type=radio]+div{border-color:#b9bfc8!important}
+html[data-kc-p1] [data-kc-pay] fieldset label>input[type=radio]:checked+div{border-color:#212121!important;box-shadow:inset 0 0 0 1px #212121!important;background:#fafafa!important}
+html[data-kc-p1] [data-kc-pay] fieldset label>input[type=radio]:focus-visible+div{outline:2px solid #2563eb!important;outline-offset:2px!important}
+html[data-kc-p1] [data-kc-pay] fieldset label>input[type=radio]+div>img{display:none!important}
+html[data-kc-p1] [data-kc-pay] fieldset label>input[type=radio]+div>div:last-child,html[data-kc-p1] [data-kc-pay] fieldset label>input[type=radio]+div>div:last-child>div{flex:0 1 auto!important;width:auto!important;min-width:0!important}
+html[data-kc-p1] [data-kc-pay] fieldset label span{font-size:14px!important;font-weight:500!important;letter-spacing:-.01em!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html[data-kc-p1] [data-kc-pay] fieldset label>input[type=radio]:checked+div span{font-weight:700!important}
+html[data-kc-p1] [data-kc-pay] fieldset>div>div>:not(label),html[data-kc-p1] [data-kc-pay] fieldset>div>div>:not(label) *{margin:5px 2px 0!important;padding:0!important;font-size:12px!important;line-height:1.45!important;color:#6b7280!important;word-break:keep-all!important}
+html[data-kc-p1] [data-kc-pay] fieldset>div>div>:not(label) *{margin:0!important}
+html[data-kc-p1] [data-kc-pay]>header{padding-bottom:14px!important}
+html[data-kc-p1] [data-kc-pay]{padding-bottom:16px!important}
+html[data-kc-p1] [data-kc-w=s],html[data-kc-p1] [data-kc-w=p]{margin-bottom:0!important}
+html[data-kc-p1] [data-kc-w=s]>[data-kc-sum]{border-bottom-left-radius:0!important;border-bottom-right-radius:0!important;padding-top:20px!important;padding-bottom:20px!important}
+html[data-kc-p1] [data-kc-w=p]>[data-kc-pay]{border-radius:0!important;border-top:1px solid #eceef1!important;padding-top:20px!important}
+html[data-kc-p1] [data-kc-w=t]>[data-kc-trm]{border-top-left-radius:0!important;border-top-right-radius:0!important;border-top:1px solid #eceef1!important;padding-top:18px!important;padding-bottom:20px!important}
+html[data-kc-p1] [data-kc-trm]>header{padding-bottom:10px!important}
+html[data-kc-p1] [data-kc-sum][data-kc-one]>header,html[data-kc-p1] [data-kc-sum] [data-kc-dup]{display:none!important}
+html[data-kc-p1] [data-kc-sum][data-kc-one] [data-kc-tot]{align-items:center!important}
+html[data-kc-p1] [data-kc-sum][data-kc-one] [data-kc-tot] span:first-child{font-size:15px!important;font-weight:600!important;color:#212121!important}
+html[data-kc-p1] [data-kc-sum][data-kc-one] [data-kc-tot] span:last-child{font-size:19px!important;font-weight:800!important;color:#212121!important}
 @media (max-width:520px){#kcTokTop[data-c]{padding:11px 14px;margin-bottom:12px}#kcTokTop[data-c] span{display:none}#kcDoc2 .kd-h,#kcDoc[data-v="2"] .kd-h{padding:13px 14px 0}#kcDoc2 .kd-f,#kcDoc[data-v="2"] .kd-f{flex-wrap:wrap;padding:10px 14px 14px}#kcDoc2 .kd-tip,#kcDoc2 .kd-nt{padding:11px 14px}#kcDoc2 .kd-r,#kcDoc[data-v="2"] .kd-r{flex-direction:row;align-items:center;justify-content:space-between;width:calc(100% - 51px);margin-left:51px}#kcDoc2 .kd-bk,#kcDoc[data-v="2"] .kd-bk{padding-left:65px}}
 </style>
 <script>
 (function(){try{
 var D=document,p=location.pathname.replace(/\/+$/,'');
-var ON={a1:1,t2:1,t4:1,c1:1,t1:1,b1:1};   /* 12.05 11:20 대표가 1~6번을 고르고 손질을 정함 → 모두 켬 · 12:05 b1(받으실 분 · 닉네임) 더함(끄려면 그 칸을 0 으로) */
+var ON={a1:1,t2:1,t4:1,c1:1,t1:1,b1:1,p1:0};   /* 12.05 11:20 대표가 1~6번을 고르고 손질을 정함 → 모두 켬 · 12:05 b1(받으실 분 · 닉네임) 더함(끄려면 그 칸을 0 으로) · 12.12 p1 결제 칸 정돈(대표가 전/후를 보고 고르면 1) */
 var PV=false;try{var pq=new URLSearchParams(location.search).get('kcpv');if(pq==='1')localStorage.setItem('kc_pv','1');else if(pq==='0')localStorage.removeItem('kc_pv');PV=localStorage.getItem('kc_pv')==='1';}catch(e){}
 var on=function(k){return !!ON[k]||PV;};
 var Q=function(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}};
@@ -93,7 +122,7 @@ var sibOfText=function(t){t=String(t||'');for(var x in SIB){if(t.indexOf(SIB[x].
   var o=JSON.parse(decodeURIComponent(escape(atob(b))));if(!o||o.v!==1)return;
   var TB=null;for(var i=0;i<TOK.length;i++){if(TOK[i].n===o.b||String(o.u||'').indexOf(TOK[i].u)===0){TB=TOK[i];break;}}if(!TB)return;
   o.k2=TB.k;o.at=Date.now();sessionStorage.setItem('kc_tdoc',JSON.stringify(o));}catch(e){}})();
-if(!(on('a1')||on('t2')||on('t4')||on('c1')||on('t1')||on('b1')))return;
+if(!(on('a1')||on('t2')||on('t4')||on('c1')||on('t1')||on('b1')||on('p1')))return;
 var tdocGet=function(TB){try{var o=JSON.parse(sessionStorage.getItem('kc_tdoc')||'null');if(!o||o.v!==1||o.k2!==TB.k||Date.now()-(o.at||0)>108e5)return null;return o;}catch(e){return null;}};
 var docGet=function(SB){try{var o=JSON.parse(sessionStorage.getItem('kc_doc')||'null');if(!o||o.v!==1||o.k2!==SB.k||Date.now()-(o.at||0)>108e5)return null;return o;}catch(e){return null;}};
 var OKI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',ALI='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>';
@@ -120,6 +149,25 @@ var idb=function(mode,fn){return new Promise(function(ok){try{var rq=indexedDB.o
 
 /* ② 주문서 */
 if(p==='/shop_payment'){
+  var p1=function(){try{   /* p1 결제 칸 정돈: 주문 요약 · 결제 수단 · 약관을 한 장으로 잇고, 결제 수단은 두 칸씩 타일, 같은 금액 두 줄이면 '총 주문금액' 한 줄만(표시만 바꿈. 고른 수단 · 금액 · 약관 글 · 결제 동작은 아임웹 그대로) */
+    var ss=D.querySelectorAll('[data-order-form-section]'),pay=null,sum=null,trm=null;
+    for(var i=0;i<ss.length;i++){var hd=ss[i].querySelector('header'),t=hd?String(hd.textContent||'').trim():'';
+      if(t==='결제 수단')pay=ss[i];else if(t==='주문 요약')sum=ss[i];else if(/이용 및 정보 제공 약관/.test(t))trm=ss[i];}
+    if(!pay||!pay.querySelector('fieldset input[name=method]'))return;
+    var A=function(e,k){if(e&&!e.hasAttribute(k))e.setAttribute(k,'');},A2=function(e,k,v){if(e&&e.getAttribute(k)!==v)e.setAttribute(k,v);},R=function(e,k){if(e&&e.hasAttribute(k))e.removeAttribute(k);};
+    A(D.documentElement,'data-kc-p1');A(pay,'data-kc-pay');
+    var wp=pay.parentElement,ws=sum?sum.parentElement:null,wt=trm?trm.parentElement:null;
+    if(ws&&wt&&ws.nextElementSibling===wp&&wp.nextElementSibling===wt){A2(ws,'data-kc-w','s');A2(wp,'data-kc-w','p');A2(wt,'data-kc-w','t');A(sum,'data-kc-sum');A(trm,'data-kc-trm');}
+    if(sum){var tot=null,oth=[];
+      for(var j=0;j<sum.children.length;j++){var c=sum.children[j];if(c.tagName==='HEADER')continue;if(!tot&&/^\s*총\s*(주문|결제)\s*금액/.test(c.textContent||''))tot=c;else oth.push(c);}
+      var one=false;
+      if(tot&&oth.length===1&&oth[0].children.length===1){var rs=oth[0].children[0].querySelectorAll('span'),sp=tot.querySelectorAll('span');
+        if(rs.length===2&&sp.length===2&&String(rs[1].textContent||'').replace(/\s/g,'')===String(sp[1].textContent||'').replace(/\s/g,''))one=true;}
+      if(one){A(sum,'data-kc-one');A(oth[0],'data-kc-dup');A(tot,'data-kc-tot');}
+      else{R(sum,'data-kc-one');for(var k=0;k<oth.length;k++)R(oth[k],'data-kc-dup');}}
+  }catch(x){}};
+  if(on('p1')){var p1t=0,p1go=function(){if(p1t)return;p1t=setTimeout(function(){p1t=0;p1();},150);};
+    try{new MutationObserver(p1go).observe(D.documentElement,{childList:true,subtree:true});}catch(x){}p1go();}
   var no=Q('order_no').replace(/\D/g,'').slice(0,20),code=Q('order_code').slice(0,80),kind=0,SB=null,TB=null,T=0,miss=0,obs=null;
   var sec=function(re){var h=D.querySelectorAll('header');for(var i=0;i<h.length;i++){if(re.test(h[i].textContent||''))return h[i].parentElement;}return null;};
   var block=function(){var s=sec(/추가정보 입력/);if(!s)return null;var b=s.querySelectorAll('form > div');for(var i=0;i<b.length;i++){if(/카피클린/.test(b[i].textContent||'')&&b[i].querySelector('input[type=file]'))return b[i];}return null;};
