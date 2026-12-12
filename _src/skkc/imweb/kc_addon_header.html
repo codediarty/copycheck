@@ -156,6 +156,8 @@ if(p==='/shop_payment'){
     if(!pay||!pay.querySelector('fieldset input[name=method]'))return;
     var A=function(e,k){if(e&&!e.hasAttribute(k))e.setAttribute(k,'');},A2=function(e,k,v){if(e&&e.getAttribute(k)!==v)e.setAttribute(k,v);},R=function(e,k){if(e&&e.hasAttribute(k))e.removeAttribute(k);};
     A(D.documentElement,'data-kc-p1');A(pay,'data-kc-pay');
+    var phs=pay.querySelectorAll('header,p');   /* 12.12 14:31 대표 '결제 수단 > 결제수단': 제목 글자만 화면에서 바꿈(b1 과 같은 data-kc-lb, 아임웹 글자는 그대로라 칸 찾기도 그대로) */
+    for(var q=0;q<phs.length;q++){var pe=phs[q];if(!pe.children.length&&String(pe.textContent||'').trim()==='결제 수단')A2(pe,'data-kc-lb','결제수단');}
     var wp=pay.parentElement,ws=sum?sum.parentElement:null,wt=trm?trm.parentElement:null;
     if(ws&&wt&&ws.nextElementSibling===wp&&wp.nextElementSibling===wt){A2(ws,'data-kc-w','s');A2(wp,'data-kc-w','p');A2(wt,'data-kc-w','t');A(sum,'data-kc-sum');A(trm,'data-kc-trm');}
     if(sum){var tot=null,oth=[];
