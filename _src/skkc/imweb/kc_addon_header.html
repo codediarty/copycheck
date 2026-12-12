@@ -133,7 +133,7 @@ html[data-kc-p1] img[data-kc-th]{object-position:-9999px 0!important;background-
 <script>
 (function(){try{
 var D=document,p=location.pathname.replace(/\/+$/,'');
-var ON={a1:1,t2:1,t4:1,c1:1,t1:1,b1:1,p1:1,q2:0,q3:0,q4a:1,q4b:0,q4c:0,dc:1};   /* 12.05 11:20 대표가 1~6번을 고르고 손질을 정함 → 모두 켬 · 12:05 b1(받으실 분 · 닉네임) 더함(끄려면 그 칸을 0 으로) · 12.12 14:24 대표 '응 그렇게 해줘' → p1 결제 칸 정돈 켬 · 15:4x dc(정가 · 할인 줄) 켬(대표 '카피클린 … 잘 만들어서 해봐') */
+var ON={a1:1,t2:1,t4:1,c1:1,t1:1,b1:1,p1:1,q2:1,q3:0,q4a:1,q4b:0,q4c:0,dc:1};   /* 12.05 11:20 대표가 1~6번을 고르고 손질을 정함 → 모두 켬 · 12:05 b1(받으실 분 · 닉네임) 더함(끄려면 그 칸을 0 으로) · 12.12 14:24 대표 '응 그렇게 해줘' → p1 결제 칸 정돈 켬 · 15:4x dc(정가 · 할인 줄) 켬(대표 '카피클린 … 잘 만들어서 해봐') · 16:0x q2 켬 + q2f(대표 15:48 '아직도 화면 들렸다가 결제 화면으로 넘어가는데?') */
 var PV=false;try{var pq=new URLSearchParams(location.search).get('kcpv');if(pq==='1')localStorage.setItem('kc_pv','1');else if(pq==='0')localStorage.removeItem('kc_pv');PV=localStorage.getItem('kc_pv')==='1';}catch(e){}
 var on=function(k){return !!ON[k]||PV;};
 var Q=function(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}};
@@ -182,6 +182,22 @@ if(p==='/shop_view'&&Q('kc')&&on('q2')){(function(){
      if(e&&e.msg==='SUCCESS'&&t&&t.orderCode&&t.orderNo){done=true;location.replace('/shop_payment/?order_code='+encodeURIComponent(t.orderCode)+'&order_no='+encodeURIComponent(t.orderNo)+(t.memberCode?'&order_member='+encodeURIComponent(t.memberCode):''));}
      else old();}).catch(function(){clearTimeout(to);old();});
 })();}
+/* q2f 12.12 15:48 대표 '아직도 화면 들렸다가 결제 화면으로 넘어가는데?': 카피클린 쪽(같은 주소 skkc.co.kr)의 결과 칸 결제 단추는 상품 쪽을 아예 열지 않고
+   지금 쪽에서 아임웹 주문을 만들어 바로 결제 화면으로(kc-check.js 의 go 가 window.kcFastBuy 를 먼저 부름). 안 되면(7초 · 실패) 예전 주소(상품 쪽 → q2)로.
+   형제(다른 주소)는 이 코드가 없는 곳이라 상품 쪽에서 q2 */
+if(on('q2')){window.kcFastBuy=function(u){try{
+  if(!window.fetch||!window.URLSearchParams||!window.URL)return false;
+  var a=new URL(u,location.href),idx=a.searchParams.get('idx');
+  if(a.origin!==location.origin||a.pathname.replace(/\/+$/,'')!=='/shop_view'||!a.searchParams.get('kc')||['251','252','253','254','260'].indexOf(idx)<0||/kcdoc=/.test(a.hash))return false;
+  var fell=false,fb=function(){if(fell)return;fell=true;location.assign(u);};
+  var ac=window.AbortController?new AbortController():null,to=setTimeout(function(){try{if(ac)ac.abort();}catch(e){}fb();},7000);
+  var back=location.origin+'/shop_view/?idx='+idx;
+  var F=new URLSearchParams({backurl:back,prodIdx:idx,orderCount:'1',type:'normal',deliv_type:'download',deliv_pay_type:'price',deliv_country:'KR',order_type:'',is_gift_buy:'false',shipping_template_code:'T202607089dad04a149b55',infoUrl:location.origin,ace_pid:''});
+  fetch('/shop/oms/OMS_add_order.cm',{method:'POST',credentials:'same-origin',signal:ac?ac.signal:undefined,headers:{'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8','X-Requested-With':'XMLHttpRequest','imweb-landing-url':back},body:F.toString()})
+   .then(function(r){return r.json();}).then(function(e){if(fell)return;clearTimeout(to);var t=e&&e.c3_result;
+     if(e&&e.msg==='SUCCESS'&&t&&t.orderCode&&t.orderNo){fell=true;location.assign('/shop_payment/?order_code='+encodeURIComponent(t.orderCode)+'&order_no='+encodeURIComponent(t.orderNo)+(t.memberCode?'&order_member='+encodeURIComponent(t.memberCode):''));}
+     else fb();}).catch(function(){clearTimeout(to);fb();});
+  return true;}catch(e){return false;}};}
 if(!(on('a1')||on('t2')||on('t4')||on('c1')||on('t1')||on('b1')||on('p1')||on('q2')))return;
 var tdocGet=function(TB){try{var o=JSON.parse(sessionStorage.getItem('kc_tdoc')||'null');if(!o||o.v!==1||o.k2!==TB.k||Date.now()-(o.at||0)>108e5)return null;return o;}catch(e){return null;}};
 var docGet=function(SB){try{var o=JSON.parse(sessionStorage.getItem('kc_doc')||'null');if(!o||o.v!==1||o.k2!==SB.k||Date.now()-(o.at||0)>108e5)return null;return o;}catch(e){return null;}};
