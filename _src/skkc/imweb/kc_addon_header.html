@@ -21,7 +21,7 @@
         14:24 대표 '응 그렇게 해줘' → 켬. 화면 글자만 바꿈(14:29~14:33 대표): 총 주문금액 → 결제금액(한 줄일 때) · 결제 수단 → 결제수단 ·
         실시간계좌이체 → 계좌이체 · 주문 후 168시간 동안 미입금 시 자동 취소 → 7일 이내 입금 · 구매조건 확인 및 결제진행 동의 → 구매조건 및 결제 동의
      12.12 14:3x 미리보기(ON 0, ?kcpv=1 브라우저에서만): q2 카피클린 · 형제 결제 단추로 오면 상품 쪽 없이 바로 결제 화면 · q3 우리 상품 썸네일을 선명한 그림으로 ·
-        q4 입력 칸 자동 채우기 · 자판, 이메일 오타 알림, 휴대폰 채팅 단추를 결제하기 줄 위로(단추 금액은 대표 14:49 '넣지마'로 뺌) -->
+        q4a 입력 칸 자동 채우기 · 자판(14:52 대표 '응 이거 좋다' → 켬) · q4b 이메일 오타 알림 · q4c 휴대폰 채팅 단추를 결제하기 줄 위로(단추 금액은 대표 14:49 '넣지마'로 뺌) -->
 <style>
 #kcDoc2{margin:6px 0 2px;border:1px solid #d9e6de;border-radius:10px;overflow:hidden;background:#fff;font-family:Pretendard,"Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;text-align:left;color:#111827;line-height:1.5}
 #kcDoc2[data-t]{margin:14px 0 0;border-color:#dbe5ff}
@@ -116,7 +116,7 @@ html[data-kc-p1] img[data-kc-th]{object-position:-9999px 0!important;background-
 <script>
 (function(){try{
 var D=document,p=location.pathname.replace(/\/+$/,'');
-var ON={a1:1,t2:1,t4:1,c1:1,t1:1,b1:1,p1:1,q2:0,q3:0,q4:0};   /* 12.05 11:20 대표가 1~6번을 고르고 손질을 정함 → 모두 켬 · 12:05 b1(받으실 분 · 닉네임) 더함(끄려면 그 칸을 0 으로) · 12.12 14:24 대표 '응 그렇게 해줘' → p1 결제 칸 정돈 켬 */
+var ON={a1:1,t2:1,t4:1,c1:1,t1:1,b1:1,p1:1,q2:0,q3:0,q4a:1,q4b:0,q4c:0};   /* 12.05 11:20 대표가 1~6번을 고르고 손질을 정함 → 모두 켬 · 12:05 b1(받으실 분 · 닉네임) 더함(끄려면 그 칸을 0 으로) · 12.12 14:24 대표 '응 그렇게 해줘' → p1 결제 칸 정돈 켬 */
 var PV=false;try{var pq=new URLSearchParams(location.search).get('kcpv');if(pq==='1')localStorage.setItem('kc_pv','1');else if(pq==='0')localStorage.removeItem('kc_pv');PV=localStorage.getItem('kc_pv')==='1';}catch(e){}
 var on=function(k){return !!ON[k]||PV;};
 var Q=function(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}};
@@ -209,8 +209,8 @@ if(p==='/shop_payment'){
   var q4=function(){
     var SA=function(e,k,v){if(e&&e.getAttribute(k)!==v)e.setAttribute(k,v);};
     var nm=D.querySelector('input[name=ordererName]'),tel=D.querySelector('input[name=ordererCall]'),em=D.querySelector('input[name=ordererEmail]');
-    SA(nm,'autocomplete','name');SA(tel,'autocomplete','tel');SA(tel,'inputmode','tel');SA(em,'autocomplete','email');SA(em,'inputmode','email');SA(em,'autocapitalize','off');SA(em,'spellcheck','false');
-    if(em&&!em.__kcTypo){em.__kcTypo=1;
+    if(on('q4a')){SA(nm,'autocomplete','name');SA(tel,'autocomplete','tel');SA(tel,'inputmode','tel');SA(em,'autocomplete','email');SA(em,'inputmode','email');SA(em,'autocapitalize','off');SA(em,'spellcheck','false');}   /* ① 14:52 대표 '응 이거 좋다' → 켬 */
+    if(on('q4b')&&em&&!em.__kcTypo){em.__kcTypo=1;
       var tip=function(){var h=D.getElementById('kcEmTypo');var v=String(em.value||'').trim(),m=/^([^@\s]+)@([^@\s]+)$/.exec(v),fx=m?EFIX[m[2].toLowerCase()]:null;
         if(!fx){if(h)h.remove();return;}var nv=m[1]+'@'+fx;
         if(!h){h=D.createElement('p');h.id='kcEmTypo';h.setAttribute('role','status');var host=em.parentElement;if(!host)return;host.appendChild(h);}
@@ -218,7 +218,7 @@ if(p==='/shop_payment'){
         h.querySelector('button').onclick=function(){SV(em,nv);var x=D.getElementById('kcEmTypo');if(x)x.remove();};};
       em.addEventListener('blur',tip);em.addEventListener('input',function(){var h=D.getElementById('kcEmTypo');if(h)tip();});tip();}
     var bs=D.querySelectorAll('button');
-    if(innerWidth<768){var host2=D.querySelector('#ch-plugin-entry > div'),sr=host2&&host2.shadowRoot,bar=null;
+    if(on('q4c')&&innerWidth<768){var host2=D.querySelector('#ch-plugin-entry > div'),sr=host2&&host2.shadowRoot,bar=null;
       for(var k=0;k<bs.length;k++){var b2=bs[k];if(/결제하기/.test(b2.textContent||'')&&b2.getBoundingClientRect().height>0){var e2=b2;while(e2&&e2!==D.body){if(getComputedStyle(e2).position==='fixed'){bar=e2;break;}e2=e2.parentElement;}if(bar)break;}}
       if(sr&&bar){var bh=Math.round(bar.getBoundingClientRect().height)+12,st=sr.getElementById?sr.getElementById('kcChUp'):sr.querySelector('#kcChUp');
         if(!st){st=D.createElement('style');st.id='kcChUp';sr.appendChild(st);}var css='[data-ch-testid="launcher"]{bottom:'+bh+'px!important}';if(st.textContent!==css)st.textContent=css;}}
@@ -247,7 +247,7 @@ if(p==='/shop_payment'){
       if(one){A(sum,'data-kc-one');A(oth[0],'data-kc-dup');A(tot,'data-kc-tot');if(tl&&/총\s*주문\s*금액/.test(tl.textContent||''))A2(tl,'data-kc-lb','결제금액');}
       else{R(sum,'data-kc-one');for(var k=0;k<oth.length;k++)R(oth[k],'data-kc-dup');if(tl&&tl.getAttribute('data-kc-lb')==='결제금액')R(tl,'data-kc-lb');}}
     try{if(on('q3'))thumbs();}catch(x){}
-    try{if(on('q4'))q4();}catch(x){}
+    try{if(on('q4a')||on('q4b')||on('q4c'))q4();}catch(x){}
   }catch(x){}};
   if(on('p1')){var p1t=0,p1go=function(){if(p1t)return;p1t=setTimeout(function(){p1t=0;p1();},60);};
     try{new MutationObserver(p1go).observe(D.documentElement,{childList:true,subtree:true,characterData:true});}catch(x){}p1go();setTimeout(p1go,1500);setTimeout(p1go,4000);}
