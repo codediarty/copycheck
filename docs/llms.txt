@@ -39,3 +39,4 @@
 - [GPT킬러 점수 낮추기? 어떤 AI 탐지기든 통하는 방법은 하나다](https://copycheck.skkc.co.kr/board/gptkiller-score.html): GPT킬러 낮추는 방법을 찾는 분들께, 특정 탐지기 공략이 불가능한 이유와 모든 AI 탐지기에서 점수가 내려가는 글의 조건.
 - [AI 탐지 우회 툴을 찾기 전에: 우회가 아니라 "내 문장"이 답인 이유](https://copycheck.skkc.co.kr/board/ai-detection-bypass-truth.html): AI 탐지 우회·AI 표절 낮추기를 검색해 우회 툴에 도달한 분들께. 트릭이 위험한 이유와 지속 가능한 대안을 정리했습니다.
 - [AI 휴머나이징(인간화 작업)이란: 의미는 그대로, 문체만 사람으로](https://copycheck.skkc.co.kr/board/ai-humanizing.html): AI 휴머나이징·AI 인간화 작업·AI 문장 개선의 정의와 카피체크의 4단계 작업 방식, 견적 기준을 정리했습니다.
+- [레포트 표지 만들기 · A4 표지 바로 인쇄 · PDF 저장](https://copycheck.skkc.co.kr/report-cover/): 레포트 표지 만들기: 과제 제목, 과목, 담당 교수, 학과 · 학번 · 이름, 제출일을 넣으면 A4 레포트 표지가 바로 완성돼요. 디자인 3가지, 인쇄 · PDF 저장, 한글 · 워드에 붙여 넣기까지 무료입니다.
