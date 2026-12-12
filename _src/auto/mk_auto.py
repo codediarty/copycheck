@@ -30,8 +30,10 @@ rep("  function won() { return n2(CFG.price || 39000) + '원'; }\n",
     "  function BN() { return CFG.brand || '카피클린'; }   /* 형제판: 브랜드 이름 */\n"
     "  function PREM() { return CFG.prem !== false; }      /* 형제판: 프리미엄(사람 첨삭) 링크는 카피클린만 */\n")
 rep("M.critName = String(M.critName || '').replace(/AIMarker/g, '카피클린');", "M.critName = String(M.critName || '').replace(/AIMarker/g, BN());")
-rep("'<div class=\"kc-price\"><b>' + n2(CFG.price || 39000) + '<i>원</i></b><span>문서 1건 · 20만 자까지</span></div>' +",
-    "'<div class=\"kc-price\">' + (CFG.was ? '<s class=\"kc-was\"><span class=\"kc-sr\">정가 </span>' + n2(CFG.was) + '원</s>' : '') + '<b>' + n2(CFG.price || 39000) + '<i>원</i></b><span>' + esc(CFG.priceNote || '문서 1건 · 20만 자까지') + '</span></div>' +")   # 12.01 10:36 대표 '정가 39,000원에서 19,900원으로 보여줘'(형제만 CFG.was)
+# 2026.12.12 대표 '정가 99,000원인데 61% 할인돼서 60,000원 할인 혜택 … 다른 할인 상품도 담백하지만 정가가 잘 보이게': 정가 · 할인율 · 할인 금액 줄을
+#   kc-check.js 가 CFG.was · CFG.priceNote 로 직접 그림(형제도 같은 모양). 예전 바꿔 넣기 대신 그 줄이 있는지만 봄
+assert js.count("(wasN() ? '<p class=\"kc-was\"><span>정가</span><s>' + n2(wasN()) + '원</s><em>' + offPct() + '% 할인</em></p>' : '')") == 1
+assert js.count("esc(CFG.priceNote || '문서 1건 · 20만 자까지')") == 1
 rep("'<ul class=\"kc-inc\"><li>' + ico('check') + '블라인드된 문장까지 한 번에 개선</li><li>' + ico('check') + '올린 파일과 같은 형식으로 받기</li><li>' + ico('check') + 'AI 작성률 검사 결과확인서(PDF) 함께 제공</li><li>' + ico('check') + '결제 후 바로 시작, 몇 분이면 끝</li></ul>' +",
     "'<ul class=\"kc-inc\">' + (CFG.inc || ['블라인드된 문장까지 한 번에 개선', '올린 파일과 같은 형식으로 받기', 'AI 작성률 검사 결과확인서(PDF) 함께 제공', '결제 후 바로 시작, 몇 분이면 끝']).map(function (x) { return '<li>' + ico('check') + esc(x) + '</li>'; }).join('') + '</ul>' +")
 rep("              '<div class=\"kc-cta__links\"><a href=\"' + esc(CFG.chatUrl || 'https://skcdesk.channel.io/home') + '\" data-kc-chat=\"prem\" target=\"_blank\" rel=\"noopener\">전문 에디터 직접 첨삭 · 프리미엄(별도 견적)' + ico('arrow') + '</a></div>'\n",

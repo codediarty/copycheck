@@ -35,6 +35,21 @@
 .au-pricebar__v{display:inline-flex;align-items:baseline;gap:9px}
 .au-pricebar__v s,.au-buy__price s,.au-ph__price s,.au-final s{color:#94a3b8;font-weight:600;text-decoration-thickness:1.5px}
 .au-pricebar__v s{font-size:15px}
+/* 2026.12.12 대표 '정가 99,000원인데 61% 할인돼서 60,000원 할인 혜택처럼 … 다른 할인 상품도 담백하지만(줄 그은 정가가 잘 안 보임)':
+   '정가' 글자를 보이게 하고 옅은 회색(#94a3b8) 대신 진한 회색 · 얇은 줄, 할인율은 작은 빨간 알약, 값 칸 아래에 할인 금액 */
+.au-was{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap}
+.au-was__lb{font-size:.9em;font-weight:600}
+.au-pricebar__v .au-was,.au-pricebar__v .au-was s,.au-buy__was .au-was,.au-buy__was .au-was s,.au-ph__price .au-was,.au-ph__price .au-was s{color:#4b5563}
+.au-was s{text-decoration-line:line-through;text-decoration-thickness:1.5px;text-decoration-color:currentColor;font-variant-numeric:tabular-nums}
+.au-off{display:inline-block;align-self:center;padding:2px 8px;border-radius:999px;background:#ffeceb;color:#e0352b;font-size:12.5px;font-weight:800;line-height:1.4;letter-spacing:-.01em;white-space:nowrap}
+.au-final .au-was,.au-final .au-was s{color:rgba(255,255,255,.9)}
+.au-final .au-off{margin:0 6px;background:#fde047;color:#713f12;vertical-align:.12em}
+.au-final .au-was{margin-left:4px}
+.au-final p b{margin-left:2px}
+.au-buy__was{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:20px 0 0;font-size:18px;font-weight:600}
+.au-buy__was+.au-buy__price{margin-top:6px}
+.au-buy__note strong{color:#e0352b;font-weight:800}
+.au-ph__price .au-off{font-size:12px}
 .au-pricebar__v b{font-size:22px;font-weight:850;letter-spacing:-.03em;color:var(--au-b)}
 .au-pricebar small{margin-left:auto;font-size:13px;font-weight:700;color:#64748b}
 .au-trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 0;padding:0;list-style:none}

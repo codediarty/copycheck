@@ -541,6 +541,7 @@ KC_FAQ = [   # 2026.11.30 자동 개선 판(대표: '설명은 구구절절 적�
     ("사람이 직접 고쳐 주는 서비스도 있나요?", "전문 에디터가 직접 첨삭하는 프리미엄이 있어요. 별도 견적이며 채팅 상담에서 안내해요."),
 ]
 KC_PRICE = 39000                          # 보이는 값(원). 아임웹 상품 251 의 값과 같아야 함
+KC_WAS = 99000                            # 2026.12.12 대표: 정가(숨고에서 99,000원에 팔던 값). 결과 칸에 줄 그은 정가 · 61% 할인 · 60,000원 할인 혜택. 0 이면 안 보임
 KC_BUY = "/shop_view/?idx=251&kc=1"       # 결제로 가는 주소. kc=1 이면 공통 코드가 상품 쪽을 건너뛰고 결제 화면을 엶
 KC_JS = "kc2.js"                          # 2.0 스크립트는 새 이름으로 올림(예전 쪽이 읽는 assets/kc-check.js 는 그대로 두어, 위젯을 바꾸는 사이에도 예전 쪽이 깨지지 않게)
 KC_CHAT_BOOT = ("(function(){var w=window;if(w.ChannelIO){return;}var ch=function(){ch.c(arguments);};ch.q=[];ch.c=function(args){ch.q.push(args);};w.ChannelIO=ch;"
@@ -918,7 +919,7 @@ def build_kc_demo():
     page_css = minify(base + "\n" + importantize(rd("kc", "kc.css") + "\n" + rd("kc", "page.css")))
     shell_css = minify(rd("kc", "shell.css"))
     tool = compact_html(rd("kc", "tool.html"))
-    cfg_of = lambda key: json.dumps({"api": KC_API, "demo": True, "chatUrl": "https://skcdesk.channel.io/home", "humanizer": "../ai-humanizer/", "price": KC_PRICE, "buy": "", "txt": KC_PAGE[key]["txt"]}, ensure_ascii=False)
+    cfg_of = lambda key: json.dumps({"api": KC_API, "demo": True, "chatUrl": "https://skcdesk.channel.io/home", "humanizer": "../ai-humanizer/", "price": KC_PRICE, "was": KC_WAS, "buy": "", "txt": KC_PAGE[key]["txt"]}, ensure_ascii=False)
     shell = rd("kc", "shell.html")
     det, hum, det_ld, hum_ld, tail_js, n_q = kc_pages(tool, "../ai-detector/")
 
@@ -966,7 +967,7 @@ def build_kc_prod():
     raw_css = base + "\n" + importantize(rd("kc", "kc.css") + "\n" + rd("kc", "page.css"))
     tool = compact_html(rd("kc", "tool.html"))
     cfg_of = lambda key: json.dumps({"api": KC_API, "demo": False, "chatUrl": "https://skcdesk.channel.io/home", "humanizer": "/ai-humanizer", "root": KC_CDN, "textin": KC_CDN + "assets/textin.js?v=" + tver,
-                                     "price": KC_PRICE, "buy": KC_BUY, "txt": KC_PAGE[key]["txt"]}, ensure_ascii=False)
+                                     "price": KC_PRICE, "was": KC_WAS, "buy": KC_BUY, "txt": KC_PAGE[key]["txt"]}, ensure_ascii=False)
     cfg_el_of = lambda key: '<div hidden data-kc-cfg="%s"></div>' % H.escape(cfg_of(key), quote=True)
     script = '<script src="%sassets/%s?v=%s"></script>' % (KC_CDN, KC_JS, ver)
     hide = ",".join(KC_DET_HIDE) + "{display:none !important}"
