@@ -9,7 +9,7 @@
   python3 render_auto.py  ->  auto/kc-0.jpg(카피클린 상품 251 새 대표 그림) · auto/{hm,ah,cc}-auto-0.jpg(형제 세 곳 750x750)
                                auto/{hm,ah,cc}-auto-guide.png(디지털 파일 '이용 안내' 1200x800)
 값은 그림에 넣지 않음(상품 값만 바꾸면 되게). 예전 kc-0.jpg · render_kc1.py 는 그대로 둠"""
-import asyncio, base64, os
+import asyncio, base64, os, sys
 from playwright.async_api import async_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -28,7 +28,8 @@ KC_LOGO = ('<span class="lg"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0
 B = {
     "kc": dict(file="kc-0.jpg", guide=None, head=KC_LOGO + '<div class="br"><b>카피클린</b><small>AI DETECTOR</small></div>', dom="skkc.co.kr",
                acc="#0b7a4b", chk="#10a366", glow="110,231,183", g1="#0e6b45", g2="#0a4d33", g3="#083a27", shadow="8,58,39", chip="#ecfdf5", soft="236,253,245", strong="#d1fae5",
-               name="카피클린", op="운영 성균관컨설팅", help="문의 skcdesk.channel.io"),
+               name="카피클린", op="운영 성균관컨설팅", help="문의 skcdesk.channel.io",
+               ck1="원본 파일 형식 유지 및 이메일 발송", ck2="개선 전후 AI 작성률 결과 제공"),   # 2026.12.12 15:58 대표 표(카피클린 그림 아래 두 줄만, 형제는 그대로)
     "hm": dict(file="hm-auto-0.jpg", guide="hm-auto-guide.png",
                head='<img class="im" src="%s" alt=""><div class="br"><b>Humani</b><small>휴머나이 · AI 휴머나이저</small></div>' % data_uri(GH + "/humani/docs/assets/img/humani-head.png"),
                dom="humanai.io.kr", acc="#1f5bff", chk="#1f5bff", glow="147,180,255", g1="#2a5cff", g2="#1a3fd6", g3="#13289c", shadow="19,40,156", chip="#eef3ff", soft="232,239,255", strong="#dbe6ff",
@@ -94,8 +95,8 @@ def thumb_html(b):
  <div class="ft"><small>한글 · 워드 · PDF · 텍스트</small><strong>5분 이내 개선 완료</strong></div>
 </div>
 <p class="ti">AI 작성률 자동 개선</p>
-<div class="ck"><p>%(c1)s올린 것과 같은 형식의 파일을 화면과 메일로 받아요</p><p>%(c2)s개선 전후 AI 작성률을 함께 알려 드려요</p></div>
-</div></body></html>""" % dict(b, css=CSS, c1=CHECK, c2=CHECK)
+<div class="ck"><p>%(c1)s%(ck1)s</p><p>%(c2)s%(ck2)s</p></div>
+</div></body></html>""" % dict(dict(ck1="올린 것과 같은 형식의 파일을 화면과 메일로 받아요", ck2="개선 전후 AI 작성률을 함께 알려 드려요"), **dict(b, css=CSS, c1=CHECK, c2=CHECK))
 
 def guide_html(b):
     return """<!doctype html><html><head><meta charset="utf-8"><style>%(css)s
@@ -132,8 +133,11 @@ h1 em{font-style:normal;color:%(acc)s}
 async def main():
     os.makedirs(OUT, exist_ok=True)
     async with async_playwright() as p:
-        br = await p.chromium.launch()
+        br = await p.chromium.launch(executable_path="/usr/bin/google-chrome") if os.path.exists("/usr/bin/google-chrome") else await p.chromium.launch()
+        only = [x for x in sys.argv[1:] if x in B]   # 2026.12.12: python3 render_auto.py kc → 카피클린 그림만 다시 그림
         for k, b in B.items():
+            if only and k not in only:
+                continue
             pg = await br.new_page(viewport={"width": 750, "height": 750}, device_scale_factor=1)
             await pg.set_content(thumb_html(b)); await pg.wait_for_timeout(300)
             await pg.screenshot(path=os.path.join(OUT, b["file"]), type="jpeg", quality=90)
