@@ -8,7 +8,8 @@
   대표 12.01 12:27: 큰 글씨와 아래 오른쪽을 서로 바꿈 → 큰 글씨 'AI 패턴 제거 / 원문 의미 유지', 아래 오른쪽 '5분 이내 개선 완료'
   python3 render_auto.py  ->  auto/kc-0.jpg(카피클린 상품 251 새 대표 그림) · auto/{hm,ah,cc}-auto-0.jpg(형제 세 곳 750x750)
                                auto/{hm,ah,cc}-auto-guide.png(디지털 파일 '이용 안내' 1200x800)
-  대표 12.14 17:58: 'AI패턴 제거라고 하면 너무 문장을 삭제하는 느낌' → 큰 글씨 'AI 작성률 개선 / 원문 의미 유지'(251 · 252 · 253 그림, 형제 사이트 auto-card.jpg)
+  대표 12.14 17:58: 'AI패턴 제거라고 하면 너무 문장을 삭제하는 느낌' → 큰 글씨 'AI 작성률 개선 / 원문 의미 유지'(252 · 253 그림, 형제 사이트 auto-card.jpg)
+  대표 12.14 18:50 '메인들은 안 건들기로 했잖아' → 카피클린(251, 메인)은 예전 'AI 패턴 제거' 그대로(B kc big1)
 값은 그림에 넣지 않음(상품 값만 바꾸면 되게). 예전 kc-0.jpg · render_kc1.py 는 그대로 둠"""
 import asyncio, base64, os, sys
 from playwright.async_api import async_playwright
@@ -30,7 +31,8 @@ B = {
     "kc": dict(file="kc-0.jpg", guide=None, head=KC_LOGO + '<div class="br"><b>카피클린</b><small>AI DETECTOR</small></div>', dom="skkc.co.kr",
                acc="#0b7a4b", chk="#10a366", glow="110,231,183", g1="#0e6b45", g2="#0a4d33", g3="#083a27", shadow="8,58,39", chip="#ecfdf5", soft="236,253,245", strong="#d1fae5",
                name="카피클린", op="운영 성균관컨설팅", help="문의 skcdesk.channel.io",
-               ck1="원본 파일 형식 유지 및 이메일 발송", ck2="개선 전후 AI 작성률 결과 제공"),   # 2026.12.12 15:58 대표 표(카피클린 그림 아래 두 줄만, 형제는 그대로)
+               ck1="원본 파일 형식 유지 및 이메일 발송", ck2="개선 전후 AI 작성률 결과 제공",
+               big1="AI 패턴 제거"),   # 12.14 18:50 대표 '메인들은 안 건들기로 했잖아': 카피클린(메인) 그림은 예전 문구 그대로(형제 셋만 'AI 작성률 개선')   # 2026.12.12 15:58 대표 표(카피클린 그림 아래 두 줄만, 형제는 그대로)
     "hm": dict(file="hm-auto-0.jpg", guide="hm-auto-guide.png",
                head='<img class="im" src="%s" alt=""><div class="br"><b>Humani</b><small>휴머나이 · AI 휴머나이저</small></div>' % data_uri(GH + "/humani/docs/assets/img/humani-head.png"),
                dom="humanai.io.kr", acc="#1f5bff", chk="#1f5bff", glow="147,180,255", g1="#2a5cff", g2="#1a3fd6", g3="#13289c", shadow="19,40,156", chip="#eef3ff", soft="232,239,255", strong="#dbe6ff",
@@ -92,12 +94,12 @@ def thumb_html(b):
 <div class="pn">
  <div class="t1"><i><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i>AI 작성률 자동 개선</div>
  <div class="pl"><span>결제 즉시 시작</span><span>문서 전체 개선</span><span>개선 결과물 이메일로 5분 이내 발송</span></div>
- <div class="big2"><b>AI 작성률 개선</b><b>원문 의미 유지</b></div>
+ <div class="big2"><b>%(big1)s</b><b>원문 의미 유지</b></div>
  <div class="ft"><small>한글 · 워드 · PDF · 텍스트</small><strong>5분 이내 개선 완료</strong></div>
 </div>
 <p class="ti">AI 작성률 자동 개선</p>
 <div class="ck"><p>%(c1)s%(ck1)s</p><p>%(c2)s%(ck2)s</p></div>
-</div></body></html>""" % dict(dict(ck1="올린 것과 같은 형식의 파일을 화면과 메일로 받아요", ck2="개선 전후 AI 작성률을 함께 알려 드려요"), **dict(b, css=CSS, c1=CHECK, c2=CHECK))
+</div></body></html>""" % dict(dict(ck1="올린 것과 같은 형식의 파일을 화면과 메일로 받아요", ck2="개선 전후 AI 작성률을 함께 알려 드려요", big1="AI 작성률 개선"), **dict(b, css=CSS, c1=CHECK, c2=CHECK))
 
 def guide_html(b):
     return """<!doctype html><html><head><meta charset="utf-8"><style>%(css)s
