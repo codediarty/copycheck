@@ -159,13 +159,14 @@ FT_KW = [("/", "AI 패턴 문장 개선"), ("/ai-similarity-check/", "AI 유사�
          ("/thesis-ai-check/", "학위논문 AI 판별"), ("/resume-ai-check/", "자기소개서 AI 판별"), ("/report-ai-check/", "레포트 AI 판별"), ("/chatgpt-detect-avoid/", "챗GPT 글 판별"),
          ("/ai-tone-remove/", "AI 말투 줄이기"), ("/sentence-rewrite-natural/", "문장 자연스럽게"), ("/technology/", "AI 판별 기술"), ("/pricing/", "카피체크 요금")]
 FT_KW_HOME = [("/ai-detector-false-positive/", "AI 판별 오탐"), ("/ai-check-free-guide/", "AI 판별 무료"), ("/copykiller-ai-lower/", "표절 검사 결과 풀이"), ("/gptkiller-report-read/", "AI 판정 결과 보는 법")]
-FT_KW_SUB = [("/copykiller-ai-lower/", "표절 검사 결과 풀이"), ("/gptkiller-report-read/", "AI 판정 결과 보는 법"), ("/ai-detector-false-positive/", "AI 판별 오탐"),
+FT_KW_SUB = [("/copykiller-ai-plagiarism-rate/", "카피킬러 AI 표절률"), ("/copykiller-ai-lower/",   # 12.14 17:40 대표(첫 화면은 검사기 이름 없이: verify 규칙)
+              "표절 검사 결과 풀이"), ("/gptkiller-report-read/", "AI 판정 결과 보는 법"), ("/ai-detector-false-positive/", "AI 판별 오탐"),
              ("/ai-check-free-guide/", "AI 판별 무료"), ("/turnitin-ai-korean/", "턴잇인 AI 판정 대비"), ("/ai-use-policy-check/", "생성형 AI 사용 규정")]
 FT_KW_1213 = "예전 바닥 검색어 칸: AI 작성률 낮추기 · AI 유사도 검사 · AI 유사도 낮추기 · AI 작성률 검사 무료 · AI 휴머나이저 · AI 작성률 줄이기 · 학위논문 AI 검사 · 레포트 AI 검사 · 챗GPT 티 안 나게 · AI 말투 없애기 · 휴머나이징 기술 · AI 탐지기 오탐 · AI 검사 무료 · 표절 검사 AI 표시 풀기 · 카피킬러 AI 작성률 낮추기 · GPT킬러 결과 보는 법 · 턴잇인 AI 검사 대비"
 
 
 def footer(home=False):
-    gl = [("/guide/", "가이드 전체")] + [("/" + gpath(guide_by(x)), guide_by(x)["kw"].split(" · ")[0]) for x in ["ai-similarity-meaning", "thesis-ai-check", "resume-ai-check", "chatgpt-detect-avoid", "ai-check-free-guide"]]
+    gl = [("/guide/", "가이드 전체")] + ([] if home else [("/copykiller-ai-plagiarism-rate/", "카피킬러 AI 표절률 낮추는 법")]) + [("/" + gpath(guide_by(x)), guide_by(x)["kw"].split(" · ")[0]) for x in ["ai-similarity-meaning", "thesis-ai-check", "resume-ai-check", "chatgpt-detect-avoid", "ai-check-free-guide"]]
     cols = [
         ("서비스", [("/#tool", "무료 AI 판별"), ("/ai-similarity-check/", "AI 유사도 확인"), ("/ai-similarity-lower/", "AI 유사도 줄이는 순서"), ("/pricing/", "이용 요금"), ("/faq/", "자주 묻는 질문"), ("/" + TK.PATH, "레포트 표지 만들기")]),   # 2026.12.12 도구 쪽 더함
         ("가이드", gl),
@@ -193,7 +194,7 @@ APP = {"@type": "WebApplication", "@id": SITE + "/#app", "name": BRAND + " AI �
        "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ko-KR",
        "description": "한국어 AI 판별기와 AI 패턴 문장 개선. 논문 · 레포트 · 자기소개서에서 AI 패턴 문장을 문장 단위로 찾아 고치고, 같은 기준으로 다시 잽니다.",
        "featureList": ["AI 판별 무료(20만 자)", "문장 단위 AI 패턴 표시", "AI 패턴 문장 개선(한국어 전용 엔진, 생성 AI 사용 안 함)", "한글 HWP · HWPX · 워드 DOCX · PDF 파일 지원", "말투 맞춤", "숫자 · 이름 · 인용 보존"],
-       "offers": {"@type": "AggregateOffer", "priceCurrency": "KRW", "lowPrice": "0", "highPrice": "19900", "offerCount": "2"}, "publisher": {"@id": SITE + "/#org"}}
+       "offers": {"@type": "AggregateOffer", "priceCurrency": "KRW", "lowPrice": "0", "highPrice": "39000", "offerCount": "2"}, "publisher": {"@id": SITE + "/#org"}}
 
 
 def ld_faq(faq):
