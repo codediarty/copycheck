@@ -85,7 +85,7 @@ def hg_js(t):
         if ln.strip().startswith("//"):
             continue
         assert not re.search(r"'[^'\n]*자동[^'\n]*'", ln), ln[:160]
-    return "/* 한국휴머나이징판(2026.12.07): 손님에게 보이는 '자동' 글만 바꿈(문서 개선 · 바로). 동작은 형제판과 같음 */\n" + t
+    return "/* '자동' 글 뺀 판(2026.12.07 한국휴머나이징, 12.14 형제 넷 모두): 손님에게 보이는 '자동' 글만 바꿈(문서 개선 · 바로). 동작은 형제판과 같음 */\n" + t
 SHOP = os.path.join(REPO, "_src", "skkc", "shop", "auto")
 sha8 = lambda t: hashlib.sha256(t.encode("utf-8")).hexdigest()[:8]
 
@@ -120,14 +120,13 @@ tool = open(os.path.join(KC, "tool.html"), encoding="utf-8").read()
 tool = re.sub(r"<!--.*?-->", "", tool, flags=re.S)
 tool = re.sub(r">\s+<", "><", tool).strip()
 css = {k: brand_css(k) for k in DEST}
-meta = {"tool": tool, "js_ver": sha8(js), "css_ver": {k: sha8(v) for k, v in css.items()}}
-js_hg = hg_js(js)
+js_hg = hg_js(js)   # 12.14 넷 모두 이 판(대표 '자동이라는 말이 싫다', 12.03 규칙)
+meta = {"tool": tool, "js_ver": sha8(js_hg), "css_ver": {k: sha8(v) for k, v in css.items()}}
 css_hg = {k: brand_css(k) for k in DEST_HG}
 meta_hg = {"tool": tool, "js_ver": sha8(js_hg), "css_ver": {k: sha8(v) for k, v in css_hg.items()}}
 for k, repo in DEST.items():
     os.makedirs(os.path.join(repo, "docs", "assets", "img"), exist_ok=True)
-    if repo != REPO:
-        open(os.path.join(repo, "docs", "assets", "auto.js"), "w", encoding="utf-8", newline="").write(js)
+    open(os.path.join(repo, "docs", "assets", "auto.js"), "w", encoding="utf-8", newline="").write(js_hg)   # 12.14 카피체크도 같은 판
     open(os.path.join(repo, "docs", "assets", "auto.css"), "w", encoding="utf-8", newline="").write(css[k])
     shutil.copyfile(os.path.join(HERE, "auto_home.py"), os.path.join(repo, "_src", "auto_home.py"))
     shutil.copyfile(os.path.join(HERE, "auto_pages.py"), os.path.join(repo, "_src", "auto_pages.py"))

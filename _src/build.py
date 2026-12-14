@@ -39,7 +39,7 @@ HOST = "copycheck.skkc.co.kr"
 BRAND = "카피체크"
 BRAND_KO = "CopyCheck"
 VER = "20261205b"   # 2026.12.04 영어 1.0(en:1) 판(예전 20261204c). 2026.11.26 18:1x 대표 '응 같이 바꿔': 단계 설명 · 권유 띠 · 바닥글 · 충전 안내도 'AI 패턴 문장'(예전 20261126c). 18:1x 대표: 예시 창 'AI 작성 의심 문장' → 'AI 패턴 문장'(예전 20261126b: 밝은 바탕 · 새 로고 · 첫 화면 문구, 그 전 20261125c)
-TODAY = "2026-12-01"   # 12.01 자동 개선 판(예전 2026-11-26)
+TODAY = "2026-12-14"   # 12.14 토큰 판매 정리 · 메인과 겹치는 검색어 정리(예전 2026-12-01)
 # 카피체크 배포(AIMarker 서버 프로젝트 버전 55, 엔진은 AIMarker 와 같음 · 2026.11.25 22:48, CC서버.gs 1.0.0)
 API = "https://script.google.com/macros/s/AKfycbz3qUbNNd_21wHvi6EGHAz1_lrRJ7LAzzIYlIeg4U0bm8m-ioqHLPJV1UzatPmpOfkOFg/exec"
 SHOP = "https://skkc.co.kr/shop_view?idx=%s&kaiec_buy=1"
@@ -100,7 +100,7 @@ NAV_1126 = [("", "AI 작성률 낮추기"), ("ai-rate-check/", "AI 작성률 검
             ("pricing/", "이용 요금"), ("guide/", "이용 가이드"), ("board/", "커뮤니티"), ("faq/", "자주 묻는 질문")]
 # 2026.12.01 자동 개선 판: 첫 칸 'AI 작성률 낮추기'(대표 11.26 방침)는 그대로, 카피체크 주제(AI 판별기 · 무료 AI 판별)를 둘째 · 셋째 칸에.
 # AIMarker · 카피휴먼이 맡는 'AI 작성률 검사 · AI 휴머나이저' 칸은 뺌(쪽은 그대로)
-NAV = [("", "AI 작성률 낮추기"), ("ai-reader/", "AI 판별기"), ("ai-check-free-guide/", "무료 AI 판별"), ("@menu", "활용 분야"),
+NAV = [("", "AI 패턴 문장 개선"), ("ai-reader/", "AI 판별기"), ("ai-check-free-guide/", "무료 AI 판별"), ("@menu", "활용 분야"),
        ("pricing/", "이용 요금"), ("guide/", "이용 가이드"), ("board/", "커뮤니티"), ("faq/", "자주 묻는 질문")]
 
 
@@ -132,7 +132,7 @@ def header(path):
     top = ('<div class="topbar"><div class="wrap"><span class="dot" aria-hidden="true"></span><span><b>AI 작성률 무료 검사</b> · 회원가입 없이 20만 자<span class="hide-s"> · 한글 · Word · PDF 그대로</span></span>'
            '<a href="/#tool" data-tool>지금 검사하기 →</a></div></div>')
     return (top + '<header class="hd" id="hd"><div class="wrap hd-in">%s<nav class="nav" aria-label="주요 메뉴">%s</nav>'
-            '<div class="hd-r"><a class="btn btn-g btn-s hd-tk" href="/#price">AI 작성률 낮추기</a><a class="btn btn-p btn-s" href="/#tool" data-tool>%s<span class="hl">무료 AI 작성률 검사</span><span class="hs">무료 검사</span></a>'
+            '<div class="hd-r"><a class="btn btn-g btn-s hd-tk" href="/#price">AI 패턴 문장 개선</a><a class="btn btn-p btn-s" href="/#tool" data-tool>%s<span class="hl">무료 AI 작성률 검사</span><span class="hs">무료 검사</span></a>'
             '<button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav">%s</button></div></div></header>'
             '<nav class="mnav" id="mnav" aria-label="모바일 메뉴">%s<a href="/#tool" data-tool>무료 AI 작성률 검사</a><a href="/#example">실제 측정 결과</a><a href="/technology/">AI 작성률 감소 기술</a><a href="/about/">서비스 소개</a></nav>') % (LOGO, nav, ico("search"), ico("menu"), mnav)
 
@@ -153,19 +153,21 @@ def guide_at(new):
 
 
 # 바닥글 검색어 링크(첫 화면은 검사기 이름 없이, 그 밖의 쪽은 검사기 이름 검색어도 더함)
-FT_KW = [("/", "AI 작성률 낮추기"), ("/ai-similarity-check/", "AI 유사도 검사"), ("/ai-similarity-lower/", "AI 유사도 낮추기"), ("/ai-writing-check/", "AI 작성 여부 확인"),
-         ("/ai-rate-check/", "AI 작성률 검사 무료"), ("/ai-humanizer/", "AI 휴머나이저"), ("/ai-rate-lower/", "AI 작성률 줄이기"), ("/ai-similarity-meaning/", "AI 유사도란"),
-         ("/thesis-ai-check/", "학위논문 AI 검사"), ("/resume-ai-check/", "자기소개서 AI 판별"), ("/report-ai-check/", "레포트 AI 검사"), ("/chatgpt-detect-avoid/", "챗GPT 티 안 나게"),
-         ("/ai-tone-remove/", "AI 말투 없애기"), ("/sentence-rewrite-natural/", "문장 자연스럽게"), ("/technology/", "휴머나이징 기술"), ("/pricing/", "카피체크 요금")]
-FT_KW_HOME = [("/ai-detector-false-positive/", "AI 탐지기 오탐"), ("/ai-check-free-guide/", "AI 검사 무료"), ("/copykiller-ai-lower/", "표절 검사 AI 표시 풀기"), ("/gptkiller-report-read/", "AI 판정 결과 보는 법")]
-FT_KW_SUB = [("/copykiller-ai-lower/", "카피킬러 AI 작성률 낮추기"), ("/gptkiller-report-read/", "GPT킬러 결과 보는 법"), ("/ai-detector-false-positive/", "AI 탐지기 오탐"),
-             ("/ai-check-free-guide/", "AI 검사 무료"), ("/turnitin-ai-korean/", "턴잇인 AI 검사 대비"), ("/ai-use-policy-check/", "생성형 AI 사용 규정")]
+# 2026.12.14 대표 '메인 검색이랑 색인 겹치면 안 돼': 바닥 검색어 칸 글을 메인 검색어 대신 카피체크 주제 말로(링크 주소는 그대로). 예전 글은 FT_KW_1213 등
+FT_KW = [("/", "AI 패턴 문장 개선"), ("/ai-similarity-check/", "AI 유사도 확인"), ("/ai-similarity-lower/", "AI 유사도 줄이는 순서"), ("/ai-writing-check/", "AI 작성 여부 확인"),
+         ("/ai-rate-check/", "무료 AI 판별"), ("/ai-humanizer/", "AI 패턴 고치는 원리"), ("/ai-rate-lower/", "판별 뒤 고치는 순서"), ("/ai-similarity-meaning/", "AI 유사도란"),
+         ("/thesis-ai-check/", "학위논문 AI 판별"), ("/resume-ai-check/", "자기소개서 AI 판별"), ("/report-ai-check/", "레포트 AI 판별"), ("/chatgpt-detect-avoid/", "챗GPT 글 판별"),
+         ("/ai-tone-remove/", "AI 말투 줄이기"), ("/sentence-rewrite-natural/", "문장 자연스럽게"), ("/technology/", "AI 판별 기술"), ("/pricing/", "카피체크 요금")]
+FT_KW_HOME = [("/ai-detector-false-positive/", "AI 판별 오탐"), ("/ai-check-free-guide/", "AI 판별 무료"), ("/copykiller-ai-lower/", "표절 검사 결과 풀이"), ("/gptkiller-report-read/", "AI 판정 결과 보는 법")]
+FT_KW_SUB = [("/copykiller-ai-lower/", "표절 검사 결과 풀이"), ("/gptkiller-report-read/", "AI 판정 결과 보는 법"), ("/ai-detector-false-positive/", "AI 판별 오탐"),
+             ("/ai-check-free-guide/", "AI 판별 무료"), ("/turnitin-ai-korean/", "턴잇인 AI 판정 대비"), ("/ai-use-policy-check/", "생성형 AI 사용 규정")]
+FT_KW_1213 = "예전 바닥 검색어 칸: AI 작성률 낮추기 · AI 유사도 검사 · AI 유사도 낮추기 · AI 작성률 검사 무료 · AI 휴머나이저 · AI 작성률 줄이기 · 학위논문 AI 검사 · 레포트 AI 검사 · 챗GPT 티 안 나게 · AI 말투 없애기 · 휴머나이징 기술 · AI 탐지기 오탐 · AI 검사 무료 · 표절 검사 AI 표시 풀기 · 카피킬러 AI 작성률 낮추기 · GPT킬러 결과 보는 법 · 턴잇인 AI 검사 대비"
 
 
 def footer(home=False):
     gl = [("/guide/", "가이드 전체")] + [("/" + gpath(guide_by(x)), guide_by(x)["kw"].split(" · ")[0]) for x in ["ai-similarity-meaning", "thesis-ai-check", "resume-ai-check", "chatgpt-detect-avoid", "ai-check-free-guide"]]
     cols = [
-        ("서비스", [("/#tool", "무료 AI 작성률 검사"), ("/ai-similarity-check/", "AI 유사도 검사"), ("/ai-similarity-lower/", "AI 유사도 낮추기"), ("/pricing/", "요금 · 토큰 충전"), ("/faq/", "자주 묻는 질문"), ("/" + TK.PATH, "레포트 표지 만들기")]),   # 2026.12.12 도구 쪽 더함
+        ("서비스", [("/#tool", "무료 AI 작성률 검사"), ("/ai-similarity-check/", "AI 유사도 확인"), ("/ai-similarity-lower/", "AI 유사도 줄이는 순서"), ("/pricing/", "이용 요금"), ("/faq/", "자주 묻는 질문"), ("/" + TK.PATH, "레포트 표지 만들기")]),   # 2026.12.12 도구 쪽 더함
         ("가이드", gl),
         ("회사 · 정책", [("/about/", "서비스 소개"), ("/technology/", "AI 작성률 감소 기술"), ("/board/", "커뮤니티"), ("/terms/", "이용약관"), ("/privacy/", "개인정보처리방침"), ("mailto:" + BIZ["mail"], "문의 " + BIZ["mail"])]),
     ]
@@ -182,16 +184,16 @@ def footer(home=False):
 ALT = [BRAND_KO, "카피 체크", "Copy Check", "카피체크 AI 검사", HOST]
 ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": BRAND, "alternateName": ALT, "url": SITE + "/",
        "logo": {"@type": "ImageObject", "url": SITE + "/assets/img/logo-512.png", "width": 512, "height": 512},
-       "slogan": "카피체크 | 제출 전 AI 작성률 검사 · AI 휴머나이징",
+       "slogan": "카피체크 | 제출 전 AI 판별 · AI 패턴 문장 개선",
        "parentOrganization": {"@type": "Organization", "name": BIZ["name"], "taxID": BIZ["no"]},
        "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": BIZ["mail"], "availableLanguage": ["ko"]},
        "address": {"@type": "PostalAddress", "streetAddress": "서부로 2066 성균관대학교 브릿지팩토리", "addressLocality": "수원시 장안구", "addressRegion": "경기도", "postalCode": "16419", "addressCountry": "KR"}}
 WEBSITE = {"@type": "WebSite", "@id": SITE + "/#website", "name": BRAND, "alternateName": ALT, "url": SITE + "/", "inLanguage": "ko-KR", "publisher": {"@id": SITE + "/#org"}}
-APP = {"@type": "WebApplication", "@id": SITE + "/#app", "name": BRAND + " AI 작성률 검사 · AI 휴머나이저", "alternateName": [BRAND_KO, "AI 유사도 검사", "AI 작성률 낮추기 도구"], "url": SITE + "/",
+APP = {"@type": "WebApplication", "@id": SITE + "/#app", "name": BRAND + " AI 판별기 · AI 패턴 문장 개선", "alternateName": [BRAND_KO, "AI 판별기", "AI 유사도 확인"], "url": SITE + "/",
        "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ko-KR",
-       "description": "한국어 AI 작성률(AI 유사도) 검사와 AI 휴머나이징. 논문 · 레포트 · 자기소개서에서 AI 탐지기에 걸리는 문장을 문장 단위로 찾아 사람 문장으로 바꾸고, 같은 기준으로 다시 잽니다.",
-       "featureList": ["AI 작성률 무료 검사(20만 자)", "문장 단위 AI 검출 표시", "AI 휴머나이징(한국어 전용 엔진, 생성 AI 사용 안 함)", "한글 HWP · HWPX · 워드 DOCX · PDF 파일 지원", "말투 자동 맞춤", "숫자 · 이름 · 인용 보존"],
-       "offers": {"@type": "AggregateOffer", "priceCurrency": "KRW", "lowPrice": "0", "highPrice": "69900", "offerCount": "5"}, "publisher": {"@id": SITE + "/#org"}}
+       "description": "한국어 AI 판별기와 AI 패턴 문장 개선. 논문 · 레포트 · 자기소개서에서 AI 패턴 문장을 문장 단위로 찾아 고치고, 같은 기준으로 다시 잽니다.",
+       "featureList": ["AI 판별 무료(20만 자)", "문장 단위 AI 패턴 표시", "AI 패턴 문장 개선(한국어 전용 엔진, 생성 AI 사용 안 함)", "한글 HWP · HWPX · 워드 DOCX · PDF 파일 지원", "말투 맞춤", "숫자 · 이름 · 인용 보존"],
+       "offers": {"@type": "AggregateOffer", "priceCurrency": "KRW", "lowPrice": "0", "highPrice": "19900", "offerCount": "2"}, "publisher": {"@id": SITE + "/#org"}}
 
 
 def ld_faq(faq):
@@ -561,7 +563,7 @@ def build_home():
     예전 첫 화면(토큰 도구)은 build_humanize() 가 /humanize/ 에 그대로 만듦(메일 단추 · ?pass= · #buy 는 그리로 넘김). 검은 바탕은 쓰지 않음(대표 11.26)"""
     k = "cc"
     C = AH.COPY[k]
-    body = AH.hero(k) + AH.how() + AH.price(k) + demo_json() + example_section(alt=False) + AH.niche(k) + AH.faq(k) + AH.final(k) + AH.cfg_div(k)
+    body = AH.hero(k) + AH.how(k) + AH.price(k) + demo_json() + example_section(alt=False) + AH.niche(k) + AH.faq(k) + AH.final(k) + AH.cfg_div(k)
     page("", C["title"], C["desc"], body, ld=[APP] + AH.ld(k), tool=False, priority="1.0", extra_head=AH.head_extra(k), tail=AH.tail_scripts(VER))
 
 
@@ -589,28 +591,35 @@ def build_humanize():
 
 def build_pricing():
     trail = [("요금", "pricing/")]
-    # 2026.12.01: 맨 위에 AI 작성률 자동 개선(문서 1건 19,900원 · 정가 39,000원), 아래에 예전 토큰 충전
-    body = ('<section class="ph"><div class="wrap">%s<h1 class="h1">카피체크 요금</h1><p class="lead">문서 한 건을 통째로 맡길 때는 AI 작성률 자동 개선(문서 1건 19,900원), 여러 문서를 직접 고칠 때는 토큰 충전을 쓰세요. AI 작성률 검사는 언제나 무료입니다.</p></div></section>'
-            + AH.price("cc") +
-            '<section class="sec-s"><div class="wrap"><h2 class="h2 center">여러 문서를 직접 고친다면, 토큰 충전</h2>%s<p class="price-note">모든 가격은 부가세 포함입니다. 결제는 운영사 성균관컨설팅 결제 페이지에서 가입 없이 카드 · 간편결제로 합니다. 결제하면 보통 1분 안에, 적은 이메일로 16자리 토큰 코드가 갑니다.</p>%s</div></section>') % (
-        crumbs_html(trail), pricing_cards(), calc_block())
-    body += P.pricing_detail(ico)
-    body += MK.PRICING_MORE   # 11.23: 요금 쪽만의 구역(사이트마다 다른 글)
-    body += '<section class="sec alt"><div class="wrap-n"><h2 class="h2 center">결제 · 토큰 자주 묻는 질문</h2>%s</div></section>' % faq_html(P.PRICE_FAQ)
-    body += cta_band("먼저 무료로 검사해 보세요", "AI 작성률이 높게 나온 문장만 개선하면 토큰을 아낄 수 있습니다.")
-    page("pricing/", "카피체크 요금 · AI 작성률 자동 개선 19,900원 · 토큰 충전 | 카피체크", "카피체크 요금. AI 작성률 자동 개선은 문서 1건 19,900원(정가 39,000원, 20만 자까지)이고, 여러 문서를 직접 고칠 때는 토큰을 충전해 쓴 만큼만 냅니다. 검사는 무료입니다.",
-         body, ld=[ld_offers(), ld_faq(P.PRICE_FAQ), ld_crumbs(trail)] + AH.ld("cc")[:1], priority="0.9", keywords="카피체크 요금, 카피체크 가격, AI 작성률 자동 개선 가격", extra_head=AH.css_link("cc"))
+    # 2026.12.14 대표 '카피체크 자동 개선인데 왜 토큰이고 상품도 그렇지' · '저긴 고쳐야지': 요금 쪽은 AI 패턴 문장 개선(문서 1건 19,900원) 하나만.
+    #   예전 아래 칸 '여러 문서를 직접 고친다면, 토큰 충전'(pricing_cards · calc_block) · P.pricing_detail · MK.PRICING_MORE · P.PRICE_FAQ 는 이 쪽에서 뺌(함수는 남김).
+    #   토큰 코드가 있는 손님은 AH.price 아래 줄 '토큰 코드가 있다면 토큰 개선 도구에서 그대로 쓰세요'(/humanize/)로. 제목 · 설명은 메인 검색어 없이
+    body = ('<section class="ph"><div class="wrap">%s<h1 class="h1">카피체크 요금</h1><p class="lead">AI 판별은 언제나 무료이고, AI 패턴 문장 개선은 문서 1건 19,900원이에요(20만 자까지). 결제하면 바로 시작해 보통 5분 이내에 올린 것과 같은 형식의 파일로 드려요.</p></div></section>' % crumbs_html(trail)
+            + AH.price("cc") + AH.how("cc"))
+    body += '<section class="sec alt"><div class="wrap-n"><h2 class="h2 center">결제 · 이용 자주 묻는 질문</h2>%s</div></section>' % faq_html(AH.faq_items("cc"))
+    body += cta_band("먼저 무료로 판별해 보세요", "AI 작성률이 높게 나왔을 때만 결제하면 됩니다. 문서 1건, 20만 자까지 같은 값입니다.")
+    page("pricing/", "카피체크 요금 · 문서 1건 19,900원, 판별은 무료 | 카피체크", "카피체크 요금. AI 판별은 무료이고, AI 패턴 문장 개선은 문서 1건 19,900원(정가 39,000원, 20만 자까지)입니다. 결제하면 바로 시작해 같은 형식의 파일과 결과확인서(PDF)를 드립니다.",
+         body, ld=AH.ld("cc")[:1] + [ld_faq(AH.faq_items("cc")), ld_crumbs(trail)], priority="0.9", keywords="카피체크 요금, 카피체크 가격, AI 패턴 문장 개선 가격", extra_head=AH.css_link("cc"))
+
+
+# 2026.12.14 자주 묻는 질문 쪽: 토큰 · 코드 이야기를 뺀 질문만(토큰 코드가 있는 손님 질문은 AH.faq_items 에 하나 남음). 첫 화면 · 문서 개선 질문과 겹치는 것도 뺌
+FAQ_SKIP_W = ("토큰", "16자리", "코드는 언제")
+FAQ_SKIP_Q = ("넣은 글은 저장되나요?", "글의 뜻이나 숫자가 바뀌지는 않나요?", "AI 유사도를 빨리 낮추려면 무엇부터 해야 하나요?")
+
+
+def faq_ok(q, a):
+    return not any(w in q + a for w in FAQ_SKIP_W) and "휴머나이" not in q and q not in FAQ_SKIP_Q
 
 
 def build_faq():
     trail = [("자주 묻는 질문", "faq/")]
-    groups = [("서비스와 사용", P.HOME["faq"] + P.MORE_FAQ), ("결제와 토큰", P.PRICE_FAQ)]
+    groups = [("AI 패턴 문장 개선(문서 1건 19,900원)", AH.faq_items("cc")), ("서비스와 사용", [x for x in P.HOME["faq"] + P.MORE_FAQ + P.PRICE_FAQ if faq_ok(*x)])]
     allq = [x for _, L in groups for x in L]
     gl = "".join('<a href="/%s">%s</a>' % (gpath(g), esc(g["kw"].split(" · ")[0])) for g in P.GUIDES)
-    body = '<section class="ph"><div class="wrap">%s<h1 class="h1">자주 묻는 질문</h1><p class="lead">AI 작성률 · AI 유사도 검사, 휴머나이징, 결제와 토큰에 대해 자주 받는 질문을 모았습니다.</p></div></section>' % crumbs_html(trail)
+    body = '<section class="ph"><div class="wrap">%s<h1 class="h1">자주 묻는 질문</h1><p class="lead">AI 판별, AI 유사도, AI 패턴 문장 개선(문서 1건), 결제에 대해 자주 받는 질문을 모았습니다.</p></div></section>' % crumbs_html(trail)
     body += '<section class="sec-s"><div class="wrap-n">%s<h2 class="faq-h">검색어로 찾는 가이드</h2><div class="links">%s</div></div></section>' % ("".join('<h2 class="faq-h">%s</h2>%s' % (h, faq_html(L)) for h, L in groups), gl)
     body += cta_band()
-    page("faq/", "자주 묻는 질문 · AI 작성률 · AI 유사도 FAQ | 카피체크", "AI 유사도와 AI 작성률의 차이, 무료 검사 범위, 휴머나이징으로 얼마나 내려가는지, 글이 저장되는지, 결제와 토큰은 어떻게 되는지 답해 드립니다.",
+    page("faq/", "자주 묻는 질문 · AI 작성률 · AI 유사도 FAQ | 카피체크", "AI 유사도와 AI 작성률의 차이, 무료 판별 범위, AI 패턴 문장 개선으로 얼마나 내려가는지, 글이 저장되는지, 결제는 어떻게 하는지 답해 드립니다.",
          body, ld=[ld_faq(allq), ld_crumbs(trail)], priority="0.8")
 
 
@@ -621,11 +630,11 @@ def build_guides():
         if g["cat"] not in cats:
             cats.append(g["cat"])
     cards = "".join('<a class="gcard rv" href="/%s"><small>%s · %s</small><h3>%s</h3><p>%s</p><span class="go">읽어 보기 →</span></a>' % (gpath(g), g["cat"], esc(g["kw"]), esc(g["h1"]), esc(g["desc"])) for g in P.GUIDES)
-    body = ('<section class="ph"><div class="wrap">%s<h1 class="h1">카피체크 가이드</h1><p class="lead">AI 유사도의 뜻부터 검사기 결과 읽는 법, 글 종류별 대비, AI 말투 없애기까지 정리했습니다.</p></div></section>'
+    body = ('<section class="ph"><div class="wrap">%s<h1 class="h1">카피체크 가이드</h1><p class="lead">AI 유사도의 뜻부터 검사기 결과 읽는 법, 글 종류별 대비, AI 말투 줄이는 법까지 정리했습니다.</p></div></section>'
             '<section class="sec-s"><div class="wrap"><div class="gcards">%s</div></div></section>') % (crumbs_html(trail0), cards)
     body += MK.GUIDE_HUB   # 11.23 3차: 가이드 모음 쪽만의 읽는 순서 · 쓰는 방식
     body += cta_band()
-    page("guide/", "가이드 · AI 유사도 · AI 작성률 낮추는 법 | 카피체크", "AI 유사도의 뜻, 카피킬러 · GPT킬러 · 턴잇인 결과 읽는 법, 학위논문 · 자기소개서 · 레포트 AI 검사 대비, AI 말투 없애기까지 정리한 카피체크 가이드.",
+    page("guide/", "가이드 · AI 유사도 · AI 판별 결과 읽는 법 | 카피체크", "AI 유사도의 뜻, 검사기 결과 읽는 법, 학위논문 · 자기소개서 · 레포트 AI 판별 준비, AI 말투 줄이는 법까지 정리한 카피체크 가이드.",   # 12.14 메인 검색어 뺌
          body, ld=[ld_crumbs(trail0), {"@type": "CollectionPage", "name": BRAND + " 가이드", "url": SITE + "/guide/", "hasPart": [{"@type": "Article", "headline": g["h1"], "url": SITE + "/" + gpath(g)} for g in P.GUIDES]}], priority="0.8")
     for g in P.GUIDES:
         trail = [("가이드", "guide/"), (g["h1"], gpath(g))]
