@@ -406,7 +406,7 @@ def demo_card():
             '<div class="demo-legend"><span class="a"><i></i>AI 패턴 문장</span><span class="h"><i></i>개선 완료 문장</span><span class="demo-state" aria-live="polite"></span></div>'
             '<div class="demo-doc">%s</div>'
             '<div class="demo-ft"><a class="btn btn-p btn-s demo-go" href="#tool" data-hum-go>%s<span>AI 작성률 낮추기</span></a>'
-            '<a class="btn btn-g btn-s" href="#tool" data-tool>무료 AI 작성률 검사</a><p class="note">%s</p></div></div>') % (
+            '<a class="btn btn-g btn-s" href="#tool" data-tool>무료로 판별하기</a><p class="note">%s</p></div></div>') % (
         ico("file"), esc(first["file"]), tabs, first["before"]["rate"], first["before"]["band"], first["before"]["rate"], ico("arrow"),
         first["doc"], ico("trend_down"), esc(DEMO_MEASURED))
 
@@ -478,7 +478,7 @@ def calc_block():
 
 
 def cta_band(h="제출 전 30초, AI 작성률부터 확인하세요", p="회원가입도 카드 등록도 없이 무료로 검사합니다. AI 패턴 문장이 있을 때만 개선하면 됩니다."):   # 2026.11.26 '휴머나이징' 말을 줄임(예전: 가입도 카드 등록도 없이 무료로 검사합니다. 걸리는 문장이 있을 때만 휴머나이징하면 됩니다.)
-    return ('<section class="sec-s cta-sec"><div class="wrap"><div class="cta rv"><h2>%s</h2><p>%s</p><div class="btns"><a class="btn btn-p btn-l" href="/#tool" data-tool>%s무료로 AI 작성률 검사</a>'
+    return ('<section class="sec-s cta-sec"><div class="wrap"><div class="cta rv"><h2>%s</h2><p>%s</p><div class="btns"><a class="btn btn-p btn-l" href="/#tool" data-tool>%s무료로 판별하기</a>'
             '<a class="btn btn-g btn-l" href="/pricing/">요금 보기</a></div></div></div></section>') % (h, p, ico("search"))
 
 
@@ -615,9 +615,9 @@ def build_faq():
     trail = [("자주 묻는 질문", "faq/")]
     groups = [("AI 패턴 문장 개선(문서 1건 19,900원)", AH.faq_items("cc")), ("서비스와 사용", [x for x in P.HOME["faq"] + P.MORE_FAQ + P.PRICE_FAQ if faq_ok(*x)])]
     allq = [x for _, L in groups for x in L]
-    gl = "".join('<a href="/%s">%s</a>' % (gpath(g), esc(g["kw"].split(" · ")[0])) for g in P.GUIDES)
+    gl = "".join('<a href="/%s">%s</a>' % (gpath(g), esc(g["kw"].split(" · ")[0])) for g in P.GUIDES if gpath(g) not in NOINDEX_1201)   # 12.14 검색에 나가는 가이드만
     body = '<section class="ph"><div class="wrap">%s<h1 class="h1">자주 묻는 질문</h1><p class="lead">AI 판별, AI 유사도, AI 패턴 문장 개선(문서 1건), 결제에 대해 자주 받는 질문을 모았습니다.</p></div></section>' % crumbs_html(trail)
-    body += '<section class="sec-s"><div class="wrap-n">%s<h2 class="faq-h">검색어로 찾는 가이드</h2><div class="links">%s</div></div></section>' % ("".join('<h2 class="faq-h">%s</h2>%s' % (h, faq_html(L)) for h, L in groups), gl)
+    body += '<section class="sec-s"><div class="wrap-n">%s<h2 class="faq-h">함께 보면 좋은 가이드</h2><div class="links">%s</div></div></section>' % ("".join('<h2 class="faq-h">%s</h2>%s' % (h, faq_html(L)) for h, L in groups), gl)
     body += cta_band()
     page("faq/", "자주 묻는 질문 · AI 작성률 · AI 유사도 FAQ | 카피체크", "AI 유사도와 AI 작성률의 차이, 무료 판별 범위, AI 패턴 문장 개선으로 얼마나 내려가는지, 글이 저장되는지, 결제는 어떻게 하는지 답해 드립니다.",
          body, ld=[ld_faq(allq), ld_crumbs(trail)], priority="0.8")
@@ -629,24 +629,26 @@ def build_guides():
     for g in P.GUIDES:
         if g["cat"] not in cats:
             cats.append(g["cat"])
-    cards = "".join('<a class="gcard rv" href="/%s"><small>%s · %s</small><h3>%s</h3><p>%s</p><span class="go">읽어 보기 →</span></a>' % (gpath(g), g["cat"], esc(g["kw"]), esc(g["h1"]), esc(g["desc"])) for g in P.GUIDES)
+    gv = [g for g in P.GUIDES if gpath(g) not in NOINDEX_1201]   # 12.14 모음에는 검색에 나가는 가이드만(메인 검색어가 제목인 쪽은 빼고, 쪽은 그대로)
+    cards = "".join('<a class="gcard rv" href="/%s"><small>%s · %s</small><h3>%s</h3><p>%s</p><span class="go">읽어 보기 →</span></a>' % (gpath(g), g["cat"], esc(g["kw"]), esc(g["h1"]), esc(g["desc"])) for g in gv)
     body = ('<section class="ph"><div class="wrap">%s<h1 class="h1">카피체크 가이드</h1><p class="lead">AI 유사도의 뜻부터 검사기 결과 읽는 법, 글 종류별 대비, AI 말투 줄이는 법까지 정리했습니다.</p></div></section>'
             '<section class="sec-s"><div class="wrap"><div class="gcards">%s</div></div></section>') % (crumbs_html(trail0), cards)
     body += MK.GUIDE_HUB   # 11.23 3차: 가이드 모음 쪽만의 읽는 순서 · 쓰는 방식
     body += cta_band()
     page("guide/", "가이드 · AI 유사도 · AI 판별 결과 읽는 법 | 카피체크", "AI 유사도의 뜻, 검사기 결과 읽는 법, 학위논문 · 자기소개서 · 레포트 AI 판별 준비, AI 말투 줄이는 법까지 정리한 카피체크 가이드.",   # 12.14 메인 검색어 뺌
-         body, ld=[ld_crumbs(trail0), {"@type": "CollectionPage", "name": BRAND + " 가이드", "url": SITE + "/guide/", "hasPart": [{"@type": "Article", "headline": g["h1"], "url": SITE + "/" + gpath(g)} for g in P.GUIDES]}], priority="0.8")
+         body, ld=[ld_crumbs(trail0), {"@type": "CollectionPage", "name": BRAND + " 가이드", "url": SITE + "/guide/", "hasPart": [{"@type": "Article", "headline": g["h1"], "url": SITE + "/" + gpath(g)} for g in gv]}], priority="0.8")
     for g in P.GUIDES:
         trail = [("가이드", "guide/"), (g["h1"], gpath(g))]
         toc = re.findall(r'<h2 id="([^"]+)">([^<]+)</h2>', g["body"])
         toc_html = ('<nav class="toc" aria-label="목차"><b>목차</b><ol>%s</ol></nav>' % "".join('<li><a href="#%s">%s</a></li>' % (i, t) for i, t in toc)) if toc else ""
-        idx = P.GUIDES.index(g)
-        others = [P.GUIDES[(idx + k) % len(P.GUIDES)] for k in (1, 2, 3)]
+        pool = [x for x in P.GUIDES if gpath(x) not in NOINDEX_1201] if gpath(g) not in NOINDEX_1201 else P.GUIDES   # 12.14
+        idx = pool.index(g)
+        others = [pool[(idx + k) % len(pool)] for k in (1, 2, 3) if pool[(idx + k) % len(pool)] is not g]
         rel = "".join('<a class="gcard" href="/%s"><small>%s</small><h3>%s</h3><p>%s</p></a>' % (gpath(o), o["cat"], esc(o["h1"]), esc(o["desc"])) for o in others)
         faq = ('<h2 id="faq">자주 묻는 질문</h2>' + faq_html(g["faq"])) if g.get("faq") else ""
         body = ('<article><section class="ph"><div class="wrap-n">%s<p class="kick">%s</p><h1 class="h1">%s</h1><p class="meta"><span>%s 편집팀</span><span>%s</span><span>읽는 데 %d분</span></p></div></section>'
                 '<section class="sec-s"><div class="wrap-n"><div class="answer">%s</div>%s<div class="prose">%s%s</div>'
-                '<div class="gcta"><h2>내 글의 AI 작성률, 지금 바로 확인하세요</h2><p>가입 없이 무료 · 문장마다 AI 검출 여부를 보여 드립니다.</p><a class="btn btn-p btn-l" href="/#tool">%s무료로 AI 작성률 검사</a></div>'
+                '<div class="gcta"><h2>내 글의 AI 작성률, 지금 바로 확인하세요</h2><p>가입 없이 무료 · 문장마다 AI 검출 여부를 보여 드립니다.</p><a class="btn btn-p btn-l" href="/#tool">%s무료로 판별하기</a></div>'
                 '</div></section></article><section class="sec-s alt"><div class="wrap"><h2 class="h2">함께 읽으면 좋은 글</h2><div class="gcards">%s</div></div></section>') % (
             crumbs_html(trail), esc(g["cat"] + " · " + g["kw"]), esc(g["h1"]), BRAND, g["date"].replace("-", "."), max(2, len(re.sub(r"<[^>]+>", "", g["body"])) // 650), g["answer"], toc_html, g["body"], faq, ico("search"), rel)
         art = {"@type": "Article", "headline": g["h1"], "description": g["desc"], "inLanguage": "ko-KR", "datePublished": g["date"], "dateModified": g.get("mod", g["date"]), "keywords": g["kw"].replace(" · ", ", "),
@@ -699,7 +701,7 @@ def build_tech():
     rows = "".join('<tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>' % (esc(a), esc(b), esc(c)) for a, b, c in T["patterns"])
     cases = "".join('<tr><th scope="row">%s</th><td>%d%%</td><td>%d%%</td><td class="dn">%d%%p 감소</td></tr>' % (esc(S["label"]), S["before"]["rate"], S["after"]["rate"], S["before"]["rate"] - S["after"]["rate"]) for S in SAMPLES)
     body = ('<section class="ph tk-ph"><div class="wrap">%s<p class="kick">%s</p><h1 class="h1">%s</h1><p class="lead">%s</p>'
-            '<p class="tk-cta"><a class="btn btn-p" href="/#tool" data-tool>%s무료로 AI 작성률 검사</a><a class="btn btn-g" href="/#example">휴머나이징 전후 보기</a></p></div></section>') % (
+            '<p class="tk-cta"><a class="btn btn-p" href="/#tool" data-tool>%s무료로 판별하기</a><a class="btn btn-g" href="/#example">휴머나이징 전후 보기</a></p></div></section>') % (
         crumbs_html(trail), esc(T["kick"]), T["h1"], esc(T["lead"]), ico("search"))
     body += ('<section class="sec-s"><div class="wrap"><h2 class="h2 center">한눈에 보는 4단계</h2><ol class="tk-flow">%s</ol></div></section>') % steps
     body += ('<section class="sec alt"><div class="wrap-n"><h2 class="h2 center">무엇을 지우나요: AI 문장 패턴 다섯 가지</h2><div class="tbl-w"><table class="tbl"><thead><tr><th scope="col">패턴</th><th scope="col">예</th><th scope="col" class="me">처리 방식</th></tr></thead><tbody>%s</tbody></table></div></div></section>') % rows
@@ -723,7 +725,7 @@ def build_static():
         body = '<section class="ph"><div class="wrap-n">%s<h1 class="h1">%s</h1>%s</div></section><section class="sec-s"><div class="wrap-n prose">%s</div></section>' % (
             crumbs_html(trail), S["h1"], ('<p class="lead">%s</p>' % S["lead"]) if S.get("lead") else "", S["body"])
         page(S["path"], S["title"], S["desc"], body, ld=[ld_crumbs(trail)], priority=S.get("prio", "0.4"))
-    body = '<section class="ph"><div class="wrap-n"><h1 class="h1">페이지를 찾을 수 없습니다</h1><p class="lead">주소가 바뀌었거나 없는 페이지입니다.</p><p><a class="btn btn-p" href="/">홈으로</a> <a class="btn btn-g" href="/#tool" data-tool>무료 AI 작성률 검사</a></p></div></section>'
+    body = '<section class="ph"><div class="wrap-n"><h1 class="h1">페이지를 찾을 수 없습니다</h1><p class="lead">주소가 바뀌었거나 없는 페이지입니다.</p><p><a class="btn btn-p" href="/">홈으로</a> <a class="btn btn-g" href="/#tool" data-tool>무료로 판별하기</a></p></div></section>'
     page("404.html", "페이지를 찾을 수 없습니다 | " + BRAND, "요청한 페이지를 찾을 수 없습니다.", body, noindex=True)
 
 
@@ -743,7 +745,7 @@ def build_board():
         rel = "".join('<a class="gcard" href="/%s"><small>%s</small><h3>%s</h3><p>%s</p></a>' % (o["path"], esc(o["cat"]), esc(o["h1"]), esc(o["desc"])) for o in others)
         body = ('<article><section class="ph"><div class="wrap-n">%s<p class="kick">%s</p><h1 class="h1">%s</h1><p class="meta"><span>%s 편집팀</span><span>%s</span><span>읽는 데 %d분</span></p></div></section>'
                 '<section class="sec-s"><div class="wrap-n">%s<div class="prose">%s</div>'
-                '<div class="gcta"><h2>내 글은 어떻게 읽힐까요? 제출 전에 확인하세요</h2><p>가입 없이 무료 · 걸린 문장을 바로 보여 드리고, 그 문장만 사람 문장으로 바꿉니다.</p><a class="btn btn-p btn-l" href="/#tool">%s무료로 AI 작성률 검사</a></div>'
+                '<div class="gcta"><h2>내 글은 어떻게 읽힐까요? 제출 전에 확인하세요</h2><p>가입 없이 무료 · 걸린 문장을 바로 보여 드리고, 그 문장만 사람 문장으로 바꿉니다.</p><a class="btn btn-p btn-l" href="/#tool">%s무료로 판별하기</a></div>'
                 '</div></section></article><section class="sec-s alt"><div class="wrap"><h2 class="h2">커뮤니티의 다른 글</h2><div class="gcards">%s</div></div></section>') % (
             crumbs_html(trail), esc(p["cat"]), esc(p["h1"]), BRAND, p["date"].replace("-", "."), max(2, len(re.sub(r"<[^>]+>", "", p["body"])) // 650),
             ('<div class="answer">%s</div>' % esc(p["lede"])) if p["lede"] else "", p["body"], ico("search"), rel)

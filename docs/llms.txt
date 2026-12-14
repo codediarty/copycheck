@@ -31,12 +31,12 @@
 - [이용약관](https://copycheck.skkc.co.kr/terms/): 카피체크(CopyCheck) 서비스 이용약관(토큰 · 환불 · 책임의 제한).
 - [개인정보처리방침](https://copycheck.skkc.co.kr/privacy/): 카피체크(CopyCheck) 개인정보처리방침. 넣은 글과 파일은 저장하지 않습니다.
 - [커뮤니티 · AI 검사 사례와 대비법](https://copycheck.skkc.co.kr/board/): 자기소개서 AI 판정, 대학 레포트 AI 적발, 학위논문 AI 유사도 반려, AI 워터마크까지. AI 검사에 걸린 사례와 대비법을 정리한 카피체크 커뮤니티입니다.
-- [자기소개서 AI 검사에서 걸리면 무슨 일이 생길까: 채용 서류 AI 판정 사례](https://copycheck.skkc.co.kr/board/cover-ai-screening.html): 자소서 AI 탐지에 걸리는 문장의 공통점과 채용 AI 스크리닝에서 벌어지는 일, 그리고 제출 전 대비 방법을 정리했습니다.
-- [대학 레포트 AI 적발, 0점 처리까지: 과제 AI 탐지에 걸리는 전형적 패턴](https://copycheck.skkc.co.kr/board/report-ai-detection.html): 레포트 AI 검사에서 적발되는 과제의 전형적 패턴과 0점·징계로 이어지는 절차, 제출 전 점검 방법을 정리했습니다.
+- [자기소개서 AI 판별에서 걸리면 무슨 일이 생길까: 채용 서류 AI 판정 사례](https://copycheck.skkc.co.kr/board/cover-ai-screening.html): 자소서 AI 판별에 걸리는 문장의 공통점과 채용 AI 스크리닝에서 벌어지는 일, 그리고 제출 전 대비 방법을 정리했습니다.
+- [대학 레포트 AI 적발, 0점 처리까지: 과제 AI 판별에 걸리는 전형적 패턴](https://copycheck.skkc.co.kr/board/report-ai-detection.html): 레포트 AI 판별에서 적발되는 과제의 전형적 패턴과 0점·징계로 이어지는 절차, 제출 전 점검 방법을 정리했습니다.
 - [논문 AI 유사도 때문에 최종 REJECT: 학위논문·학술지 투고가 멈추는 지점](https://copycheck.skkc.co.kr/board/thesis-ai-reject.html): 학위논문 심사와 학술지 투고에서 AI 유사도 수치 때문에 반려되는 사례, 위험 구간과 투고 전 점검 방법을 정리했습니다.
 - [AI 워터마크에 필터링됐다? 눈에 안 보이는 표시가 잡히는 원리](https://copycheck.skkc.co.kr/board/ai-watermark-filtering.html): 주요 생성형 AI가 심기 시작한 통계적 워터마크의 원리와 AI 기본법·EU AI 법의 표시 의무, 필터링에 대비하는 방법을 정리했습니다.
-- [AI 유사도 낮추는 방법: 점수가 내려가는 문장은 따로 있다](https://copycheck.skkc.co.kr/board/lower-ai-similarity.html): AI 유사도 낮추기의 원리를 탐지 이론으로 설명합니다. 동의어 치환이 통하지 않는 이유와 실제로 점수가 내려가는 문장 만드는 법.
-- [GPT킬러 점수 낮추기? 어떤 AI 탐지기든 통하는 방법은 하나다](https://copycheck.skkc.co.kr/board/gptkiller-score.html): GPT킬러 낮추는 방법을 찾는 분들께, 특정 탐지기 공략이 불가능한 이유와 모든 AI 탐지기에서 점수가 내려가는 글의 조건.
-- [AI 탐지 우회 툴을 찾기 전에: 우회가 아니라 "내 문장"이 답인 이유](https://copycheck.skkc.co.kr/board/ai-detection-bypass-truth.html): AI 탐지 우회·AI 표절 낮추기를 검색해 우회 툴에 도달한 분들께. 트릭이 위험한 이유와 지속 가능한 대안을 정리했습니다.
-- [AI 휴머나이징(인간화 작업)이란: 의미는 그대로, 문체만 사람으로](https://copycheck.skkc.co.kr/board/ai-humanizing.html): AI 휴머나이징·AI 인간화 작업·AI 문장 개선의 정의와 카피체크의 4단계 작업 방식, 견적 기준을 정리했습니다.
+- [AI 유사도 줄이는 순서: 점수가 내려가는 문장은 따로 있다](https://copycheck.skkc.co.kr/board/lower-ai-similarity.html): AI 유사도가 내려가는 원리를 판별 이론으로 설명합니다. 동의어 치환이 통하지 않는 이유와 실제로 점수가 내려가는 문장 만드는 법.
+- [AI 판정 점수, 어떤 판별기든 통하는 방법은 하나다](https://copycheck.skkc.co.kr/board/gptkiller-score.html): 특정 판별기 공략이 불가능한 이유와 모든 판별기에서 점수가 내려가는 글의 조건을 정리했습니다.
+- [AI 판별 피하는 툴을 찾기 전에: 우회가 아니라 '내 문장'이 답인 이유](https://copycheck.skkc.co.kr/board/ai-detection-bypass-truth.html): 우회 툴을 찾고 있는 분들께. 트릭이 위험한 이유와 오래 가는 대안을 정리했습니다.
+- [AI 패턴 문장 개선이란: 의미는 그대로, 문체만 사람으로](https://copycheck.skkc.co.kr/board/ai-humanizing.html): AI 패턴 문장 개선(인간화 작업)의 정의와 카피체크의 4단계 작업 방식, 견적 기준을 정리했습니다.
 - [레포트 표지 만들기 · A4 표지 바로 인쇄 · PDF 저장](https://copycheck.skkc.co.kr/report-cover/): 레포트 표지 만들기: 과제 제목, 과목, 담당 교수, 학과 · 학번 · 이름, 제출일을 넣으면 A4 레포트 표지가 바로 완성돼요. 디자인 3가지, 인쇄 · PDF 저장, 한글 · 워드에 붙여 넣기까지 무료입니다.
