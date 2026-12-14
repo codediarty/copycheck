@@ -594,11 +594,11 @@ def build_pricing():
     # 2026.12.14 대표 '카피체크 자동 개선인데 왜 토큰이고 상품도 그렇지' · '저긴 고쳐야지': 요금 쪽은 AI 패턴 문장 개선(문서 1건 19,900원) 하나만.
     #   예전 아래 칸 '여러 문서를 직접 고친다면, 토큰 충전'(pricing_cards · calc_block) · P.pricing_detail · MK.PRICING_MORE · P.PRICE_FAQ 는 이 쪽에서 뺌(함수는 남김).
     #   토큰 코드가 있는 손님은 AH.price 아래 줄 '토큰 코드가 있다면 토큰 개선 도구에서 그대로 쓰세요'(/humanize/)로. 제목 · 설명은 메인 검색어 없이
-    body = ('<section class="ph"><div class="wrap">%s<h1 class="h1">카피체크 요금</h1><p class="lead">AI 판별은 언제나 무료이고, AI 패턴 문장 개선은 문서 1건 19,900원이에요(20만 자까지). 결제하면 바로 시작해 보통 5분 이내에 올린 것과 같은 형식의 파일로 드려요.</p></div></section>' % crumbs_html(trail)
+    body = ('<section class="ph"><div class="wrap">%s<h1 class="h1">카피체크 요금</h1><p class="lead">AI 판별은 언제나 무료이고, AI 패턴 문장 개선은 문서 1건 39,000원이에요(20만 자까지). 결제하면 바로 시작해 보통 5분 이내에 올린 것과 같은 형식의 파일로 드려요.</p></div></section>' % crumbs_html(trail)
             + AH.price("cc") + AH.how("cc"))
     body += '<section class="sec alt"><div class="wrap-n"><h2 class="h2 center">결제 · 이용 자주 묻는 질문</h2>%s</div></section>' % faq_html(AH.faq_items("cc"))
     body += cta_band("먼저 무료로 판별해 보세요", "AI 작성률이 높게 나왔을 때만 결제하면 됩니다. 문서 1건, 20만 자까지 같은 값입니다.")
-    page("pricing/", "카피체크 요금 · 문서 1건 19,900원, 판별은 무료 | 카피체크", "카피체크 요금. AI 판별은 무료이고, AI 패턴 문장 개선은 문서 1건 19,900원(정가 39,000원, 20만 자까지)입니다. 결제하면 바로 시작해 같은 형식의 파일과 결과확인서(PDF)를 드립니다.",
+    page("pricing/", "카피체크 요금 · 문서 1건 39,000원, 판별은 무료 | 카피체크", "카피체크 요금. AI 판별은 무료이고, AI 패턴 문장 개선은 문서 1건 39,000원(정가 300,000원, 20만 자까지)입니다. 결제하면 바로 시작해 같은 형식의 파일과 결과확인서(PDF)를 드립니다.",
          body, ld=AH.ld("cc")[:1] + [ld_faq(AH.faq_items("cc")), ld_crumbs(trail)], priority="0.9", keywords="카피체크 요금, 카피체크 가격, AI 패턴 문장 개선 가격", extra_head=AH.css_link("cc"))
 
 
@@ -613,7 +613,7 @@ def faq_ok(q, a):
 
 def build_faq():
     trail = [("자주 묻는 질문", "faq/")]
-    groups = [("AI 패턴 문장 개선(문서 1건 19,900원)", AH.faq_items("cc")), ("서비스와 사용", [x for x in P.HOME["faq"] + P.MORE_FAQ + P.PRICE_FAQ if faq_ok(*x)])]
+    groups = [("AI 패턴 문장 개선(문서 1건 39,000원)", AH.faq_items("cc")), ("서비스와 사용", [x for x in P.HOME["faq"] + P.MORE_FAQ + P.PRICE_FAQ if faq_ok(*x)])]
     allq = [x for _, L in groups for x in L]
     gl = "".join('<a href="/%s">%s</a>' % (gpath(g), esc(g["kw"].split(" · ")[0])) for g in P.GUIDES if gpath(g) not in NOINDEX_1201)   # 12.14 검색에 나가는 가이드만
     body = '<section class="ph"><div class="wrap">%s<h1 class="h1">자주 묻는 질문</h1><p class="lead">AI 판별, AI 유사도, AI 패턴 문장 개선(문서 1건), 결제에 대해 자주 받는 질문을 모았습니다.</p></div></section>' % crumbs_html(trail)
