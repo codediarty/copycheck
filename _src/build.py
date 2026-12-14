@@ -129,12 +129,12 @@ def header(path):
     nav = "".join(parts)
     mnav = "".join('<a href="/%s">%s</a>' % (p, t) for p, t in NAV if p != "@menu")
     mnav += '<details class="m-dd"><summary>활용 분야%s</summary><div class="m-dd-in">%s</div></details>' % (ico("chev", "ico dd-i"), menu_links(path, True))
-    top = ('<div class="topbar"><div class="wrap"><span class="dot" aria-hidden="true"></span><span><b>AI 작성률 무료 검사</b> · 회원가입 없이 20만 자<span class="hide-s"> · 한글 · Word · PDF 그대로</span></span>'
+    top = ('<div class="topbar"><div class="wrap"><span class="dot" aria-hidden="true"></span><span><b>AI 판별 무료</b> · 회원가입 없이 20만 자<span class="hide-s"> · 한글 · Word · PDF 그대로</span></span>'
            '<a href="/#tool" data-tool>지금 검사하기 →</a></div></div>')
     return (top + '<header class="hd" id="hd"><div class="wrap hd-in">%s<nav class="nav" aria-label="주요 메뉴">%s</nav>'
-            '<div class="hd-r"><a class="btn btn-g btn-s hd-tk" href="/#price">AI 패턴 문장 개선</a><a class="btn btn-p btn-s" href="/#tool" data-tool>%s<span class="hl">무료 AI 작성률 검사</span><span class="hs">무료 검사</span></a>'
+            '<div class="hd-r"><a class="btn btn-g btn-s hd-tk" href="/#price">AI 패턴 문장 개선</a><a class="btn btn-p btn-s" href="/#tool" data-tool>%s<span class="hl">무료 AI 판별</span><span class="hs">무료 검사</span></a>'
             '<button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav">%s</button></div></div></header>'
-            '<nav class="mnav" id="mnav" aria-label="모바일 메뉴">%s<a href="/#tool" data-tool>무료 AI 작성률 검사</a><a href="/#example">실제 측정 결과</a><a href="/technology/">AI 작성률 감소 기술</a><a href="/about/">서비스 소개</a></nav>') % (LOGO, nav, ico("search"), ico("menu"), mnav)
+            '<nav class="mnav" id="mnav" aria-label="모바일 메뉴">%s<a href="/#tool" data-tool>무료 AI 판별</a><a href="/#example">실제 측정 결과</a><a href="/technology/">AI 작성률 감소 기술</a><a href="/about/">서비스 소개</a></nav>') % (LOGO, nav, ico("search"), ico("menu"), mnav)
 
 
 def guide_by(slug):
@@ -167,13 +167,13 @@ FT_KW_1213 = "예전 바닥 검색어 칸: AI 작성률 낮추기 · AI 유사�
 def footer(home=False):
     gl = [("/guide/", "가이드 전체")] + [("/" + gpath(guide_by(x)), guide_by(x)["kw"].split(" · ")[0]) for x in ["ai-similarity-meaning", "thesis-ai-check", "resume-ai-check", "chatgpt-detect-avoid", "ai-check-free-guide"]]
     cols = [
-        ("서비스", [("/#tool", "무료 AI 작성률 검사"), ("/ai-similarity-check/", "AI 유사도 확인"), ("/ai-similarity-lower/", "AI 유사도 줄이는 순서"), ("/pricing/", "이용 요금"), ("/faq/", "자주 묻는 질문"), ("/" + TK.PATH, "레포트 표지 만들기")]),   # 2026.12.12 도구 쪽 더함
+        ("서비스", [("/#tool", "무료 AI 판별"), ("/ai-similarity-check/", "AI 유사도 확인"), ("/ai-similarity-lower/", "AI 유사도 줄이는 순서"), ("/pricing/", "이용 요금"), ("/faq/", "자주 묻는 질문"), ("/" + TK.PATH, "레포트 표지 만들기")]),   # 2026.12.12 도구 쪽 더함
         ("가이드", gl),
         ("회사 · 정책", [("/about/", "서비스 소개"), ("/technology/", "AI 작성률 감소 기술"), ("/board/", "커뮤니티"), ("/terms/", "이용약관"), ("/privacy/", "개인정보처리방침"), ("mailto:" + BIZ["mail"], "문의 " + BIZ["mail"])]),
     ]
     c = "".join('<div><h4>%s</h4><ul>%s</ul></div>' % (h, "".join('<li><a href="%s">%s</a></li>' % (u, t) for u, t in L)) for h, L in cols)
     kw = "".join('<a href="%s"><span>%s</span></a>' % (u, t) for u, t in FT_KW + (FT_KW_HOME if home else FT_KW_SUB))
-    return ('<footer class="ft"><div class="wrap"><div class="ft-top"><div>%s<p>카피체크 | AI 작성률 검사부터 문장 개선까지.<br>AI 패턴 문장을 찾고, 원문의 의미는 그대로 자연스럽게 바꾸고, 같은 기준으로 다시 잽니다.</p><div class="ft-kw">%s</div></div>%s</div>'
+    return ('<footer class="ft"><div class="wrap"><div class="ft-top"><div>%s<p>카피체크 | AI 판별부터 AI 패턴 문장 개선까지.<br>AI 패턴 문장을 찾고, 원문의 의미는 그대로 자연스럽게 바꾸고, 같은 기준으로 다시 잽니다.</p><div class="ft-kw">%s</div></div>%s</div>'
             '<div class="ft-biz"><b>운영</b> %s · 대표 %s · 사업자등록번호 %s · 통신판매업 신고 %s<br>%s · %s<br>성균관대학교 RISE 사업단 지원 · 한국AI윤리위원회 인증<br>'
             '다른 AI 탐지 서비스의 이름은 각 권리자의 상표이며, 카피체크는 해당 서비스와 제휴 관계가 없습니다. AI 작성률과 판정은 카피체크 판정 기준으로 계산한 추정값입니다.<br>© 2026 카피체크(CopyCheck). All rights reserved.</div></div></footer>'
             '<div class="mcta" id="mcta"><a class="btn btn-p" href="/#tool" data-tool>%s무료 검사</a><a class="btn btn-g" href="/pricing/">요금 보기</a></div>') % (

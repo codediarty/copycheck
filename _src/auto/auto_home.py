@@ -116,10 +116,10 @@ def asset_ver():
 # ---------------- 사이트마다 다른 글 ----------------
 COPY = {
     "hm": {
-        "title": "AI 말투 다듬기 · 사람 문체로 바꾸기 | Humani(휴머나이)",   # 12.14 메인과 겹치지 않게(예전: AI 말투 없애기 · AI 문체 변환 | Humani(휴머나이))
+        "title": "AI 말투 다듬기 · 논문 · 레포트 말투 손질 | Humani(휴머나이)",   # 12.14 메인과 겹치지 않게(예전: AI 말투 없애기 · AI 문체 변환 | Humani(휴머나이))
         "desc": "AI 말투 다듬기, Humani(휴머나이)에서 무료로 먼저 확인하세요. 문서를 올리면 AI 작성률과 AI 말투가 남은 문장을 바로 보여 주고, 결제하면 문서 전체의 AI 말투를 사람 문체로 다듬어 같은 형식의 파일로 드립니다. 문서 1건 19,900원.",
         "eyebrow": "AI 말투 · 문체 다듬기",
-        "h1": "AI 작성률은 낮추고,<br>원문의 의미는 그대로.",
+        "h1": "AI 말투는 다듬고,<br>원문의 의미는 그대로.",   # 12.14 메인 검색어(AI 작성률 낮추기) 가까운 말 뺌
         "lead": "문서를 올리면 AI 작성률과 AI 말투가 남은 문장을 무료로 보여 드려요. 결제하면 문서 전체의 AI 말투를 사람 문장으로 다듬어, 올린 것과 같은 형식의 파일로 드립니다.",
         "niche_kick": "AI 말투",
         "niche_h": "AI 말투는<br><em>이런 곳에서 드러나요</em>",
@@ -130,13 +130,13 @@ COPY = {
             ("두루뭉술한 상투어", "'중요한 역할을 합니다', '다양한 측면에서' 같은 말이 문장마다 붙어요.", "무엇이, 얼마나, 왜 중요한지 구체적인 말로 바꿉니다."),
             ("번역투 문체", "'~에 있어서', '~를 통해', '~하는 것이 가능하다'가 자주 보여요.", "'~에서', '~로', '~할 수 있다'처럼 우리말 어순으로 고칩니다."),
         ],
-        "niche_links": [("ai-tone/", "AI 말투 특징과 없애는 법"), ("ai-style/", "AI 문체 특징과 문체 바꾸는 순서"), ("ai-converter/", "문체 변환기 쓰기 전에 볼 것")],
+        "niche_links": [("ai-tone/", "AI 말투 특징과 다듬는 순서"), ("ai-style/", "AI 문체 특징과 다듬는 순서"), ("ai-converter/", "문체 변환기 쓰기 전에 볼 것")],
     },
     "ah": {
         "title": "AI 글 수정 · AI가 쓴 글 다듬기 | AIHuman(에이아이휴먼 · AI휴먼)",   # 12.14 메인과 겹치지 않게(예전: AI 글 자연스럽게 바꾸기 · AI 글 수정 | AIHuman 휴머나이저(에이아이휴먼 · AI휴먼), 11.26 대표 이름 '에이아이휴먼'으로도 찾히게)
         "desc": "AI가 쓴 한국어 글을 다듬는 AI 글 수정 서비스 AIHuman(에이아이휴먼 · AI휴먼). 문서를 올리면 AI 작성률을 무료로 검사하고, 결제하면 문서 전체를 사람이 쓴 글처럼 다듬어 같은 형식의 파일로 드립니다. 문서 1건 19,900원.",
         "eyebrow": "AI가 쓴 글 · AI 글 수정",
-        "h1": "<span class=\"au-kw\">AI가 쓴 글, 자연스럽게</span>원문의 의미는 유지하고,<br><em>AI 작성률은 낮추고</em>.",
+        "h1": "<span class=\"au-kw\">AI가 쓴 글 수정</span>원문의 의미는 유지하고,<br><em>어색한 문장만 고치고</em>.",   # 12.14
         "lead": "AIHuman(AI휴먼)은 AI가 쓴 한국어 글을 사람이 쓴 글처럼 자연스럽게 다듬어요. 문서를 올리면 AI 작성률을 무료로 검사하고, 결제하면 문서 전체를 다듬어 같은 형식의 파일로 드립니다.",
         "niche_kick": "AI 글 자연스럽게",
         "niche_h": "AI 글이 어색한 까닭,<br><em>네 가지만 고쳐도 달라져요</em>",
@@ -153,7 +153,7 @@ COPY = {
         "title": "AI 판별기 무료 검사 · AI 패턴 문장 개선 | 카피체크",   # 12.14 메인과 겹치지 않게(예전: AI 판별기 · AI 판독기 무료 검사, AI 작성률 낮추기 | 카피체크)
         "desc": "카피체크(CopyCheck)는 회원가입 없이 쓰는 무료 AI 판별기입니다. 문서를 올리면 문장마다 AI 패턴을 찾아 AI 작성률을 보여 주고, 결제하면 문서 전체의 AI 패턴 문장을 고쳐 같은 형식의 파일로 드립니다. 문서 1건 19,900원.",
         "eyebrow": "무료 AI 판별기 · AI 패턴 문장 개선",
-        "h1": "<span class=\"au-kw\">AI 판별부터 AI 패턴 문장 개선까지</span>원문의 의미는 그대로,<br><em>AI 작성률은 대폭 낮추세요</em>.",
+        "h1": "<span class=\"au-kw\">AI 판별부터 AI 패턴 문장 개선까지</span>원문의 의미는 그대로,<br><em>AI 패턴 문장만 고치세요</em>.",   # 12.14
         "lead": "카피체크는 문장마다 AI 패턴을 찾아 AI 작성률을 무료로 판별해요. 높게 나오면 결제 한 번으로 문서 전체의 AI 패턴 문장을 고쳐, 같은 형식의 파일로 드립니다.",
         "niche_kick": "AI 판별기",
         "niche_h": "AI 판별기는<br><em>무엇을 보고 판단할까요</em>",
@@ -164,14 +164,14 @@ COPY = {
             ("같은 짜임의 반복", "같은 구조의 문장, 같은 어미가 이어지면 AI 패턴으로 잡혀요.", "문장 길이와 끝맺음을 섞으면 패턴이 흐려집니다."),
             ("판별기마다 기준이 달라요", "같은 글도 판별기마다 수치가 다르게 나올 수 있어요.", "제출처에서 쓰는 검사기 기준을 먼저 확인하는 것이 좋아요."),
         ],
-        "niche_links": [("ai-reader/", "AI 판독기 · AI 판별기 원리와 정확도"), ("ai-check-free-guide/", "무료 AI 판별 사이트 고르는 기준"), ("resume-ai-check/", "자소서 AI 판별기 · 자기소개서 AI 검사")],
+        "niche_links": [("ai-reader/", "AI 판별기 원리와 정확도"), ("ai-check-free-guide/", "무료 AI 판별 사이트 고르는 기준"), ("resume-ai-check/", "자소서 AI 판별기 · 자기소개서 AI 검사")],
     },
     # 2026.12.07 한국휴머나이징: 형제 · AIMarker · 카피휴먼과 겹치지 않는 주제 'AI 윤문 · AI 문장 교정 · 문서 교정 · 한글 파일'(대표 17:26 '지금까지 색인 없었던 키워드')
     "hg": {
         "title": "AI 윤문 · AI 문장 교정, 한글 파일 그대로 | 한국휴머나이징",
         "desc": "AI가 쓴 한국어 문서를 우리말답게 윤문해 AI 작성률을 낮추는 한국휴머나이징. 한글(HWP) · 워드 · PDF 파일을 올리면 AI 작성률과 고칠 문장을 무료로 보여 주고, 결제하면 문서 전체를 윤문해 같은 형식의 파일로 드립니다. 문서 1건 19,000원.",
         "eyebrow": "한국어 AI 윤문 · 한글 파일 그대로",
-        "h1": "<span class=\"au-kw\">AI 윤문 · AI 문장 교정</span>AI가 쓴 문서를 우리말답게,<br><em>AI 작성률은 낮게</em>.",
+        "h1": "<span class=\"au-kw\">AI 윤문 · AI 문장 교정</span>AI가 쓴 문서를 우리말답게,<br><em>문장은 매끄럽게</em>.",   # 12.14
         "lead": "한국휴머나이징은 AI가 쓴 한국어 문서의 번역투, 명사 나열, 늘어진 문장을 우리말답게 고쳐요. 문서를 올리면 AI 작성률과 고칠 문장을 무료로 보여 드리고, 결제하면 문서 전체를 윤문해 올린 것과 같은 형식의 파일로 드립니다.",
         "niche_kick": "AI 윤문",
         "niche_h": "AI가 쓴 문서,<br><em>여기를 고치면 우리말다워져요</em>",
@@ -363,7 +363,7 @@ def art(k, crumbs, h1, lead, sections, faq_list, cta_h="내 문서로 바로 확
     body = "".join('<section id="s%d"><h2>%s</h2>%s</section>' % (i + 1, esc(h), x) for i, (h, x) in enumerate(sections))
     qa = "".join('<details class="au-qa"><summary>%s<span>%s</span><i aria-hidden="true"></i></summary><p>%s</p></details>' % (ic("q"), esc(q), a) for q, a in faq_list)
     return _na(k, ('<section class="au-ph"><div class="au-wrap au-wrap--n">%s<h1 class="au-h1 au-h1--s">%s</h1><p class="au-lead">%s</p>'
-            '<div class="au-ph__cta"><a class="au-btn au-btn--p" href="/#tool">%s무료로 AI 작성률 검사</a><span class="au-ph__price">자동 개선 문서 1건 %s</span></div></div></section>'
+            '<div class="au-ph__cta"><a class="au-btn au-btn--p" href="/#tool">%s무료로 검사하기</a><span class="au-ph__price">자동 개선 문서 1건 %s</span></div></div></section>'
             '<div class="au-wrap au-wrap--n au-art"><nav class="au-toc" aria-label="이 글의 차례"><b>이 글의 차례</b><ol>%s</ol></nav>%s'
             '<section class="au-art__faq"><h2>자주 묻는 질문</h2><div class="au-faq">%s</div></section>'
             '<div class="au-artcta"><b>%s</b><p>문서를 올리면 AI 작성률과 AI 패턴 문장을 무료로 보여 드려요. 결제하면 문서 전체를 자동으로 다듬어 같은 형식의 파일로 드립니다.</p>'

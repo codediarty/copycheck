@@ -6,14 +6,14 @@ GUIDES_NEW = []
 
 # 위 메뉴 '상황별 안내'(검색어 쪽 · 가이드). 셋째 칸은 첫 화면이 아닌 쪽에서 보일 이름(검사기 이름은 첫 화면에서 쓰지 않음)
 MENU_GROUPS = [
-    ("글 종류별", [("thesis-ai-check/", "학위논문 AI 검사", None), ("report-ai-check/", "레포트 · 과제 AI 검사", None),
+    ("글 종류별", [("thesis-ai-check/", "학위논문 AI 판별", None), ("report-ai-check/", "레포트 · 과제 AI 판별", None),
                  ("resume-ai-check/", "자기소개서 AI 판별", None), ("ai-use-policy-check/", "생성형 AI 사용 규정", None)]),
-    ("검사 · 유사도", [("ai-similarity-check/", "AI 유사도 검사", None), ("ai-similarity-lower/", "AI 유사도 낮추기", None),
+    ("검사 · 유사도", [("ai-similarity-check/", "AI 유사도 확인", None), ("ai-similarity-lower/", "AI 유사도 줄이는 순서", None),
                     ("ai-writing-check/", "AI 작성 여부 확인", None), ("ai-similarity-meaning/", "AI 유사도란", None),
-                    ("copykiller-ai-lower/", "표절 검사 AI 표시 풀기", "카피킬러 AI 작성률 낮추기"), ("gptkiller-report-read/", "AI 판정 결과 보는 법", "GPT킬러 결과 보는 법"),
-                    ("ai-detector-false-positive/", "AI 탐지기 오탐", None)]),
-    ("휴머나이징", [("ai-humanizer/", "AI 휴머나이저", None), ("ai-rate-lower/", "AI 작성률 낮추기", None), ("chatgpt-detect-avoid/", "챗GPT 티 안 나게", None),
-                  ("ai-tone-remove/", "AI 말투 없애기", None), ("sentence-rewrite-natural/", "문장 자연스럽게 바꾸기", None), ("ai-check-free-guide/", "AI 검사 무료로 하는 법", None)]),
+                    ("copykiller-ai-lower/", "표절 검사 결과 풀이", None), ("gptkiller-report-read/", "AI 판정 결과 보는 법", None),
+                    ("ai-detector-false-positive/", "AI 판별 오탐", None)]),
+    ("문장 개선", [("ai-humanizer/", "AI 패턴 고치는 원리", None), ("ai-rate-lower/", "판별 뒤 고치는 순서", None), ("chatgpt-detect-avoid/", "챗GPT 글 판별", None),   # 12.14 메인 검색어 대신
+                  ("ai-tone-remove/", "AI 말투 줄이기", None), ("sentence-rewrite-natural/", "문장 자연스럽게 바꾸기", None), ("ai-check-free-guide/", "무료로 판별하는 법", None)]),
 ]
 
 TECH = {
