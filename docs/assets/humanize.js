@@ -654,7 +654,7 @@
     if (stageEl) return stageEl;
     S.stageErr = false;
     var W = [92, 74, 86, 60, 81, 48];
-    var doc = '<div class="hz38-doc hz42-doc" aria-hidden="true">' + W.map(function (w, j) { return '<span class="hz38-ln' + (j % 3 === 1 ? ' f' : '') + '" style="--i:' + j + ';--w:' + w + '%"></span>'; }).join('') + '<span class="hz38-beam"></span><span class="hz38-tag"><span class="dot"></span>' + (k === 'hum' ? 'AI 패턴 제거' : 'AI 패턴 탐지') + '</span></div>';
+    var doc = '<div class="hz38-doc hz42-doc" aria-hidden="true">' + W.map(function (w, j) { return '<span class="hz38-ln' + (j % 3 === 1 ? ' f' : '') + '" style="--i:' + j + ';--w:' + w + '%"></span>'; }).join('') + '<span class="hz38-beam"></span><span class="hz38-tag"><span class="dot"></span>' + (k === 'hum' ? 'AI 작성률 개선' : 'AI 패턴 탐지') + '</span></div>';
     var st = P38[k].map(function (x, j) { return '<li style="--d:' + j + '"><span>' + (j + 1) + '</span>' + x + '</li>'; }).join('');
     var el = document.createElement('div');
     el.className = 'hz42 hz38-' + k; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'hz42T'); el.setAttribute('aria-describedby', 'hz42S');
