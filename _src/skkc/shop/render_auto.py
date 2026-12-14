@@ -8,6 +8,7 @@
   대표 12.01 12:27: 큰 글씨와 아래 오른쪽을 서로 바꿈 → 큰 글씨 'AI 패턴 제거 / 원문 의미 유지', 아래 오른쪽 '5분 이내 개선 완료'
   python3 render_auto.py  ->  auto/kc-0.jpg(카피클린 상품 251 새 대표 그림) · auto/{hm,ah,cc}-auto-0.jpg(형제 세 곳 750x750)
                                auto/{hm,ah,cc}-auto-guide.png(디지털 파일 '이용 안내' 1200x800)
+  대표 12.14 17:58: 'AI패턴 제거라고 하면 너무 문장을 삭제하는 느낌' → 큰 글씨 'AI 작성률 개선 / 원문 의미 유지'(251 · 252 · 253 그림, 형제 사이트 auto-card.jpg)
 값은 그림에 넣지 않음(상품 값만 바꾸면 되게). 예전 kc-0.jpg · render_kc1.py 는 그대로 둠"""
 import asyncio, base64, os, sys
 from playwright.async_api import async_playwright
@@ -91,7 +92,7 @@ def thumb_html(b):
 <div class="pn">
  <div class="t1"><i><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i>AI 작성률 자동 개선</div>
  <div class="pl"><span>결제 즉시 시작</span><span>문서 전체 개선</span><span>개선 결과물 이메일로 5분 이내 발송</span></div>
- <div class="big2"><b>AI 패턴 제거</b><b>원문 의미 유지</b></div>
+ <div class="big2"><b>AI 작성률 개선</b><b>원문 의미 유지</b></div>
  <div class="ft"><small>한글 · 워드 · PDF · 텍스트</small><strong>5분 이내 개선 완료</strong></div>
 </div>
 <p class="ti">AI 작성률 자동 개선</p>
