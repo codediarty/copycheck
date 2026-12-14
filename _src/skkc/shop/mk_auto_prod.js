@@ -49,7 +49,7 @@ const DETAIL = '<div style="max-width:760px;margin:0 auto;font-family:\'Pretenda
  + '<p style="margin:0 0 6px;font-size:13px;font-weight:800;letter-spacing:0.14em;color:' + B.c + ';">' + B.eye + '</p>'
  + '<h2 style="margin:0;font-size:28px;font-weight:800;letter-spacing:-0.03em;color:#0f172a;">결제 즉시, 문서 전체를 자동으로 개선해요</h2>'
  + '<p style="margin:12px 0 0;font-size:16px;color:#475569;">' + B.disp + '에서 무료로 검사한 문서를 결제하는 순간 자동으로 개선해, 올린 것과 같은 형식(한글 · 워드 · PDF · 텍스트)의 파일로 드려요. 결제와 영수증은 성균관컨설팅 이름으로 처리됩니다.</p>'
- + '<div style="margin:26px 0 0;padding:22px 24px;border-radius:18px;background:' + B.soft + ';border:1px solid ' + B.soft2 + ';"><p style="margin:0 0 8px;font-size:17px;font-weight:800;color:#0f172a;">이 상품에 들어 있는 것</p><p style="margin:0;font-size:15px;color:#334155;">✓ 문서 1건 전체 자동 개선(블라인드로 가려진 문장까지)<br>✓ 같은 형식의 파일 내려받기와 이메일 자동 발송<br>✓ 개선 전후 AI 작성률 비교<br>✓ AI 패턴 제거 · 원문 의미 유지</p></div>'
+ + '<div style="margin:26px 0 0;padding:22px 24px;border-radius:18px;background:' + B.soft + ';border:1px solid ' + B.soft2 + ';"><p style="margin:0 0 8px;font-size:17px;font-weight:800;color:#0f172a;">이 상품에 들어 있는 것</p><p style="margin:0;font-size:15px;color:#334155;">✓ 문서 1건 전체 자동 개선(블라인드로 가려진 문장까지)<br>✓ 같은 형식의 파일 내려받기와 이메일 자동 발송<br>✓ 개선 전후 AI 작성률 비교<br>✓ AI 작성률 개선 · 원문 의미 유지</p></div>'
  + '<p style="margin:30px 0 4px;font-size:17px;font-weight:800;color:#0f172a;">진행 순서</p><table style="width:100%;border-collapse:collapse;"><tbody>'
  + row('01', '무료 검사', B.disp + '에서 문서를 올려 AI 작성률을 먼저 확인해요.')
  + row('02', '결제', '검사 결과 화면에서 바로 결제해요. 회원가입은 필요 없어요.')
