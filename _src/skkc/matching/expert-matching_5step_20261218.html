@@ -1,0 +1,3852 @@
+
+
+<script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.11/dist/dotlottie-wc.js" type="module"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+
+<style>
+/* ========================================
+  0. 기본 설정 & 변수
+  ======================================== */
+:root {
+  --skku-indigo: #175df6;
+  --skku-indigo-dark: #0e46c7;
+  --skku-indigo-light: #ebf2ff;
+  --skku-text: #111827;
+  --skku-text-secondary: #6b7280;
+  --skku-border: #f3f4f6;
+  --skku-bg: #f9fafb;
+  --skku-card: #ffffff;
+  --skku-shadow: 0 10px 40px rgba(0,0,0,0.04);
+  --skku-radius: 24px;
+  --skku-radius-sm: 16px;
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.skku-consulting * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Pretendard Variable', 'Pretendard', sans-serif !important;
+}
+
+.skku-consulting {
+  width: 100% !important;
+  min-height: 100vh !important;
+  background: var(--skku-bg) !important;
+  color: var(--skku-text) !important;
+}
+
+/* 전역 페이드업 애니메이션 무시 (product_list.html 간섭 방지) */
+[doz_type="widget"].skk-fade-up .skku-consulting,
+.skk-fade-up .skku-consulting,
+.skku-consulting {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}
+
+/* 초기 로딩 페이드인 효과 */
+.skku-form-container {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.skku-form-container.skku-loaded {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  transition: opacity 0.6s ease, transform 0.6s ease !important;
+}
+
+/* SVG 크기 강제 제어 (아임웹 간섭 방지) */
+.skku-consulting svg {
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+}
+
+/* ========================================
+  1. 인트로 화면 (타이핑 효과형)
+  ======================================== */
+.skku-intro-screen {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: #0a0f1a !important;
+  z-index: 9999 !important;
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transition: opacity 0.6s ease, visibility 0.6s ease !important;
+  overflow: hidden !important;
+}
+
+.skku-intro-screen.active {
+  display: flex !important;
+}
+
+body.intro-active {
+  overflow: hidden !important;
+}
+
+.skku-intro-screen.hidden {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.skku-intro-typing-wrap {
+  width: 100% !important;
+  max-width: 900px !important;
+  padding: 40px 32px !important;
+  padding-bottom: 20vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 100vh !important;
+}
+
+.skku-intro-typing-text {
+  font-size: 42px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  line-height: 1.5 !important;
+  text-align: center !important;
+  min-height: 140px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.skku-intro-typing-cursor {
+  display: inline-block !important;
+  width: 3px !important;
+  height: 1.1em !important;
+  background: var(--skku-indigo) !important;
+  margin-left: 4px !important;
+  animation: blink 0.7s infinite !important;
+  vertical-align: text-bottom !important;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.skku-intro-sub-badges {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  margin-top: 48px !important;
+  opacity: 0 !important;
+  transform: translateY(20px) !important;
+  transition: opacity 0.6s ease, transform 0.6s ease !important;
+}
+
+.skku-intro-sub-badges.show {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+.skku-intro-sub-badge {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 100px !important;
+  padding: 10px 18px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.skku-intro-sub-badge svg {
+  width: 16px !important;
+  height: 16px !important;
+  stroke: var(--skku-indigo) !important;
+  stroke-width: 2 !important;
+  fill: none !important;
+}
+
+.skku-intro-progress-bar {
+  width: 200px !important;
+  height: 4px !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-radius: 100px !important;
+  margin-top: 60px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  transition: opacity 0.4s ease !important;
+}
+
+.skku-intro-progress-bar.show {
+  opacity: 1 !important;
+}
+
+.skku-intro-progress-fill {
+  height: 100% !important;
+  background: var(--skku-indigo) !important;
+  width: 0% !important;
+  transition: width 0.3s ease !important;
+}
+
+.skku-intro-footer {
+  position: fixed !important;
+  bottom: 24px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  font-size: 12px !important;
+  color: rgba(255, 255, 255, 0.4) !important;
+  text-align: center !important;
+  max-width: 90% !important;
+}
+
+.skku-intro-countdown-full {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: var(--skku-indigo) !important;
+  color: #ffffff !important;
+  font-size: 160px !important;
+  font-weight: 800 !important;
+  letter-spacing: 2px !important;
+  z-index: 10000 !important;
+}
+
+.skku-intro-countdown-full.active {
+  display: flex !important;
+}
+
+@media screen and (max-width: 768px) {
+  .skku-intro-typing-text {
+    font-size: 28px !important;
+    min-height: 100px !important;
+  }
+  .skku-intro-countdown-full {
+    font-size: 100px !important;
+  }
+  .skku-intro-sub-badge {
+    font-size: 12px !important;
+    padding: 8px 14px !important;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .skku-intro-main-text {
+    font-size: 22px !important;
+  }
+  .skku-intro-badge {
+    padding: 8px 14px !important;
+  }
+  .skku-intro-badge-text {
+    font-size: 12px !important;
+  }
+}
+
+/* ========================================
+  2. 진행 표시 바
+  ======================================== */
+.skku-progress-wrap {
+  background: #ffffff !important;
+  padding: 24px !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 100 !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.02) !important;
+}
+
+.skku-progress-inner {
+  max-width: 720px !important;
+  margin: 0 auto !important;
+}
+
+.skku-progress-info {
+  display: flex !important;
+  justify-content: space-between !important;
+  margin-bottom: 10px !important;
+}
+
+.skku-progress-step {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: var(--skku-indigo) !important;
+  text-transform: uppercase !important;
+}
+
+.skku-progress-percent {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--skku-text-secondary) !important;
+}
+
+.skku-progress-bar {
+  height: 4px !important;
+  background: #f3f4f6 !important;
+  border-radius: 100px !important;
+  overflow: hidden !important;
+}
+
+.skku-progress-fill {
+  height: 100% !important;
+  background: var(--skku-indigo) !important;
+  width: 0% !important;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* ========================================
+  3. 메인 폼 컨테이너
+  ======================================== */
+.skku-form-container {
+  max-width: 720px !important;
+  margin: 0 auto !important;
+  padding: 74px 24px 100px !important;
+}
+
+.skku-step {
+  display: none !important;
+  /* 고정 헤더(약 110px) 아래에 스텝 헤더가 여유 있게 걸리도록 오프셋 */
+  scroll-margin-top: 160px !important;
+}
+
+.skku-step.active {
+  display: block !important;
+}
+
+@media screen and (max-width: 900px) {
+  .skku-step {
+    scroll-margin-top: 125px !important;
+  }
+}
+
+.skku-step.animate {
+  animation: fadeIn 0.4s ease !important;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================================
+  4. 스텝 헤더 (통일)
+  ======================================== */
+.skku-step-header {
+  margin-bottom: 40px !important;
+}
+
+.skku-step-label {
+  display: inline-flex !important;
+  color: var(--skku-indigo) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  margin-bottom: 12px !important;
+}
+
+.skku-step-title {
+  font-size: 28px !important;
+  font-weight: 800 !important;
+  color: #111827 !important;
+  line-height: 1.3 !important;
+  margin-bottom: 12px !important;
+  letter-spacing: -0.5px !important;
+}
+
+.skku-step-desc {
+  font-size: 16px !important;
+  color: var(--skku-text-secondary) !important;
+  line-height: 1.6 !important;
+}
+
+/* ========================================
+  5. 선택 카드 그리드
+  ======================================== */
+.skku-options-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+}
+
+.skku-option-card {
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: var(--skku-radius-sm) !important;
+  padding: 24px 28px !important;
+  cursor: pointer !important;
+  transition: var(--transition) !important;
+  position: relative !important;
+}
+
+.skku-option-card:hover {
+  border-color: var(--skku-indigo) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 24px rgba(23, 93, 246, 0.06) !important;
+}
+
+.skku-option-card.selected {
+  border-color: var(--skku-indigo) !important;
+  border-width: 2px !important;
+  background: var(--skku-indigo-light) !important;
+}
+
+.skku-option-title {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  color: #111827 !important;
+  margin-bottom: 6px !important;
+}
+
+.skku-option-card.selected .skku-option-title {
+  color: var(--skku-indigo-dark) !important;
+}
+
+.skku-option-desc {
+  font-size: 14px !important;
+  color: var(--skku-text-secondary) !important;
+  line-height: 1.5 !important;
+}
+
+/* 기타 입력 폼 */
+.skku-option-input {
+  display: none !important;
+  margin-top: 20px !important;
+}
+
+.skku-option-card.selected .skku-option-input {
+  display: block !important;
+}
+
+.skku-textarea, .skku-input {
+  width: 100% !important;
+  padding: 16px 20px !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 12px !important;
+  font-size: 15px !important;
+  background: #ffffff !important;
+  transition: var(--transition) !important;
+}
+
+.skku-textarea:focus, .skku-input:focus {
+  outline: none !important;
+  border-color: var(--skku-indigo) !important;
+  box-shadow: 0 0 0 4px rgba(23, 93, 246, 0.1) !important;
+}
+
+/* ========================================
+  7. 하단 네비게이션
+  ======================================== */
+.skku-nav-buttons {
+  display: flex !important;
+  gap: 12px !important;
+  margin-top: 48px !important;
+}
+
+.skku-btn {
+  padding: 18px 32px !important;
+  border-radius: 16px !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  transition: var(--transition) !important;
+  border: none !important;
+  text-align: center !important;
+}
+
+.skku-btn-back {
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  color: #4b5563 !important;
+  width: 120px !important;
+  flex: none !important;
+}
+
+.skku-btn-back:hover {
+  background: #f9fafb !important;
+}
+
+.skku-btn-next {
+  background: var(--skku-indigo) !important;
+  color: #ffffff !important;
+  flex: 1 !important;
+}
+
+.skku-btn-next:hover {
+  background: var(--skku-indigo-dark) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 20px rgba(23, 93, 246, 0.2) !important;
+}
+
+.skku-btn-next:disabled {
+  background: #e5e7eb !important;
+  color: #9ca3af !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* 인라인 다음 버튼 (기타 입력 내부) */
+.skku-btn-inline {
+  margin-top: 12px !important;
+  flex: none !important;
+  width: 100% !important;
+}
+
+/* ========================================
+  8. STEP 6 - 요약 카드 (개편된 스타일)
+  ======================================== */
+.skku-step-header-ai {
+  text-align: left !important;
+  margin-bottom: 32px !important;
+}
+
+.skku-ai-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  color: var(--skku-indigo) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  margin-bottom: 12px !important;
+}
+
+.skku-ai-badge svg {
+  width: 18px !important;
+  height: 18px !important;
+  fill: var(--skku-indigo) !important;
+}
+
+.skku-step-title-ai {
+  font-size: 26px !important;
+  font-weight: 800 !important;
+  color: #111827 !important;
+  line-height: 1.3 !important;
+  margin-bottom: 12px !important;
+  letter-spacing: -0.5px !important;
+}
+
+.skku-step-desc-ai {
+  font-size: 15px !important;
+  color: var(--skku-text-secondary) !important;
+  line-height: 1.5 !important;
+}
+
+.skku-summary-card-new {
+  background: #ffffff !important;
+  border-radius: var(--skku-radius) !important;
+  box-shadow: var(--skku-shadow) !important;
+  margin-bottom: 24px !important;
+  border: 1px solid var(--skku-border) !important;
+  overflow: hidden !important;
+}
+
+.skku-summary-toggle {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 20px 24px !important;
+  cursor: pointer !important;
+  transition: background 0.2s ease !important;
+}
+
+.skku-summary-toggle:hover {
+  background: #f9fafb !important;
+}
+
+.skku-summary-toggle-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.skku-summary-toggle-left svg {
+  width: 20px !important;
+  height: 20px !important;
+  fill: var(--skku-indigo) !important;
+}
+
+.skku-summary-toggle-title {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: var(--skku-text) !important;
+}
+
+.skku-summary-toggle-arrow {
+  width: 24px !important;
+  height: 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: transform 0.3s ease !important;
+}
+
+.skku-summary-toggle-arrow svg {
+  width: 18px !important;
+  height: 18px !important;
+  stroke: #9ca3af !important;
+  fill: none !important;
+  stroke-width: 2 !important;
+}
+
+.skku-summary-card-new.open .skku-summary-toggle-arrow {
+  transform: rotate(180deg) !important;
+}
+
+.skku-summary-content {
+  max-height: 0 !important;
+  overflow: hidden !important;
+  transition: max-height 0.3s ease !important;
+}
+
+.skku-summary-card-new.open .skku-summary-content {
+  max-height: 500px !important;
+}
+
+.skku-summary-content-inner {
+  padding: 0 24px 24px !important;
+  border-top: 1px solid #f3f4f6 !important;
+}
+
+.skku-summary-category {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: var(--skku-indigo-dark) !important;
+  margin-bottom: 20px !important;
+  padding-bottom: 20px !important;
+  border-bottom: 1px solid #f3f4f6 !important;
+}
+
+.skku-summary-category svg {
+  width: 20px !important;
+  height: 20px !important;
+  fill: var(--skku-indigo) !important;
+}
+
+.skku-summary-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 24px !important;
+}
+
+.skku-summary-item-new {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+.skku-summary-q {
+  font-size: 14px !important;
+  color: #9ca3af !important;
+  font-weight: 500 !important;
+}
+
+.skku-summary-a {
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  color: #1f2937 !important;
+  display: inline-block !important;
+}
+
+.skku-summary-a span {
+  background: var(--skku-indigo-light) !important;
+  padding: 2px 6px !important;
+  border-radius: 6px !important;
+  color: var(--skku-indigo-dark) !important;
+}
+
+.skku-edit-btn-wrap {
+  margin-top: 24px !important;
+  text-align: center !important;
+}
+
+.skku-btn-edit-inline {
+  background: #f3f4f6 !important;
+  color: #4b5563 !important;
+  border: none !important;
+  padding: 14px 24px !important;
+  border-radius: 12px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  width: 100% !important;
+  cursor: pointer !important;
+  transition: var(--transition) !important;
+}
+
+.skku-btn-edit-inline:hover {
+  background: #e5e7eb !important;
+}
+
+/* ========================================
+  STEP 8 - 연락처 스타일
+  ======================================== */
+.skku-checkbox-group {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  margin-top: 32px !important;
+}
+
+.skku-checkbox-item {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 16px !important;
+  padding: 24px !important;
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: var(--skku-radius-sm) !important;
+  cursor: pointer !important;
+  transition: var(--transition) !important;
+}
+
+.skku-checkbox-item:hover {
+  border-color: var(--skku-indigo) !important;
+  box-shadow: 0 8px 20px rgba(23, 93, 246, 0.05) !important;
+}
+
+.skku-checkbox-item.checked {
+  border-color: var(--skku-indigo) !important;
+  border-width: 2px !important;
+  background: var(--skku-indigo-light) !important;
+}
+
+.skku-checkbox-box {
+  width: 24px !important;
+  height: 24px !important;
+  border: 2px solid #e5e7eb !important;
+  border-radius: 6px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  transition: var(--transition) !important;
+  background: #ffffff !important;
+}
+
+.skku-checkbox-item.checked .skku-checkbox-box {
+  background: var(--skku-indigo) !important;
+  border-color: var(--skku-indigo) !important;
+}
+
+.skku-checkbox-box svg {
+  width: 14px !important;
+  height: 14px !important;
+  stroke: white !important;
+  stroke-width: 4 !important;
+  display: none !important;
+}
+
+.skku-checkbox-item.checked .skku-checkbox-box svg {
+  display: block !important;
+}
+
+.skku-checkbox-content {
+  flex: 1 !important;
+}
+
+.skku-checkbox-title {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  color: #111827 !important;
+  margin-bottom: 4px !important;
+}
+
+.skku-checkbox-desc {
+  font-size: 14px !important;
+  color: var(--skku-text-secondary) !important;
+  line-height: 1.5 !important;
+}
+
+.skku-checkbox-input {
+  display: none !important;
+  margin-top: 20px !important;
+}
+
+.skku-checkbox-item.checked .skku-checkbox-input {
+  display: block !important;
+}
+
+/* 2026.12.18 STEP 5 연락처: 동의 칸 대신 안내 한 줄, 두 칸 늘 열림, 간격 줄임 */
+#step8 .skku-checkbox-group { margin-top: 16px !important; gap: 12px !important; }
+#step8 .skku-checkbox-item { padding: 18px !important; cursor: default !important; }
+#step8 .skku-checkbox-item.checked { background: #ffffff !important; border: 1px solid #e5e7eb !important; }
+#step8 .skku-checkbox-item:focus-within { border-color: var(--skku-indigo) !important; box-shadow: 0 0 0 3px rgba(23, 93, 246, 0.08) !important; }
+#step8 .skku-checkbox-box { display: none !important; }
+#step8 .skku-checkbox-input { margin-top: 12px !important; }
+.skku-contact-note { display: flex !important; align-items: center !important; gap: 12px !important; margin: 16px 0 4px !important; padding: 12px 14px !important; background: #f8fafc !important; border: 1px solid #edf1f7 !important; border-radius: 12px !important; text-align: left !important; }
+.skku-contact-note-ic { flex: none !important; width: 32px !important; height: 32px !important; border-radius: 50% !important; background: #eaf1ff !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+.skku-contact-note-ic svg { width: 16px !important; height: 16px !important; fill: none !important; stroke: #175df6 !important; stroke-width: 2 !important; stroke-linecap: round !important; stroke-linejoin: round !important; }
+.skku-contact-note-tx { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 2px !important; font-size: 13px !important; line-height: 1.45 !important; letter-spacing: -0.2px !important; color: #6b7280 !important; word-break: keep-all !important; }
+.skku-contact-note-tx b { font-weight: 600 !important; color: #1f2937 !important; }
+.skku-contact-note-tx button { background: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; font-size: 13px !important; font-weight: 400 !important; color: #6b7280 !important; text-decoration: underline !important; text-underline-offset: 3px !important; cursor: pointer !important; }
+
+/* 매칭 기준 카드 */
+.skku-matching-criteria {
+  background: var(--skku-indigo-light) !important;
+  border-radius: var(--skku-radius-sm) !important;
+  padding: 24px !important;
+  margin-top: 24px !important;
+}
+
+.skku-matching-criteria h4 {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: var(--skku-indigo-dark) !important;
+  margin-bottom: 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.skku-matching-criteria h4::before {
+  content: '✓' !important;
+  width: 20px !important;
+  height: 20px !important;
+  background: var(--skku-indigo) !important;
+  color: white !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 11px !important;
+}
+
+.skku-matching-criteria ul {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.skku-matching-criteria li {
+  font-size: 14px !important;
+  color: #4b5563 !important;
+  padding: 6px 0 !important;
+  padding-left: 20px !important;
+  position: relative !important;
+}
+
+.skku-matching-criteria li::before {
+  content: '•' !important;
+  position: absolute !important;
+  left: 0 !important;
+  color: var(--skku-indigo) !important;
+  font-weight: bold !important;
+}
+
+/* 필수 의뢰 내용 입력 */
+.skku-request-input-wrap {
+  background: #fff !important;
+  border: 2px solid var(--skku-indigo) !important;
+  border-radius: 16px !important;
+  padding: 24px !important;
+  margin-top: 24px !important;
+  margin-bottom: 24px !important;
+}
+
+.skku-request-label {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-bottom: 12px !important;
+}
+
+.skku-request-required {
+  display: inline-block !important;
+  background: #ff4757 !important;
+  color: #fff !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  padding: 4px 10px !important;
+  border-radius: 6px !important;
+  letter-spacing: 0.5px !important;
+}
+
+.skku-request-title {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: var(--skku-text) !important;
+}
+
+.skku-request-desc {
+  font-size: 14px !important;
+  color: var(--skku-text-secondary) !important;
+  line-height: 1.6 !important;
+  margin-bottom: 16px !important;
+}
+
+.skku-request-textarea {
+  min-height: 140px !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 12px !important;
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+  resize: vertical !important;
+}
+
+.skku-request-textarea:focus {
+  border-color: var(--skku-indigo) !important;
+  box-shadow: 0 0 0 3px rgba(23, 93, 246, 0.1) !important;
+}
+
+.skku-request-error {
+  color: #ff4757 !important;
+  font-size: 13px !important;
+  margin-top: 8px !important;
+}
+
+/* 매칭 요청 버튼 스타일 */
+.skku-btn-matching {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  min-width: 200px !important;
+  position: relative !important;
+}
+
+.skku-btn-matching .skku-btn-spinner {
+  display: none !important;
+  width: 20px !important;
+  height: 20px !important;
+  border: 2px solid rgba(255,255,255,0.3) !important;
+  border-top-color: #fff !important;
+  border-radius: 50% !important;
+  animation: skku-spin 0.8s linear infinite !important;
+}
+
+.skku-btn-matching.loading .skku-btn-spinner {
+  display: block !important;
+}
+
+.skku-btn-matching.loading .skku-btn-matching-text {
+  opacity: 0.7 !important;
+}
+
+@keyframes skku-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 버튼 래퍼 */
+.skku-btn-spin-wrap {
+  position: relative !important;
+  display: inline-block !important;
+  border-radius: 100px !important;
+}
+
+.skku-btn-spin-wrap .skku-dots-border {
+  display: none !important;
+}
+
+/* 버튼 본체 */
+.skku-btn-spin-border {
+  position: relative !important;
+  z-index: 1 !important;
+  border: none !important;
+  transition: all 0.25s ease !important;
+  width: 100% !important;
+  border-radius: 100px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+}
+
+.skku-btn-spin-border::after {
+  content: "" !important;
+  display: inline-block !important;
+  width: 32px !important;
+  height: 32px !important;
+  background: rgba(255,255,255,0.2) !important;
+  border-radius: 50% !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='9 18 15 12 9 6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  flex-shrink: 0 !important;
+}
+
+.skku-btn-spin-wrap:hover .skku-btn-spin-border {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(23, 93, 246, 0.35) !important;
+}
+
+/* ========================================
+  9. STEP 7 - 매칭 로딩 (강화된 버전)
+  ======================================== */
+.skku-matching-screen {
+  text-align: center !important;
+  padding: 60px 24px 80px !important;
+  background: linear-gradient(180deg, #f8faff 0%, var(--skku-bg) 100%) !important;
+  min-height: 80vh !important;
+}
+
+/* 레이더 스캔 컨테이너 */
+.skku-radar-container {
+  position: relative !important;
+  width: 280px !important;
+  height: 280px !important;
+  margin: 0 auto 40px !important;
+}
+
+/* 레이더 배경 원들 */
+.skku-radar-bg {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(23, 93, 246, 0.15) !important;
+}
+
+.skku-radar-bg:nth-child(1) { width: 100% !important; height: 100% !important; }
+.skku-radar-bg:nth-child(2) { width: 75% !important; height: 75% !important; }
+.skku-radar-bg:nth-child(3) { width: 50% !important; height: 50% !important; }
+.skku-radar-bg:nth-child(4) { width: 25% !important; height: 25% !important; }
+
+/* 레이더 스캔 빔 */
+.skku-radar-beam {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  width: 50% !important;
+  height: 4px !important;
+  background: linear-gradient(90deg, var(--skku-indigo), transparent) !important;
+  transform-origin: left center !important;
+  animation: radarScan 2s linear infinite !important;
+  border-radius: 2px !important;
+}
+
+.skku-radar-beam::after {
+  content: '' !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 0 !important;
+  transform: translateY(-50%) !important;
+  width: 140px !important;
+  height: 140px !important;
+  background: conic-gradient(from 0deg, rgba(23, 93, 246, 0.3), transparent 60deg) !important;
+  border-radius: 50% !important;
+  transform-origin: center !important;
+}
+
+@keyframes radarScan {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 펄스 효과 */
+.skku-radar-pulse {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: 20px !important;
+  height: 20px !important;
+  background: var(--skku-indigo) !important;
+  border-radius: 50% !important;
+  animation: radarPulse 1.5s ease-out infinite !important;
+}
+
+.skku-radar-pulse::before,
+.skku-radar-pulse::after {
+  content: '' !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  border-radius: 50% !important;
+  border: 2px solid var(--skku-indigo) !important;
+  animation: radarPulseRing 1.5s ease-out infinite !important;
+}
+
+.skku-radar-pulse::before {
+  width: 40px !important;
+  height: 40px !important;
+  animation-delay: 0.2s !important;
+}
+
+.skku-radar-pulse::after {
+  width: 60px !important;
+  height: 60px !important;
+  animation-delay: 0.4s !important;
+}
+
+@keyframes radarPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; }
+}
+
+@keyframes radarPulseRing {
+  0% { transform: translate(-50%, -50%) scale(0.8); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(2); opacity: 0; }
+}
+
+/* 전문가 프로필 도트 (레이더 위) */
+.skku-expert-dot {
+  position: absolute !important;
+  width: 12px !important;
+  height: 12px !important;
+  background: #22c55e !important;
+  border-radius: 50% !important;
+  opacity: 0 !important;
+  transform: scale(0) !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.6) !important;
+}
+
+.skku-expert-dot.found {
+  opacity: 1 !important;
+  transform: scale(1) !important;
+  animation: dotPing 1s ease-in-out infinite !important;
+}
+
+.skku-expert-dot:nth-child(6) { top: 15% !important; left: 60% !important; animation-delay: 0s !important; }
+.skku-expert-dot:nth-child(7) { top: 30% !important; left: 85% !important; animation-delay: 0.2s !important; }
+.skku-expert-dot:nth-child(8) { top: 70% !important; left: 75% !important; animation-delay: 0.4s !important; }
+.skku-expert-dot:nth-child(9) { top: 80% !important; left: 35% !important; animation-delay: 0.6s !important; }
+.skku-expert-dot:nth-child(10) { top: 45% !important; left: 20% !important; animation-delay: 0.8s !important; }
+
+@keyframes dotPing {
+  0%, 100% { box-shadow: 0 0 10px rgba(34, 197, 94, 0.6); }
+  50% { box-shadow: 0 0 20px rgba(34, 197, 94, 0.9), 0 0 30px rgba(34, 197, 94, 0.4); }
+}
+
+/* 전문가 카운터 */
+.skku-expert-counter {
+  display: flex !important;
+  justify-content: center !important;
+  gap: 32px !important;
+  margin-bottom: 40px !important;
+}
+
+.skku-counter-item {
+  text-align: center !important;
+}
+
+.skku-counter-number {
+  font-size: 42px !important;
+  font-weight: 800 !important;
+  color: var(--skku-indigo) !important;
+  line-height: 1 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.skku-counter-label {
+  font-size: 13px !important;
+  color: var(--skku-text-secondary) !important;
+  margin-top: 6px !important;
+  font-weight: 500 !important;
+}
+
+/* 검색 중 텍스트 */
+.skku-matching-title {
+  font-size: 28px !important;
+  font-weight: 800 !important;
+  color: #111827 !important;
+  margin-bottom: 12px !important;
+}
+
+.skku-matching-desc {
+  font-size: 15px !important;
+  color: var(--skku-text-secondary) !important;
+  line-height: 1.7 !important;
+  margin-bottom: 48px !important;
+  max-width: 400px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* 매칭 단계 표시 */
+.skku-matching-steps {
+  max-width: 400px !important;
+  margin: 0 auto !important;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 12px !important;
+}
+
+.skku-matching-step-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 14px 16px !important;
+  background: #ffffff !important;
+  border-radius: 14px !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02) !important;
+}
+
+.skku-matching-step-item.active {
+  background: linear-gradient(135deg, var(--skku-indigo-light) 0%, #e8f0ff 100%) !important;
+  border-color: var(--skku-indigo) !important;
+  box-shadow: 0 4px 20px rgba(23, 93, 246, 0.15) !important;
+  transform: scale(1.02) !important;
+}
+
+.skku-matching-step-item.done {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%) !important;
+  border-color: #86efac !important;
+}
+
+.skku-matching-step-icon {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  background: #e5e7eb !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  transition: all 0.3s ease !important;
+}
+
+.skku-matching-step-item.active .skku-matching-step-icon {
+  background: var(--skku-indigo) !important;
+  box-shadow: 0 0 0 4px rgba(23, 93, 246, 0.2) !important;
+}
+
+.skku-matching-step-item.done .skku-matching-step-icon {
+  background: #22c55e !important;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2) !important;
+}
+
+.skku-matching-step-icon svg {
+  width: 14px !important;
+  height: 14px !important;
+  stroke: white !important;
+  stroke-width: 3 !important;
+}
+
+.skku-matching-step-text {
+  font-size: 14px !important;
+  color: var(--skku-text-secondary) !important;
+  font-weight: 600 !important;
+  transition: all 0.3s ease !important;
+}
+
+.skku-matching-step-item.active .skku-matching-step-text {
+  color: var(--skku-indigo-dark) !important;
+}
+
+.skku-matching-step-item.done .skku-matching-step-text {
+  color: #166534 !important;
+}
+
+/* 작은 로딩 스피너 */
+.skku-spinner-small {
+  width: 14px !important;
+  height: 14px !important;
+  border: 2px solid rgba(255,255,255,0.3) !important;
+  border-top-color: white !important;
+  border-radius: 50% !important;
+  animation: spin 0.8s linear infinite !important;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 전문가 미리보기 슬라이드 */
+.skku-expert-preview {
+  margin-top: 40px !important;
+  overflow: hidden !important;
+  position: relative !important;
+}
+
+.skku-expert-preview::before,
+.skku-expert-preview::after {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  width: 80px !important;
+  height: 100% !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+}
+
+.skku-expert-preview::before {
+  left: 0 !important;
+  background: linear-gradient(90deg, #f8faff, transparent) !important;
+}
+
+.skku-expert-preview::after {
+  right: 0 !important;
+  background: linear-gradient(-90deg, #f8faff, transparent) !important;
+}
+
+.skku-expert-slide-track {
+  display: flex !important;
+  gap: 16px !important;
+  animation: expertSlide 20s linear infinite !important;
+  width: max-content !important;
+}
+
+@keyframes expertSlide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.skku-expert-preview-card {
+  flex-shrink: 0 !important;
+  width: 160px !important;
+  padding: 16px !important;
+  background: white !important;
+  border-radius: 12px !important;
+  border: 1px solid #e5e7eb !important;
+  text-align: left !important;
+}
+
+.skku-preview-avatar {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  background: linear-gradient(135deg, var(--skku-indigo-light), #dbeafe) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-bottom: 10px !important;
+  font-size: 18px !important;
+}
+
+.skku-preview-field {
+  font-size: 12px !important;
+  color: var(--skku-text-secondary) !important;
+  margin-bottom: 4px !important;
+}
+
+.skku-preview-name {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: var(--skku-text) !important;
+}
+
+.skku-preview-badge {
+  display: inline-block !important;
+  margin-top: 8px !important;
+  padding: 4px 8px !important;
+  background: var(--skku-indigo-light) !important;
+  color: var(--skku-indigo) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  border-radius: 6px !important;
+}
+
+/* 모바일 반응형 */
+@media screen and (max-width: 640px) {
+  .skku-radar-container {
+    width: 220px !important;
+    height: 220px !important;
+  }
+
+  .skku-expert-counter {
+    gap: 24px !important;
+  }
+
+  .skku-counter-number {
+    font-size: 32px !important;
+  }
+
+  .skku-matching-steps {
+    grid-template-columns: 1fr !important;
+  }
+
+  .skku-matching-title {
+    font-size: 24px !important;
+  }
+}
+
+/* ========================================
+  10. STEP 7-1 - 매칭 완료
+  ======================================== */
+.skku-success-screen {
+  text-align: center !important;
+  padding: 60px 24px !important;
+}
+
+.skku-success-icon {
+  width: 80px !important;
+  height: 80px !important;
+  margin: 0 auto 32px !important;
+  background: #22c55e !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  box-shadow: 0 10px 20px rgba(34, 197, 94, 0.2) !important;
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+.skku-success-icon svg {
+  width: 40px !important;
+  height: 40px !important;
+  stroke: white !important;
+  stroke-width: 3 !important;
+}
+
+.skku-success-title {
+  font-size: 28px !important;
+  font-weight: 800 !important;
+  color: #111827 !important;
+  margin-bottom: 12px !important;
+}
+
+.skku-success-desc {
+  font-size: 16px !important;
+  color: var(--skku-text-secondary) !important;
+  margin-bottom: 40px !important;
+}
+
+.skku-expert-card {
+  background: #ffffff !important;
+  border-radius: var(--skku-radius) !important;
+  box-shadow: var(--skku-shadow) !important;
+  padding: 32px !important;
+  text-align: left !important;
+  margin-bottom: 32px !important;
+  border: 1px solid var(--skku-border) !important;
+}
+
+.skku-expert-card h4 {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: #111827 !important;
+  margin-bottom: 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.skku-expert-info {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+}
+
+.skku-expert-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  font-size: 15px !important;
+}
+
+.skku-expert-row span:first-child {
+  color: var(--skku-text-secondary) !important;
+  width: 110px !important;
+  flex-shrink: 0 !important;
+  font-weight: 500 !important;
+}
+
+.skku-expert-row span:last-child {
+  color: #111827 !important;
+  font-weight: 700 !important;
+}
+
+/* ========================================
+  11. STEP 9 - 완료 화면
+  ======================================== */
+.skku-complete-screen {
+  text-align: center !important;
+  padding: 80px 24px !important;
+}
+
+.skku-complete-icon-wrap {
+  position: relative !important;
+  width: 120px !important;
+  height: 120px !important;
+  margin: 0 auto 48px !important;
+}
+
+.skku-complete-icon {
+  width: 80px !important;
+  height: 80px !important;
+  margin: 0 auto !important;
+  background: linear-gradient(135deg, var(--skku-indigo) 0%, #3b82f6 100%) !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  z-index: 1 !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  box-shadow: 0 8px 24px rgba(23, 93, 246, 0.3) !important;
+}
+
+.skku-complete-icon svg {
+  width: 36px !important;
+  height: 36px !important;
+  stroke: #ffffff !important;
+  stroke-width: 3 !important;
+  fill: none !important;
+}
+
+.skku-complete-dot {
+  position: absolute !important;
+  border-radius: 50% !important;
+  z-index: 0 !important;
+}
+.skku-complete-dot.d1 { width: 8px !important; height: 8px !important; background: var(--skku-indigo) !important; top: 0 !important; left: 50% !important; transform: translateX(-50%) !important; }
+.skku-complete-dot.d2 { width: 6px !important; height: 6px !important; background: #93c5fd !important; top: 12px !important; right: 8px !important; }
+.skku-complete-dot.d3 { width: 10px !important; height: 10px !important; background: #dbeafe !important; bottom: 8px !important; right: 4px !important; }
+.skku-complete-dot.d4 { width: 6px !important; height: 6px !important; background: #60a5fa !important; bottom: 4px !important; left: 16px !important; }
+.skku-complete-dot.d5 { width: 8px !important; height: 8px !important; background: #bfdbfe !important; top: 20px !important; left: 4px !important; }
+.skku-complete-dot.d6 { width: 5px !important; height: 5px !important; background: #93c5fd !important; top: 50% !important; right: 0 !important; }
+.skku-complete-dot.d7 { width: 5px !important; height: 5px !important; background: #dbeafe !important; top: 50% !important; left: 0 !important; }
+
+.skku-complete-title {
+  font-size: 32px !important;
+  font-weight: 800 !important;
+  color: #111827 !important;
+  margin-bottom: 16px !important;
+  letter-spacing: -1px !important;
+}
+
+.skku-complete-title strong {
+  color: var(--skku-indigo) !important;
+}
+
+.skku-complete-desc {
+  font-size: 17px !important;
+  color: var(--skku-text-secondary) !important;
+  line-height: 1.8 !important;
+  margin-bottom: 48px !important;
+}
+
+.skku-complete-security {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  margin-top: 32px !important;
+  font-size: 13px !important;
+  color: #9ca3af !important;
+}
+
+/* ========================================
+  11-1. STEP 9 - 완료 안내 카드
+  ======================================== */
+.skku-complete-info {
+  background: #ffffff !important;
+  border-radius: var(--skku-radius) !important;
+  padding: 40px !important;
+  box-shadow: var(--skku-shadow) !important;
+  border: 1px solid var(--skku-border) !important;
+  text-align: left !important;
+  max-width: 500px !important;
+  margin: 0 auto !important;
+}
+
+.skku-complete-info h4 {
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  color: #111827 !important;
+  margin-bottom: 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.skku-complete-info p {
+  font-size: 15px !important;
+  color: #4b5563 !important;
+  line-height: 1.6 !important;
+  margin-bottom: 20px !important;
+}
+
+.skku-complete-email {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 18px 24px !important;
+  background: #f8f9fb !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 14px !important;
+  color: var(--skku-indigo) !important;
+  font-weight: 700 !important;
+  font-size: 17px !important;
+  text-decoration: none !important;
+  transition: var(--transition) !important;
+  margin-top: 16px !important;
+}
+
+.skku-complete-email:hover {
+  background: #f0f2f5 !important;
+}
+
+.skku-complete-email svg {
+  stroke: var(--skku-indigo) !important;
+  stroke-width: 2 !important;
+  flex-shrink: 0 !important;
+}
+
+.skku-complete-email a {
+  color: var(--skku-indigo) !important;
+  text-decoration: none !important;
+  font-weight: 700 !important;
+  flex: 1 !important;
+}
+
+.skku-complete-email .skku-email-external {
+  margin-left: auto !important;
+  opacity: 0.6 !important;
+}
+
+/* STEP 9 이메일 박스 확대 */
+.skku-complete-email.large {
+  padding: 20px 28px !important;
+  font-size: 18px !important;
+  gap: 14px !important;
+  border-radius: 14px !important;
+}
+
+.skku-complete-email.large svg {
+  width: 24px !important;
+  height: 24px !important;
+}
+
+/* ========================================
+  11-2. 모달 스타일 (수정용)
+  ======================================== */
+.skku-modal-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: rgba(0, 0, 0, 0.5) !important;
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 2000 !important;
+  padding: 20px !important;
+  backdrop-filter: blur(4px) !important;
+}
+
+.skku-modal-overlay.active {
+  display: flex !important;
+}
+
+.skku-modal {
+  background: #ffffff !important;
+  width: 100% !important;
+  max-width: 600px !important;
+  max-height: 90vh !important;
+  border-radius: var(--skku-radius) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  animation: modalSlideUp 0.3s ease-out !important;
+  overflow: hidden !important;
+}
+
+@keyframes modalSlideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.skku-modal-header {
+  padding: 24px 32px !important;
+  border-bottom: 1px solid var(--skku-border) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.skku-modal-header h3 {
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  color: #111827 !important;
+}
+
+.skku-modal-close {
+  background: none !important;
+  border: none !important;
+  font-size: 24px !important;
+  cursor: pointer !important;
+  color: #9ca3af !important;
+}
+
+.skku-modal-body {
+  padding: 32px !important;
+  overflow-y: auto !important;
+  flex: 1 !important;
+}
+
+.skku-modal-footer {
+  padding: 24px 32px !important;
+  border-top: 1px solid var(--skku-border) !important;
+  display: flex !important;
+  gap: 12px !important;
+}
+
+.skku-modal-btn {
+  padding: 14px 24px !important;
+  border-radius: 12px !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  border: none !important;
+  flex: 1 !important;
+  transition: var(--transition) !important;
+}
+
+.skku-modal-btn-cancel {
+  background: #f3f4f6 !important;
+  color: #4b5563 !important;
+}
+
+.skku-modal-btn-save {
+  background: var(--skku-indigo) !important;
+  color: #ffffff !important;
+}
+
+.skku-edit-group {
+  margin-bottom: 24px !important;
+}
+
+.skku-edit-label {
+  display: block !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: var(--skku-indigo) !important;
+  margin-bottom: 10px !important;
+}
+
+.skku-select {
+  width: 100% !important;
+  padding: 14px 16px !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 12px !important;
+  font-size: 15px !important;
+  background: #ffffff !important;
+  cursor: pointer !important;
+  outline: none !important;
+}
+
+.skku-select:focus {
+  border-color: var(--skku-indigo) !important;
+}
+
+/* 모바일 전용 줄바꿈 */
+.show-mobile { display: none !important; }
+
+/* ========================================
+  12. 모바일 반응형
+  ======================================== */
+@media screen and (max-width: 640px) {
+  .skku-trust-section { padding: 48px 16px !important; }
+  .skku-trust-title { font-size: 26px !important; }
+  .skku-form-container { padding: 54px 16px 80px !important; }
+  .skku-step-title { font-size: 22px !important; word-break: keep-all !important; overflow-wrap: break-word !important; }
+  .skku-step-desc { font-size: 14px !important; word-break: keep-all !important; overflow-wrap: break-word !important; }
+  .skku-step-title-ai { font-size: 22px !important; word-break: keep-all !important; overflow-wrap: break-word !important; }
+  .skku-step-desc-ai { font-size: 13px !important; word-break: keep-all !important; overflow-wrap: break-word !important; }
+  .skku-option-card { padding: 18px !important; }
+  .skku-option-title { font-size: 15px !important; word-break: keep-all !important; overflow-wrap: break-word !important; }
+  .skku-option-desc { font-size: 13px !important; word-break: keep-all !important; overflow-wrap: break-word !important; line-height: 1.6 !important; }
+  .skku-request-title { font-size: 15px !important; word-break: keep-all !important; overflow-wrap: break-word !important; }
+  .skku-request-label { flex-wrap: wrap !important; }
+  .skku-nav-buttons { flex-direction: column !important; }
+  .skku-btn-back { width: 100% !important; order: 2 !important; }
+  .skku-btn-next { order: 1 !important; }
+  .skku-btn-spin-wrap { width: 100% !important; border-radius: 100px !important; }
+  .skku-summary-toggle { padding: 16px 20px !important; }
+  .skku-summary-content-inner { padding: 0 20px 20px !important; }
+  .skku-success-title { font-size: 22px !important; word-break: keep-all !important; }
+  .skku-success-desc { font-size: 14px !important; word-break: keep-all !important; }
+  .skku-matching-title { font-size: 22px !important; word-break: keep-all !important; }
+  .skku-checkbox-title { font-size: 15px !important; }
+  .skku-checkbox-desc { font-size: 12px !important; word-break: keep-all !important; }
+  .skku-input-label { font-size: 14px !important; word-break: keep-all !important; }
+  .hide-mobile { display: none !important; }
+  .show-mobile { display: inline !important; }
+  .skku-complete-screen { padding: 48px 16px !important; }
+  .skku-complete-icon-wrap { width: 90px !important; height: 90px !important; margin: 0 auto 36px !important; }
+  .skku-complete-icon { width: 60px !important; height: 60px !important; }
+  .skku-complete-icon svg { width: 28px !important; height: 28px !important; }
+  .skku-complete-title { font-size: 22px !important; font-weight: 800 !important; margin-bottom: 10px !important; letter-spacing: -0.5px !important; word-break: keep-all !important; }
+  .skku-complete-desc { font-size: 14px !important; margin-bottom: 32px !important; line-height: 1.6 !important; }
+  .skku-complete-info { padding: 24px 18px !important; }
+  .skku-complete-info h4 { font-size: 14px !important; margin-bottom: 16px !important; word-break: keep-all !important; }
+  .skku-complete-info p { font-size: 12px !important; margin-bottom: 14px !important; }
+  .skku-complete-email.large { padding: 14px 18px !important; font-size: 14px !important; gap: 10px !important; border-radius: 12px !important; }
+  .skku-complete-email.large svg { width: 18px !important; height: 18px !important; }
+  .skku-expert-card { padding: 20px !important; }
+  .skku-expert-card h4 { font-size: 14px !important; margin-bottom: 16px !important; }
+  .skku-expert-row { font-size: 12px !important; gap: 8px !important; }
+  .skku-expert-row span:first-child { width: 80px !important; }
+  .skku-expert-info { gap: 10px !important; }
+  .skku-matching-criteria { padding: 18px !important; }
+  .skku-matching-criteria h4 { font-size: 13px !important; }
+  .skku-matching-criteria li { font-size: 12px !important; word-break: keep-all !important; overflow-wrap: break-word !important; line-height: 1.6 !important; }
+}
+
+@media screen and (max-width: 400px) {
+  .skku-form-container { padding: 48px 12px 72px !important; }
+  .skku-step-title { font-size: 20px !important; }
+  .skku-step-desc { font-size: 13px !important; }
+  .skku-step-title-ai { font-size: 20px !important; }
+  .skku-option-title { font-size: 14px !important; }
+  .skku-option-desc { font-size: 12px !important; }
+  .skku-option-card { padding: 16px !important; }
+  .skku-request-title { font-size: 14px !important; }
+  .skku-success-title { font-size: 20px !important; }
+  .skku-btn { font-size: 14px !important; padding: 14px 20px !important; }
+}
+
+/* 고지 문구 */
+.skku-notice {
+  font-size: 12px !important;
+  color: var(--skku-text-secondary) !important;
+  text-align: center !important;
+  margin-top: 32px !important;
+  padding-top: 20px !important;
+  border-top: 1px solid var(--skku-border) !important;
+}
+
+/* ========================================
+  13. 캘린더 스타일
+  ======================================== */
+.skku-date-input-wrap {
+  position: relative !important;
+}
+
+.skku-date-input-wrap .skku-input {
+  cursor: pointer !important;
+  padding-right: 44px !important;
+}
+
+.skku-date-icon {
+  position: absolute !important;
+  right: 14px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  color: #9ca3af !important;
+  pointer-events: none !important;
+}
+
+.skku-calendar {
+  display: none !important;
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 16px !important;
+  padding: 20px !important;
+  margin-top: 12px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08) !important;
+  animation: calendarFadeIn 0.2s ease !important;
+}
+
+.skku-calendar.active {
+  display: block !important;
+}
+
+@keyframes calendarFadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.skku-calendar-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-bottom: 20px !important;
+  padding-bottom: 16px !important;
+  border-bottom: 1px solid #f3f4f6 !important;
+}
+
+.skku-calendar-title {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: #111827 !important;
+}
+
+.skku-calendar-nav {
+  width: 36px !important;
+  height: 36px !important;
+  border: none !important;
+  background: #f3f4f6 !important;
+  border-radius: 10px !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: var(--transition) !important;
+  color: #4b5563 !important;
+}
+
+.skku-calendar-nav:hover {
+  background: var(--skku-indigo) !important;
+  color: #ffffff !important;
+}
+
+.skku-calendar-weekdays {
+  display: grid !important;
+  grid-template-columns: repeat(7, 1fr) !important;
+  gap: 4px !important;
+  margin-bottom: 8px !important;
+}
+
+.skku-calendar-weekdays span {
+  text-align: center !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #9ca3af !important;
+  padding: 8px 0 !important;
+}
+
+.skku-calendar-weekdays span:first-child {
+  color: #ef4444 !important;
+}
+
+.skku-calendar-weekdays span:last-child {
+  color: #3b82f6 !important;
+}
+
+.skku-calendar-days {
+  display: grid !important;
+  grid-template-columns: repeat(7, 1fr) !important;
+  gap: 4px !important;
+}
+
+.skku-calendar-day {
+  aspect-ratio: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #374151 !important;
+  border-radius: 10px !important;
+  cursor: pointer !important;
+  transition: var(--transition) !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+.skku-calendar-day:hover:not(.disabled):not(.empty) {
+  background: var(--skku-indigo-light) !important;
+  color: var(--skku-indigo) !important;
+}
+
+.skku-calendar-day.today {
+  background: #f3f4f6 !important;
+  font-weight: 700 !important;
+}
+
+.skku-calendar-day.selected {
+  background: var(--skku-indigo) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+.skku-calendar-day.disabled {
+  color: #d1d5db !important;
+  cursor: not-allowed !important;
+}
+
+.skku-calendar-day.empty {
+  cursor: default !important;
+}
+
+.skku-calendar-day.sunday {
+  color: #ef4444 !important;
+}
+
+.skku-calendar-day.saturday {
+  color: #3b82f6 !important;
+}
+
+.skku-calendar-day.sunday.disabled,
+.skku-calendar-day.saturday.disabled {
+  opacity: 0.4 !important;
+}
+
+.skku-calendar-day.selected.sunday,
+.skku-calendar-day.selected.saturday {
+  color: #ffffff !important;
+}
+
+/* ========================================
+  2026.12.17 단계 줄이기: 한 화면에 두 질문 · 요청 예시 칩
+  ======================================== */
+.skku-sub-q { display: flex !important; align-items: center !important; gap: 10px !important; font-size: 18px !important; font-weight: 700 !important; color: #111827 !important; margin: 0 0 16px !important; scroll-margin-top: 160px !important; }
+.skku-sub-q-next { margin-top: 44px !important; }
+.skku-sub-q-num { display: inline-flex !important; align-items: center !important; justify-content: center !important; flex: none !important; width: 26px !important; height: 26px !important; border-radius: 50% !important; background: var(--skku-indigo-light) !important; color: var(--skku-indigo) !important; font-size: 14px !important; font-weight: 800 !important; }
+.skku-sub-q.done .skku-sub-q-num { background: var(--skku-indigo) !important; color: #ffffff !important; font-size: 0 !important; }
+.skku-sub-q.done .skku-sub-q-num::after { content: '\2713'; font-size: 14px; }
+.skku-sub-q.need { animation: skkuNeed 0.9s ease 2; }
+@keyframes skkuNeed { 0%, 100% { color: #111827; } 50% { color: var(--skku-indigo); } }
+.skku-options-grid.skku-grid-2 { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 12px !important; }
+.skku-grid-2 .skku-option-card { padding: 20px 22px !important; display: flex !important; flex-direction: column !important; justify-content: center !important; }
+.skku-grid-2 .skku-option-title { margin-bottom: 0 !important; }
+.skku-grid-2 .skku-option-card:has(.skku-option-desc), .skku-grid-2 .skku-option-card:has(.skku-option-input) { grid-column: 1 / -1 !important; }
+.skku-grid-2 .skku-option-card:has(.skku-option-desc) .skku-option-title { margin-bottom: 6px !important; }
+.skku-request-required.skku-request-optional { background: var(--skku-indigo-light) !important; color: var(--skku-indigo) !important; }
+.skku-chip-row { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; margin: 0 0 12px !important; }
+.skku-chip-row:empty { display: none !important; }
+.skku-chip { border: 1px solid #d6e2fd !important; background: #ffffff !important; color: var(--skku-indigo) !important; font-size: 14px !important; font-weight: 600 !important; padding: 8px 13px !important; border-radius: 999px !important; cursor: pointer !important; line-height: 1.2 !important; font-family: inherit !important; }
+.skku-chip.on { background: var(--skku-indigo) !important; border-color: var(--skku-indigo) !important; color: #ffffff !important; }
+@media screen and (max-width: 640px) {
+  .skku-sub-q { font-size: 16px !important; }
+  .skku-sub-q-next { margin-top: 36px !important; }
+  .skku-options-grid.skku-grid-2 { gap: 10px !important; }
+  .skku-grid-2 .skku-option-card { padding: 16px 14px !important; }
+}
+</style>
+
+<div class="skku-consulting">
+  <!-- 인트로 화면 (타이핑 효과형) - 비활성화 -->
+  <div class="skku-intro-screen" id="introScreen" style="display: none;">
+    <div class="skku-intro-typing-wrap">
+      <div class="skku-intro-typing-text" id="typingText">
+        <span id="typingContent"></span><span class="skku-intro-typing-cursor"></span>
+      </div>
+      
+      <div class="skku-intro-sub-badges" id="introBadges">
+        <div class="skku-intro-sub-badge">
+          <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          전공 전문가 직접 참여
+        </div>
+        <div class="skku-intro-sub-badge">
+          <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          생성형 AI 미사용
+        </div>
+        <div class="skku-intro-sub-badge">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          보안 작업 후 자료 폐기
+        </div>
+        <div class="skku-intro-sub-badge">
+          <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+          카피킬러 유사도 15% 미만 관리
+        </div>
+      </div>
+      
+      <div class="skku-intro-progress-bar" id="introProgress">
+        <div class="skku-intro-progress-fill" id="introProgressFill"></div>
+      </div>
+    </div>
+    
+    <div class="skku-intro-countdown-full" id="introCountdownFull">3</div>
+    
+    <p class="skku-intro-footer">
+      본 서비스는 관련 법령과 학술 제도를 준수하는 범위 내에서 컨설팅 형태로 제공됩니다
+    </p>
+  </div>
+
+  <!-- 진행 표시 바 (숨김) -->
+  <!--
+  <div class="skku-progress-wrap">
+    <div class="skku-progress-inner">
+      <div class="skku-progress-info">
+        <span class="skku-progress-step" id="progressStepText">STEP 1 / 9</span>
+        <span class="skku-progress-percent" id="progressPercent">11%</span>
+      </div>
+      <div class="skku-progress-bar">
+        <div class="skku-progress-fill" id="progressFill" style="width: 11%"></div>
+      </div>
+    </div>
+  </div>
+  -->
+
+  <!-- 메인 폼 컨테이너 -->
+  <div class="skku-form-container">
+    
+    <!-- STEP 1: 컨설팅 종류 선택 -->
+    <div class="skku-step active" id="step1">
+      <div class="skku-step-header">
+        <span class="skku-step-label">STEP 1 / 5</span>
+        <h2 class="skku-step-title">필요한 컨설팅 분야를 선택해 주세요</h2>
+        <p class="skku-step-desc">의뢰 분야를 선택하시면 <br class="show-mobile">목적과 요청사항에 적합한 전문가를 연결해 드립니다.</p>
+      </div>
+      <div class="skku-options-grid" id="step1Options">
+        <div class="skku-option-card" data-value="논문 컨설팅">
+          <div class="skku-option-title">논문 컨설팅</div>
+          <div class="skku-option-desc">연구 주제와 진행 단계에 맞춰 전공 전문가가 참여하여 <br class="show-mobile">논문 구성과 문장 완성도를 높이는 컨설팅</div>
+        </div>
+        <div class="skku-option-card" data-value="대학·대학원 과제">
+          <div class="skku-option-title">대학·대학원 과제</div>
+          <div class="skku-option-desc">대학, 일반·특수대학원, 사이버대, 학점은행제 <br class="show-mobile">다양한 과제를 분야별 전문 컨설팅으로 지원합니다.</div>
+        </div>
+        <div class="skku-option-card" data-value="AI 작성률 검사·개선">
+          <div class="skku-option-title">AI 작성률 검사·개선</div>
+          <div class="skku-option-desc">카피클린 정밀 분석을 통해 AI 작성률 및 AI Pattern을 진단하고 <br class="show-mobile">AI Pattern 정밀 개선을 지원합니다.</div>
+        </div>
+        <div class="skku-option-card" data-value="문서 교정·교열">
+          <div class="skku-option-title">문서 교정·교열</div>
+          <div class="skku-option-desc">문장의 흐름과 표현을 정리하고 구조를 다듬어 <br class="show-mobile">문서 완성도를 높일 수 있도록 지원합니다.</div>
+        </div>
+        <div class="skku-option-card" data-value="데이터·통계분석">
+          <div class="skku-option-title">데이터·통계분석</div>
+          <div class="skku-option-desc">연구 목적에 맞는 통계분석과 모델링으로 <br class="show-mobile">해석 가능한 분석 결과 도출을 지원합니다.</div>
+        </div>
+        <div class="skku-option-card" data-value="설문조사·데이터 수집">
+          <div class="skku-option-title">설문조사·데이터 수집</div>
+          <div class="skku-option-desc">조사 목적에 맞는 설문 문항 설계부터 <br class="show-mobile">데이터 수집과 정리까지 지원합니다.</div>
+        </div>
+        <div class="skku-option-card" data-value="기타">
+          <div class="skku-option-title">기타 맞춤형 컨설팅</div>
+          <div class="skku-option-desc">필요한 지원 내용이나 현재 고민되는 부분을 <br class="show-mobile">자유롭게 작성해 주세요. <br class="hide-mobile">입력해 주신 내용을 바탕으로 <br class="show-mobile">적합한 전문가 매칭이 진행됩니다.</div>
+          <div class="skku-option-input">
+            <textarea class="skku-textarea" id="step1OtherInput" data-ph-desktop="전 분야 전문가 보유중으로 필요하신 지원 내용을 자유롭게 작성해주세요." data-ph-mobile="전 분야 전문가 보유중으로&#10;필요하신 지원 내용을 자유롭게 작성해주세요." placeholder="전 분야 전문가 보유중으로 필요하신 지원 내용을 자유롭게 작성해주세요."></textarea>
+            <button class="skku-btn skku-btn-next skku-btn-inline" onclick="handleStep1Next()">다음</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: 작업 유형 + 현재 진행 단계 (2026.12.17 두 화면을 한 화면으로) -->
+    <div class="skku-step" id="step2">
+      <div class="skku-step-header">
+        <span class="skku-step-label">STEP 2 / 5</span>
+        <h2 class="skku-step-title">작업 유형과 <br class="show-mobile">현재 진행 단계를 골라 주세요</h2>
+        <p class="skku-step-desc" id="step2Desc">두 가지를 고르시면 <br class="show-mobile">바로 다음 단계로 넘어갑니다.</p>
+      </div>
+      <div class="skku-sub-q" id="step2QA"><span class="skku-sub-q-num">1</span>도움이 필요한 작업 유형</div>
+      <div class="skku-options-grid skku-grid-2" id="step2Options"></div>
+      <div class="skku-sub-q skku-sub-q-next" id="step2QB"><span class="skku-sub-q-num">2</span>현재 진행 단계</div>
+      <div class="skku-options-grid" id="step4Options">
+        <div class="skku-option-card" data-value="아직 시작하지 않음">
+          <div class="skku-option-title">아직 시작 전</div>
+          <div class="skku-option-desc">주제만 있거나 <br class="show-mobile">진행 방향이 정리되지 않은 상태</div>
+        </div>
+        <div class="skku-option-card" data-value="아이디어·메모 단계">
+          <div class="skku-option-title">아이디어·메모 단계</div>
+          <div class="skku-option-desc">기본 아이디어만 있고 <br class="show-mobile">구조화되지 않은 상태</div>
+        </div>
+        <div class="skku-option-card" data-value="초안 일부 작성">
+          <div class="skku-option-title">초안 일부 작성</div>
+          <div class="skku-option-desc">일부 작성했으나 <br class="show-mobile">전체 구조나 흐름이 정리되지 않은 상태</div>
+        </div>
+        <div class="skku-option-card" data-value="작성 진행 상태">
+          <div class="skku-option-title">작성 진행 중</div>
+          <div class="skku-option-desc">전체 초안은 있으나 <br class="show-mobile">구조 보완이나 내용 정리가 필요한 상태</div>
+        </div>
+        <div class="skku-option-card" data-value="피드백·코멘트 반영 필요">
+          <div class="skku-option-title">피드백 반영 단계</div>
+          <div class="skku-option-desc">지도교수·상사·심사자의 <br class="show-mobile">수정 요청을 받은 상태</div>
+        </div>
+        <div class="skku-option-card" data-value="최종본에 대한 검토 필요">
+          <div class="skku-option-title">최종 점검 단계</div>
+          <div class="skku-option-desc">AI 유사도·표절률·완성도 등 <br class="show-mobile">최종 검토가 필요한 상태</div>
+        </div>
+      </div>
+      <div class="skku-nav-buttons">
+        <button class="skku-btn skku-btn-back" onclick="goToStep(1)">이전</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: 전공 분야 + 희망 일정 (2026.12.17 두 화면을 한 화면으로) -->
+    <div class="skku-step" id="step3">
+      <div class="skku-step-header">
+        <span class="skku-step-label">STEP 3 / 5</span>
+        <h2 class="skku-step-title">전공 분야와 <br class="show-mobile">희망 일정을 골라 주세요</h2>
+        <p class="skku-step-desc">의뢰 주제에 맞는 전공 전문가가 <br class="show-mobile">일정에 맞춰 배정됩니다.</p>
+      </div>
+      <div class="skku-sub-q" id="step3QA"><span class="skku-sub-q-num">1</span>전공 및 연구 분야</div>
+      <div class="skku-options-grid skku-grid-2" id="step3Options">
+        <div class="skku-option-card" data-value="경영·경제·정책·행정">
+          <div class="skku-option-title">경영·경제·정책·행정·금융·인사</div>
+        </div>
+        <div class="skku-option-card" data-value="자연과학·데이터·통계분석">
+          <div class="skku-option-title">인문·사회·교육·문화·정치</div>
+        </div>
+        <div class="skku-option-card" data-value="인문·사회·교육·문화">
+          <div class="skku-option-title">자연과학·데이터·통계·분석</div>
+        </div>
+        <div class="skku-option-card" data-value="의학·보건·간호">
+          <div class="skku-option-title">의학·보건·간호</div>
+        </div>
+        <div class="skku-option-card" data-value="공학·IT·산업기술">
+          <div class="skku-option-title">공학·IT·산업기술</div>
+        </div>
+        <div class="skku-option-card" data-value="예술·디자인·스포츠·예체능">
+          <div class="skku-option-title">예술·디자인·스포츠·무용·음악·예체능</div>
+        </div>
+        <div class="skku-option-card" data-value="기타">
+          <div class="skku-option-title">기타 분야·전공 상담 문의</div>
+          <div class="skku-option-input">
+            <textarea class="skku-textarea" id="step3OtherInput" placeholder="전공 분야를 직접 입력해 주세요."></textarea>
+            <button class="skku-btn skku-btn-next skku-btn-inline" onclick="handleStep3Next()">다음</button>
+          </div>
+        </div>
+      </div>
+      <div class="skku-sub-q skku-sub-q-next" id="step3QB"><span class="skku-sub-q-num">2</span>언제까지 결과가 필요하신가요?</div>
+      <div class="skku-options-grid" id="step5Options">
+        <div class="skku-option-card" data-value="초긴급 진행 (1~3일 이내)">
+          <div class="skku-option-title">초긴급 진행 (1~3일 이내)</div>
+          <div class="skku-option-desc">최대한 빠른 결과가 필요한 일정</div>
+        </div>
+        <div class="skku-option-card" data-value="빠른 진행 (3~7일 이내)">
+          <div class="skku-option-title">빠른 진행 (3~7일 이내)</div>
+          <div class="skku-option-desc">단기간 내 결과가 필요한 일정</div>
+        </div>
+        <div class="skku-option-card" data-value="집중 진행 (7~10일 이내)">
+          <div class="skku-option-title">집중 진행 (7~10일 이내)</div>
+          <div class="skku-option-desc">비교적 빠른 일정으로 진행</div>
+        </div>
+        <div class="skku-option-card" data-value="일반 일정 (약 2주 이내)">
+          <div class="skku-option-title">일반 일정 (약 2주 이내)</div>
+          <div class="skku-option-desc">표준 일정으로 진행 가능</div>
+        </div>
+        <div class="skku-option-card" data-value="여유 일정 (1개월 이상)">
+          <div class="skku-option-title">여유 일정 (1개월 이상)</div>
+          <div class="skku-option-desc">일정에 여유를 두고 진행</div>
+        </div>
+        <div class="skku-option-card" data-value="원하는 완료일 직접 입력">
+          <div class="skku-option-title">원하는 완료일 직접 입력</div>
+          <div class="skku-option-desc">특정 날짜에 맞춰 진행</div>
+          <div class="skku-option-input">
+            <div class="skku-date-input-wrap">
+              <input type="text" class="skku-input" id="step5DateInput" placeholder="날짜를 선택해 주세요" readonly>
+              <svg class="skku-date-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div class="skku-calendar" id="skkuCalendar">
+              <div class="skku-calendar-header">
+                <button type="button" class="skku-calendar-nav" id="calendarPrev">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <span class="skku-calendar-title" id="calendarTitle">2026년 1월</span>
+                <button type="button" class="skku-calendar-nav" id="calendarNext">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              </div>
+              <div class="skku-calendar-weekdays">
+                <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+              </div>
+              <div class="skku-calendar-days" id="calendarDays"></div>
+            </div>
+            <button class="skku-btn skku-btn-next skku-btn-inline" onclick="handleStep5Next()">다음</button>
+          </div>
+        </div>
+        <div class="skku-option-card" data-value="전문가와 일정 협의">
+          <div class="skku-option-title">전문가와 일정 협의</div>
+          <div class="skku-option-desc">일정이 확정되지 않아 <br class="show-mobile">전문가 상담부터 진행하고 싶습니다</div>
+        </div>
+      </div>
+      <div class="skku-nav-buttons">
+        <button class="skku-btn skku-btn-back" onclick="goToStep(2)">이전</button>
+      </div>
+    </div>
+
+    <!-- STEP 6: AI 요약 -->
+    <div class="skku-step" id="step6">
+      <div class="skku-step-header-ai">
+        <span class="skku-step-label">STEP 4 / 5</span>
+        <h2 class="skku-step-title-ai">고르신 내용을 <br class="show-mobile">이렇게 정리했어요</h2>
+        <p class="skku-step-desc-ai">자세한 요청을 적어 주시면 <br class="show-mobile">담당 전문가가 더 정확하게 준비합니다.</p>
+      </div>
+      
+      <div class="skku-summary-card-new" id="summaryCard">
+        <div class="skku-summary-toggle" onclick="toggleSummaryCard()">
+          <div class="skku-summary-toggle-left">
+            <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 2L14.5 9H22L16 14L18.5 21L12 17L5.5 21L8 14L2 9H9.5L12 2Z"/></svg>
+            <span class="skku-summary-toggle-title" id="summary-category-name">논문 컨설팅</span>
+          </div>
+          <div class="skku-summary-toggle-arrow">
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+        </div>
+        
+        <div class="skku-summary-content">
+          <div class="skku-summary-content-inner">
+            <div class="skku-summary-list">
+              <div class="skku-summary-item-new">
+                <span class="skku-summary-q">어떤 종류의 컨설팅을 원하시나요?</span>
+                <div class="skku-summary-a"><span id="summary-type">-</span></div>
+              </div>
+              <div class="skku-summary-item-new">
+                <span class="skku-summary-q">도움이 필요한 작업 유형은 무엇인가요?</span>
+                <div class="skku-summary-a"><span id="summary-work">-</span></div>
+              </div>
+              <div class="skku-summary-item-new">
+                <span class="skku-summary-q">현재 작업은 어느 정도 진행되었나요?</span>
+                <div class="skku-summary-a"><span id="summary-status">-</span></div>
+              </div>
+              <div class="skku-summary-item-new">
+                <span class="skku-summary-q">희망하시는 완료 일정은 언제인가요?</span>
+                <div class="skku-summary-a"><span id="summary-schedule">-</span></div>
+              </div>
+            </div>
+
+            <div class="skku-edit-btn-wrap">
+              <button class="skku-btn-edit-inline" onclick="openEditModal()">요청 내용 수정하기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skku-matching-criteria">
+        <h4>전문가 매칭 기준</h4>
+        <ul>
+          <li>해당 분야 전공 기반 및 실제 수행 이력 보유 전문가</li>
+          <li>유사 프로젝트 리뷰 평가 상위 3% 이내 전문가</li>
+          <li>의뢰자 소통 역량 종합 평가 상위 3% 이내 전문가</li>
+        </ul>
+      </div>
+
+      <div class="skku-request-input-wrap">
+        <div class="skku-request-label">
+          <span class="skku-request-required skku-request-optional">선택</span>
+          <span class="skku-request-title">세부 요청 사항을 <br class="show-mobile">자유롭게 적어 주세요.</span>
+        </div>
+      
+        <div class="skku-chip-row" id="step6Chips"></div>
+        <textarea class="skku-textarea skku-request-textarea" id="step6RequestInput" placeholder="예) 석사 논문 3장, 심사 의견 반영이 필요해요. 12월 말 제출이에요."></textarea>
+        <p class="skku-request-error" id="step6RequestError" style="display: none;">정밀 맞춤 매칭을 위한 의뢰 내용 입력</p>
+      </div>
+
+      <div class="skku-nav-buttons">
+        <button class="skku-btn skku-btn-back" onclick="goToStep(3)">이전</button>
+        <div class="skku-btn-spin-wrap">
+          <div class="skku-dots-border"></div>
+          <button class="skku-btn skku-btn-next skku-btn-matching skku-btn-spin-border" id="step6Next">
+            <span class="skku-btn-matching-text">다음</span>
+            <div class="skku-btn-spinner"></div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 8: 연락처 확인 -->
+    <div class="skku-step" id="step8">
+      <div class="skku-step-header">
+        <span class="skku-step-label">STEP 5 / 5</span>
+        <h2 class="skku-step-title">연락처 확인 (최종)</h2>
+        <p class="skku-step-desc">담당 전문가가 <strong>12시간 안에</strong> 연락드릴<br>휴대전화 번호를 남겨 주세요.</p>
+      </div>
+      
+      <p class="skku-contact-old" style="display: none; font-size: 14px; color: var(--skku-text-secondary); margin-bottom: 20px; line-height: 1.6;">
+        입력하신 정보는<br>상담 안내 목적 외에는 사용되지 않습니다.
+      </p>
+
+      <div class="skku-checkbox-group">
+        <div class="skku-checkbox-item checked" data-type="phone" data-required="1">
+          <div class="skku-checkbox-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="skku-checkbox-content">
+            <div class="skku-checkbox-title">휴대전화 번호 <span style="color:#ef4444;font-weight:700;">(필수)</span></div>
+            <div class="skku-checkbox-desc">담당 전문가가 전화 또는 문자로 연락드립니다.</div>
+            <div class="skku-checkbox-input">
+              <input type="tel" class="skku-input" id="phoneInput" placeholder="휴대전화 번호를 입력해 주세요">
+            </div>
+          </div>
+        </div>
+        <div class="skku-checkbox-item checked" data-type="email" data-open="1">
+          <div class="skku-checkbox-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="skku-checkbox-content">
+            <div class="skku-checkbox-title">이메일 <span style="color:#6b7280;font-weight:500;">(선택)</span></div>
+            <div class="skku-checkbox-desc">이메일로도 안내받으실 수 있습니다.</div>
+            <div class="skku-checkbox-input">
+              <input type="email" class="skku-input" id="emailInput" placeholder="이메일 주소를 입력해 주세요">
+              <p class="skku-input-error" id="emailError" style="display:none; color:#ef4444; font-size:13px; margin-top:8px;">이메일 형식을 확인해 주세요 (예: example@email.com)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 개인정보 동의: 2026.12.18 체크 칸 대신 아래 안내 한 줄(대표 승인). 되돌리려면 display:none 을 빼고 updateStep8Button 의 isValid 를 원래대로 -->
+      <div class="skku-privacy-agree" style="display: none; margin-top: 24px; padding: 20px; background: var(--skku-indigo-light); border-radius: var(--skku-radius-sm); border: 1px solid rgba(23, 93, 246, 0.1);">
+        <label class="skku-privacy-checkbox" style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer;">
+          <input type="checkbox" id="privacyAgree" style="width: 20px; height: 20px; margin-top: 2px; accent-color: var(--skku-indigo); cursor: pointer;">
+          <span style="font-size: 14px; color: var(--skku-text); line-height: 1.6;">
+            <strong>[필수]</strong> 개인정보 수집 및 이용에 동의합니다.
+            <button type="button" onclick="openPrivacyModal()" style="background: none; border: none; color: var(--skku-indigo); text-decoration: underline; cursor: pointer; font-size: 14px; padding: 0; margin-left: 4px;">전문보기</button>
+          </span>
+        </label>
+      </div>
+
+      <div class="skku-contact-note">
+        <span class="skku-contact-note-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+        <span class="skku-contact-note-tx"><b>입력하신 연락처는 상담 안내에만 사용합니다.</b><button type="button" onclick="openPrivacyModal()">개인정보처리방침 보기</button></span>
+      </div>
+
+      <div class="skku-nav-buttons">
+        <button class="skku-btn skku-btn-back" onclick="goBackFromContact()">이전</button>
+        <div class="skku-btn-spin-wrap" style="flex: 1;">
+          <div class="skku-dots-border"></div>
+          <button class="skku-btn skku-btn-next skku-btn-spin-border" id="step8Next" disabled>의뢰 접수하기</button>
+        </div>
+      </div>
+      <p style="font-size: 14px; color: var(--skku-text-secondary); text-align: center; margin-top: 12px;">
+        ⚠️ 의뢰 접수 버튼을 눌러야 신청이 완료됩니다.
+      </p>
+    </div>
+
+    <!-- 개인정보처리방침 모달 -->
+    <div id="privacyModal" class="skku-privacy-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 10000; align-items: center; justify-content: center;">
+      <div class="skku-modal-content" style="background: #fff; width: 90%; max-width: 700px; max-height: 80vh; border-radius: var(--skku-radius); overflow: hidden; display: flex; flex-direction: column;">
+        <div class="skku-modal-header" style="padding: 20px 24px; border-bottom: 1px solid var(--skku-border); display: flex; justify-content: space-between; align-items: center;">
+          <h3 style="font-size: 18px; font-weight: 700; color: var(--skku-text);">개인정보처리방침</h3>
+          <button onclick="closePrivacyModal()" style="background: none; border: none; font-size: 24px; cursor: pointer; color: var(--skku-text-secondary);">&times;</button>
+        </div>
+        <div class="skku-modal-body" style="padding: 24px; overflow-y: auto; font-size: 14px; line-height: 1.8; color: var(--skku-text);">
+          <p><strong>성균관컨설팅</strong>(이하 '회사'라 한다)는 개인정보 보호법 제30조에 따라 정보 주체의 개인정보를 보호하고 이와 관련한 고충을 신속하고 원활하게 처리할 수 있도록 하기 위하여 다음과 같이 개인정보 처리지침을 수립, 공개합니다.</p>
+
+          <h4 style="margin-top: 24px; margin-bottom: 12px; font-size: 15px; font-weight: 700;">제1조 (개인정보의 처리목적)</h4>
+          <p>회사는 다음의 목적을 위하여 개인정보를 처리합니다. 처리하고 있는 개인정보는 다음의 목적 이외의 용도로는 이용되지 않으며, 이용 목적이 변경되는 경우에는 개인정보보호법 제18조에 따라 별도의 동의를 받는 등 필요한 조치를 이행할 예정입니다.</p>
+          <p style="margin-top: 8px;">1. 홈페이지 회원 가입 및 관리<br>회원 가입 의사 확인, 회원제 서비스 제공에 따른 본인 식별·인증, 회원자격 유지·관리, 서비스 부정 이용 방지, 각종 고지·통지, 고충 처리 등을 목적으로 개인정보를 처리합니다.</p>
+          <p style="margin-top: 8px;">2. 재화 또는 서비스 제공<br>서비스 제공, 계약서 및 청구서 발송, 콘텐츠 제공, 맞춤서비스 제공, 본인인증, 요금 결제 및 정산 등을 목적으로 개인정보를 처리합니다.</p>
+          <p style="margin-top: 8px;">3. 고충 처리<br>민원인의 신원 확인, 민원사항 확인, 사실조사를 위한 연락·통지, 처리 결과 통보 등의 목적으로 개인정보를 처리합니다.</p>
+
+          <h4 style="margin-top: 24px; margin-bottom: 12px; font-size: 15px; font-weight: 700;">제2조 (개인정보의 처리 및 보유기간)</h4>
+          <p>① 회사는 법령에 따른 개인정보 보유, 이용 기간 또는 정보주체로부터 개인정보를 수집 시에 동의 받은 개인정보 보유, 이용 기간 내에서 개인정보를 처리, 보유합니다.</p>
+          <p style="margin-top: 8px;">② 홈페이지 회원 가입 및 관리 : 사업자/단체 홈페이지 탈퇴 시까지</p>
+          <p style="margin-top: 8px;">③ 재화 또는 서비스 제공 : 재화·서비스 공급완료 및 요금결제·정산 완료 시까지</p>
+
+          <h4 style="margin-top: 24px; margin-bottom: 12px; font-size: 15px; font-weight: 700;">제3조 (개인정보의 제3자 제공)</h4>
+          <p>회사는 정보주체의 개인정보를 제1조(개인정보의 처리목적)에서 명시한 범위 내에서만 처리하며, 정보주체의 동의, 법률의 특별한 규정 등 개인정보 보호법 제17조 및 제18조에 해당하는 경우에만 개인정보를 제3자에게 제공합니다.</p>
+
+          <h4 style="margin-top: 24px; margin-bottom: 12px; font-size: 15px; font-weight: 700;">제4조 (개인정보처리의 위탁)</h4>
+          <p>회사는 원활한 개인정보 업무처리를 위하여 다음과 같이 개인정보 처리업무를 위탁하고 있습니다.</p>
+          <p style="margin-top: 8px;">- 위탁받는 자 (수탁자) : (주)아임웹<br>- 위탁하는 업무의 내용 : 쇼핑몰 호스팅 서비스의 시스템 제공, 마케팅 서비스 및 부가서비스 제공</p>
+
+          <h4 style="margin-top: 24px; margin-bottom: 12px; font-size: 15px; font-weight: 700;">제5조 (정보주체의 권리와 행사 방법)</h4>
+          <p>정보주체는 회사에 대해 언제든지 다음 각 호의 개인정보 보호 관련 권리를 행사할 수 있습니다.</p>
+          <p style="margin-top: 8px;">1. 개인정보 열람 요구<br>2. 오류 등이 있을 경우 정정 요구<br>3. 삭제요구<br>4. 처리정지 요구</p>
+
+          <h4 style="margin-top: 24px; margin-bottom: 12px; font-size: 15px; font-weight: 700;">제6조 (처리하는 개인정보 항목)</h4>
+          <p>회사는 다음의 개인정보 항목을 처리하고 있습니다.</p>
+          <p style="margin-top: 8px;">- 필수항목 : 성명, 연락처(전화번호), 이메일주소<br>- 선택항목 : 의뢰 관련 자료</p>
+
+          <h4 style="margin-top: 24px; margin-bottom: 12px; font-size: 15px; font-weight: 700;">제7조 (개인정보의 파기)</h4>
+          <p>회사는 개인정보 보유 기간의 경과, 처리목적 달성 등 개인정보가 불필요하게 되었을 때에는 지체없이 해당 개인정보를 파기합니다.</p>
+
+          <h4 style="margin-top: 24px; margin-bottom: 12px; font-size: 15px; font-weight: 700;">제8조 (개인정보의 안전성 확보조치)</h4>
+          <p>회사는 개인정보의 안전성 확보를 위해 다음과 같은 조치를 하고 있습니다.</p>
+          <p style="margin-top: 8px;">1. 관리적 조치 : 내부관리계획 수립 및 시행, 정기적 직원 교육<br>2. 기술적 조치 : 개인정보처리시스템 등의 접근 권한 관리, 접근통제시스템 설치, 암호화, 보안프로그램 설치<br>3. 물리적 조치 : 전산실, 자료보관실 등의 접근통제</p>
+
+          <h4 style="margin-top: 24px; margin-bottom: 12px; font-size: 15px; font-weight: 700;">제9조 (개인정보 보호책임자)</h4>
+          <p>회사는 개인정보 처리에 관한 업무를 총괄해서 책임지고, 개인정보 처리와 관련한 정보주체의 불만 처리 및 피해구제 등을 위하여 아래와 같이 개인정보 보호책임자를 지정하고 있습니다.</p>
+          <p style="margin-top: 12px; padding: 16px; background: var(--skku-bg); border-radius: 8px;">
+            <strong>▶ 개인정보 보호책임자</strong><br>
+            성명 : 이채연<br>
+            연락처 : 홈페이지 문의하기 이용
+          </p>
+
+          <h4 style="margin-top: 24px; margin-bottom: 12px; font-size: 15px; font-weight: 700;">제10조 (권익침해 구제 방법)</h4>
+          <p>정보주체는 아래의 기관에 대해 개인정보 침해에 대한 피해구제, 상담 등을 문의하실 수 있습니다.</p>
+          <p style="margin-top: 8px;">1. 개인정보 분쟁조정위원회 : 1833-6972 (www.kopico.go.kr)<br>2. 개인정보침해신고센터 : 118 (privacy.kisa.or.kr)<br>3. 대검찰청 : 1301 (www.spo.go.kr)<br>4. 경찰청 : 182 (ecrm.police.go.kr)</p>
+
+          <h4 style="margin-top: 24px; margin-bottom: 12px; font-size: 15px; font-weight: 700;">제11조 (개인정보 처리방침 시행 및 변경)</h4>
+          <p>이 개인정보 처리방침은 <strong>2026. 02. 05.</strong> 부터 적용됩니다.</p>
+        </div>
+        <div class="skku-modal-footer" style="padding: 16px 24px; border-top: 1px solid var(--skku-border); text-align: center;">
+          <button onclick="closePrivacyModal()" style="padding: 12px 32px; background: var(--skku-indigo); color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer;">확인</button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- STEP 9: 완료 -->
+    <div class="skku-step" id="step9">
+      <div class="skku-complete-screen">
+        <div class="skku-complete-icon-wrap">
+          <div class="skku-complete-dot d1"></div>
+          <div class="skku-complete-dot d2"></div>
+          <div class="skku-complete-dot d3"></div>
+          <div class="skku-complete-dot d4"></div>
+          <div class="skku-complete-dot d5"></div>
+          <div class="skku-complete-dot d6"></div>
+          <div class="skku-complete-dot d7"></div>
+          <div class="skku-complete-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+        </div>
+        <h2 class="skku-complete-title">접수가 <strong>완료</strong>되었습니다.</h2>
+        <p class="skku-complete-desc">담당 전문가가 요청 내용을 확인한 뒤<br><strong>12시간 안에</strong> 연락드립니다.</p>
+        
+        <div class="skku-complete-info">
+          <h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="stroke: var(--skku-indigo); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> 추가 자료는 아래 이메일로  <br class="show-mobile">보내주시면 됩니다.</h4>
+          <div class="skku-complete-email large">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:contact@skkc.co.kr">contact@skkc.co.kr</a>
+            <svg class="skku-email-external" width="18" height="18" viewBox="0 0 24 24" fill="none" style="stroke: var(--skku-indigo); stroke-width: 2;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </div>
+        </div>
+
+        <div class="skku-complete-security">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="stroke: #9ca3af; stroke-width: 2;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          전송해주신 자료는 안전하게 보호되며, 외부로 유출되지 않습니다.
+        </div>
+      </div>
+    </div>
+
+    <!-- 수정용 모달 -->
+    <div class="skku-modal-overlay" id="editModal">
+      <div class="skku-modal">
+        <div class="skku-modal-header">
+          <h3>의뢰 내용 수정</h3>
+          <button class="skku-modal-close" onclick="closeEditModal()">&times;</button>
+        </div>
+        <div class="skku-modal-body">
+          <div class="skku-edit-group">
+            <label class="skku-edit-label">1. 컨설팅 종류 (수정 불가)</label>
+            <input type="text" class="skku-input" id="modalStep1" disabled style="background: #f9fafb;">
+          </div>
+          <div class="skku-edit-group">
+            <label class="skku-edit-label">2. 작업 유형</label>
+            <select class="skku-select" id="modalStep2"></select>
+          </div>
+          <div class="skku-edit-group">
+            <label class="skku-edit-label">3. 전공 분야</label>
+            <select class="skku-select" id="modalStep3">
+              <option value="경영·경제·정책·행정">경영 · 경제 · 정책 · 행정</option>
+              <option value="자연과학·데이터·통계분석">자연과학 · 데이터 · 통계 분석</option>
+              <option value="인문·사회·교육·문화">인문 · 사회 · 교육 · 문화</option>
+              <option value="의학·보건·간호">의학 · 보건 · 간호</option>
+              <option value="공학·IT·산업기술">공학 · IT · 산업기술</option>
+              <option value="예술·디자인·스포츠·예체능">예술 · 디자인 · 스포츠 · 예체능</option>
+              <option value="기타">기타 (직접 입력)</option>
+            </select>
+            <div id="modalStep3OtherWrap" style="display:none; margin-top:10px;">
+              <input type="text" class="skku-input" id="modalStep3Other" placeholder="전공 분야를 입력하세요">
+            </div>
+          </div>
+          <div class="skku-edit-group">
+            <label class="skku-edit-label">4. 현재 진행 상황</label>
+            <select class="skku-select" id="modalStep4">
+              <option value="아직 시작하지 않음">아직 시작하지 않음</option>
+              <option value="아이디어·메모 단계">아이디어·메모 단계</option>
+              <option value="초안 일부 작성">초안 일부 작성</option>
+              <option value="전체 초안 작성 완료">전체 초안 작성 완료</option>
+              <option value="피드백·코멘트 반영 필요">피드백·코멘트 반영 필요</option>
+              <option value="최종본에 대한 검토 필요">최종본에 대한 검토 필요</option>
+              <option value="제출 완료 후 수정·대응 필요">제출 완료 후 수정·대응 필요</option>
+            </select>
+          </div>
+          <div class="skku-edit-group">
+            <label class="skku-edit-label">5. 완료 희망 일정</label>
+            <select class="skku-select" id="modalStep5">
+              <option value="초긴급 착수 (1-3일)">초긴급 착수 (1–3일 이내)</option>
+              <option value="패스트 트랙 (3-7일)">패스트 트랙 (3–7일 이내)</option>
+              <option value="집중 지원 (7-10일)">집중 지원 (7–10일 이내)</option>
+              <option value="일반 일정 (약 2주)">일반 일정 (약 2주 이내)</option>
+              <option value="여유 일정 (1개월 이상)">여유 일정 (1개월 이상)</option>
+              <option value="특정 시점 지정">특정 시점 지정</option>
+              <option value="전문가와 상의">전문가와 상의</option>
+            </select>
+            <div id="modalStep5DateWrap" style="display:none; margin-top:10px;">
+              <input type="text" class="skku-input" id="modalStep5Date" placeholder="일정을 입력하세요 (예: 3월말)">
+            </div>
+          </div>
+        </div>
+        <div class="skku-modal-footer">
+          <button class="skku-modal-btn skku-modal-btn-cancel" onclick="closeEditModal()">취소</button>
+          <button class="skku-modal-btn skku-modal-btn-save" onclick="saveEditModal()">수정 완료</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+console.log('Script loaded!');
+
+(function() {
+  'use strict';
+  
+  console.log('IIFE started');
+  
+  // 구글 스프레드시트 배포 URL (배포 후 여기에 URL을 입력하세요)
+  const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbwAHZekbg5_oXmI3ZFFIrtsDM_rFVYXfd697q_Byhkb3XgVzN8ePxE56P9L1aRejlVFVw/exec";
+  
+  // 폼 데이터 저장
+  const formData = {
+    step1: '',
+    step1Other: '',
+    step2: '',
+    step2Other: '',
+    step3: '',
+    step3Other: '',
+    step4: '',
+    step5: '',
+    step5Date: '',
+    step6Request: '',
+    phone: '',
+    email: '',
+  };
+
+  // STEP 2 옵션 데이터
+  const step2OptionsData = {
+    '논문 컨설팅': [
+      { value: '석사 학위 논문', title: '석사 학위 논문' },
+      { value: '박사 학위 논문', title: '박사 학위 논문' },
+      { value: '학사 졸업 논문', title: '학사 졸업 논문' },
+      { value: '학술지 투고 논문', title: '학술지 투고 논문' },
+      { value: '학업 발표·포스터 논문', title: '학업 발표·포스터 논문' },
+      { value: '연구계획서·프로포절', title: '연구계획서·프로포절' },
+      { value: '지도교수 대응 및 수정보완', title: '지도교수 대응 및 수정보완' }
+    ],
+    '대학·대학원 과제': [
+      { value: '대학교 과제', title: '대학교 과제' },
+      { value: '대학원 과제', title: '대학원 과제' },
+      { value: '방통대·학점은행제 과제', title: '방통대·학점은행제 과제' },
+      { value: '평생교육원·사이버대 과제', title: '평생교육원·사이버대 과제' },
+      { value: '발표 과제(PPT·발표자료 중심)', title: '발표 과제 (PPT·발표자료 중심)' },
+      { value: '과제 수정·피드백 반영 필요', title: '과제 수정·피드백 반영 필요' },
+      { value: '카피킬러 유사도 관리', title: '카피킬러 유사도 관리' }
+    ],
+    'AI 유사도 점검 및 개선': [
+      { value: 'AI 유사도 점검', title: 'AI 유사도 점검' },
+      { value: '문헌 유사도 점검', title: '문헌 유사도 점검' },
+      { value: '유사도 개선 가이드', title: '유사도 개선 가이드' },
+      { value: '카피클린 정밀 분석', title: '카피클린 정밀 분석' }
+    ],
+    '문서 교정·리라이팅 지원': [
+      { value: '초안 구성 및 문서화', title: '초안 구성 및 문서화' },
+      { value: '논리 및 전문성 보강', title: '논리 및 전문성 보강' },
+      { value: '가독성 및 완성도 개선', title: '가독성 및 완성도 개선' },
+      { value: '오타 개선·번역 작업', title: '오타 개선·번역 작업' },
+      { value: '문서 해석 및 요약', title: '문서 해석 및 요약' },
+      { value: '이력서·자기소개서 지원', title: '이력서·자기소개서 지원' },
+      { value: 'AI 유사도 관리', title: 'AI 유사도 관리' }
+    ],
+    'AI 교육·AI 윤리교육 및 AX 컨설팅': [
+      { value: 'AI 강의 의뢰', title: 'AI 강의 의뢰' },
+      { value: 'AI 윤리·책임있는 AI 교육', title: 'AI 윤리·책임있는 AI 교육' },
+      { value: '생성형 AI 실무 교육', title: '생성형 AI 실무 교육' },
+      { value: '맞춤 AI 도입 컨설팅', title: '맞춤 AI 도입 컨설팅' },
+      { value: 'AX 전환 컨설팅', title: 'AX 전환 컨설팅' },
+      { value: '코딩 압축 교육·바이브 코딩', title: '코딩 압축 교육·바이브 코딩' },
+      { value: '웹 개발·MVP 제작', title: '웹 개발·MVP 제작' }
+    ],
+    '산업·공공·연구조직 R&D 지원': [
+      { value: '기업·산업 R&D 및 기술사업화', title: '기업·산업 R&D 및 기술사업화', desc: '기업 연구소, 스타트업, 기술 기반 사업 조직 대상 <br class="show-mobile">R&D 기획, 기술 분석, 사업화 전략 지원' },
+      { value: '정부·공공 연구과제 수행 조직', title: '정부·공공 연구과제 수행 조직', desc: '국책과제, 정책·기술 연구를 수행하는 공공기관 대상 <br class="show-mobile">기획, 수행, 평가 대응 중심 컨설팅' },
+      { value: '공기업·공공기관 혁신 프로젝트', title: '공기업·공공기관 혁신 프로젝트', desc: '공기업, 공공기관, 디지털·AI 혁신 조직 대상 <br class="show-mobile">데이터·AI 기반 업무 및 조직 혁신 지원' },
+      { value: '대학·산학협력·연구실', title: '대학·산학협력·연구실', desc: '대학 연구실, 산학협력단, 교수 연구과제 대상 <br class="show-mobile">학술·산학 연구 및 프로젝트 지원' },
+      { value: '학회·연구단체·전문 협회', title: '학회·연구단체·전문 협회', desc: '학회 운영, 학술행사, 연구성과 확산 조직 대상 <br class="show-mobile">학술·연구 중심 컨설팅' },
+      { value: '기업 연구소·R&D 전담 조직', title: '기업 연구소·R&D 전담 조직', desc: '기업 내 연구소, 기술개발 부서 대상 <br class="show-mobile">기술 전략, 개발 구조 설계, 성과 정리 지원' },
+      { value: '기타 맞춤형 컨설팅 요청', title: '기타 맞춤형 컨설팅 요청', desc: '위 분류에 해당하지 않는 의뢰는 자유롭게 작성해 주세요. <br class="show-mobile">요청 내용에 맞춰 적합한 전문가를 매칭합니다.', hasInput: true }
+    ],
+    /* 2026.12.03 대표 표: 1단계 분야 이름이 바뀌어 새 묶음을 더함(예전 묶음은 그대로) */
+    'AI 작성률 검사·개선': [
+      { value: 'AI 작성률 검사', title: 'AI 작성률 검사' },
+      { value: 'AI Pattern 상세 분석', title: 'AI Pattern 상세 분석' },
+      { value: 'AI 작성률 정밀 개선', title: 'AI 작성률 정밀 개선' },
+      { value: '카피클린 정밀 분석', title: '카피클린 정밀 분석' }
+    ],
+    '문서 교정·교열': [
+      { value: '초안 구성 및 문서화', title: '초안 구성 및 문서화' },
+      { value: '논리 및 전문성 보강', title: '논리 및 전문성 보강' },
+      { value: '가독성 및 완성도 개선', title: '가독성 및 완성도 개선' },
+      { value: '오타 개선·번역 작업', title: '오타 개선·번역 작업' },
+      { value: '문서 해석 및 요약', title: '문서 해석 및 요약' },
+      { value: '이력서·자기소개서 지원', title: '이력서·자기소개서 지원' },
+      { value: 'AI 작성률 관리', title: 'AI 작성률 관리' }
+    ],
+    '데이터·통계분석': [
+      { value: '기술통계·교차분석', title: '기술통계·교차분석' },
+      { value: '회귀·상관·분산분석', title: '회귀·상관·분산분석' },
+      { value: '구조방정식·매개·조절효과', title: '구조방정식·매개·조절효과' },
+      { value: '메타분석·체계적 문헌고찰', title: '메타분석·체계적 문헌고찰' },
+      { value: '질적 자료 분석', title: '질적 자료 분석' },
+      { value: '분석 결과 해석 및 표 정리', title: '분석 결과 해석 및 표 정리' }
+    ],
+    '설문조사·데이터 수집': [
+      { value: '설문 문항 설계', title: '설문 문항 설계' },
+      { value: '설문지 검토 및 수정', title: '설문지 검토 및 수정' },
+      { value: '온라인 설문 제작', title: '온라인 설문 제작' },
+      { value: '설문 응답 수집', title: '설문 응답 수집' },
+      { value: '데이터 정리·코딩', title: '데이터 정리·코딩' },
+      { value: '문헌·자료 수집 및 정리', title: '문헌·자료 수집 및 정리' }
+    ],
+    '기타': [
+      { value: '기타 직접 입력', title: '기타 컨설팅 요청', desc: '1단계에서 입력하신 내용을 <br class="show-mobile">바탕으로 진행됩니다' }
+    ]
+  };
+
+  // 현재 스텝
+  let currentStep = 1;
+  const totalSteps = 9;
+  let initialized = false;
+
+  // 스텝 이동 함수
+  window.goToStep = function(step, skipAnimation) {
+    // 모든 스텝 숨기기
+    document.querySelectorAll('.skku-step').forEach(s => {
+      s.classList.remove('active');
+      s.classList.remove('animate');
+    });
+    
+    // 해당 스텝 표시 (animate 클래스로 전환 애니메이션 적용)
+    const stepId = step === '7_1' ? 'step7_1' : `step${step}`;
+    const targetStep = document.getElementById(stepId);
+    if (targetStep) {
+      targetStep.classList.add('active');
+      // skipAnimation이 true면 애니메이션 없이
+      if (!skipAnimation) {
+        targetStep.classList.add('animate');
+      }
+      currentStep = step;
+      updateProgress();
+      // 스텝 상단으로 스크롤
+      if (!skipAnimation) {
+        targetStep.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  };
+
+  // 진행률 업데이트
+  function updateProgress() {
+    const progressStepText = document.getElementById('progressStepText');
+    const progressPercent = document.getElementById('progressPercent');
+    const progressFill = document.getElementById('progressFill');
+    
+    if (!progressStepText || !progressPercent || !progressFill) return;
+    
+    let stepNum = currentStep;
+    if (currentStep === '7_1') stepNum = 7;
+    if (typeof stepNum === 'string') stepNum = parseInt(stepNum);
+    
+    // STEP 9 (완료) 처리
+    if (stepNum >= 10) {
+      progressStepText.textContent = `COMPLETED`;
+      progressPercent.textContent = `100%`;
+      progressFill.style.width = `100%`;
+      return;
+    }
+    
+    const percent = Math.round((stepNum / totalSteps) * 100);
+    
+    progressStepText.textContent = `STEP ${stepNum} / ${totalSteps}`;
+    progressPercent.textContent = `${percent}%`;
+    progressFill.style.width = `${percent}%`;
+  }
+
+  // 옵션 카드 클릭 이벤트 설정 (자동 다음 단계 이동)
+  function setupOptionCardsAutoNext(containerId, dataKey, nextStepFn) {
+    const container = document.getElementById(containerId);
+    if (!container) {
+      console.log('Container not found:', containerId);
+      return;
+    }
+    
+    // 각 카드에 직접 이벤트 바인딩
+    const cards = container.querySelectorAll('.skku-option-card');
+    cards.forEach(function(card) {
+      card.addEventListener('click', function(e) {
+        // 입력 필드나 버튼 클릭 시 무시
+        if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON') return;
+        
+        // 기존 선택 해제
+        container.querySelectorAll('.skku-option-card').forEach(function(c) {
+          c.classList.remove('selected');
+        });
+        
+        // 새 선택
+        card.classList.add('selected');
+        formData[dataKey] = card.getAttribute('data-value');
+        
+        // "기타"나 추가 입력이 필요한 옵션인 경우 바로 이동하지 않음
+        var hasInput = card.querySelector('.skku-option-input');
+        var cardValue = card.getAttribute('data-value');
+        var needsInput = cardValue === '기타' || cardValue === '특정 시점 지정' || cardValue === '원하는 완료일 직접 입력';   // 2026.12.12 '원하는 완료일 직접 입력'을 누르면 날짜를 고르기 전에 다음 단계로 넘어가던 것 고침(이름이 바뀌어 조건이 맞지 않았음)
+        
+        if (hasInput && needsInput) {
+          // 입력 영역 포커스
+          var input = hasInput.querySelector('textarea, input');
+          if (input) {
+            setTimeout(function() { input.focus(); }, 100);
+          }
+        } else {
+          // 바로 다음 단계로 이동 (약간의 딜레이로 선택 피드백 표시)
+          setTimeout(function() {
+            nextStepFn();
+          }, 300);
+        }
+      });
+    });
+  }
+
+  // STEP 2 옵션 동적 생성
+  function generateStep2Options() {
+    var container = document.getElementById('step2Options');
+    formData.step2 = ''; formData.step2Other = '';   // 2026.12.17 분야를 바꾸면 작업 유형을 다시 고름(한 화면 두 질문)
+    skkuMark('step2QA', false); skkuMark('step2QB', formData.step4);
+    var type = formData.step1;
+    var options = step2OptionsData[type] || [];
+    
+    var html = '';
+    for (var i = 0; i < options.length; i++) {
+      var opt = options[i];
+      html += '<div class="skku-option-card" data-value="' + opt.value + '">';
+      html += '<div class="skku-option-title">' + opt.title + '</div>';
+      if (opt.desc) {
+        html += '<div class="skku-option-desc">' + opt.desc + '</div>';
+      }
+      if (opt.hasInput) {
+        html += '<div class="skku-option-input"><textarea class="skku-textarea" id="step2OtherInput" placeholder="의뢰 내용을 자유롭게 작성해 주세요."></textarea><button class="skku-btn skku-btn-next skku-btn-inline" onclick="handleStep2Next()">다음</button></div>';
+      }
+      html += '</div>';
+    }
+    container.innerHTML = html;
+    
+    // 동적으로 생성된 카드에 이벤트 바인딩
+    var cards = container.querySelectorAll('.skku-option-card');
+    cards.forEach(function(card) {
+      card.addEventListener('click', function(e) {
+        if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON') return;
+        
+        container.querySelectorAll('.skku-option-card').forEach(function(c) {
+          c.classList.remove('selected');
+        });
+        
+        card.classList.add('selected');
+        formData.step2 = card.getAttribute('data-value');
+        
+        var hasInput = card.querySelector('.skku-option-input');
+        var cardValue = card.getAttribute('data-value');
+        var needsInput = cardValue === '기타' || cardValue === '기타 컨설팅 요청';
+        
+        if (hasInput && needsInput) {
+          var input = hasInput.querySelector('textarea, input');
+          if (input) {
+            setTimeout(function() { input.focus(); }, 100);
+          }
+        } else {
+          setTimeout(function() {
+            skkuStep2Check();
+          }, 300);
+        }
+      });
+    });
+  }
+
+  // 요약 업데이트
+  function updateSummary() {
+    var el1 = document.getElementById('summary-category-name');
+    var el2 = document.getElementById('summary-type');
+    var el3 = document.getElementById('summary-work');
+    var el4 = document.getElementById('summary-major');
+    var el5 = document.getElementById('summary-status');
+    var el6 = document.getElementById('summary-schedule');
+    
+    if (el1) el1.textContent = formData.step1 || '컨설팅';
+    if (el2) el2.textContent = formData.step1 || '-';
+    if (el3) el3.textContent = formData.step2 || '-';
+    if (el4) el4.textContent = formData.step3 === '기타' ? (formData.step3Other || '기타') : (formData.step3 || '-');
+    if (el5) el5.textContent = formData.step4 || '-';
+    if (el6) el6.textContent = (formData.step5 === '특정 시점 지정' || formData.step5 === '원하는 완료일 직접 입력') ? (formData.step5Date || formData.step5) : (formData.step5 || '-');   // 2026.12.12 고른 날짜가 요약에 보이게(새 이름도)
+  }
+
+
+  // ===== 2026.12.17 단계 줄이기: 한 화면에 두 질문 =====
+  function skkuMark(id, on) {
+    var el = document.getElementById(id);
+    if (el) el.classList.toggle('done', !!on);
+  }
+  function skkuScrollTo(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - 140;
+    window.scrollTo({ top: y < 0 ? 0 : y, behavior: 'smooth' });
+    el.classList.remove('need'); void el.offsetWidth; el.classList.add('need');
+  }
+  // STEP 2: 작업 유형 + 진행 단계를 다 고르면 STEP 3 으로
+  function skkuStep2Check() {
+    skkuMark('step2QA', formData.step2);
+    skkuMark('step2QB', formData.step4);
+    if (formData.step2 && formData.step4) { goToStep(3); return; }
+    skkuScrollTo(formData.step2 ? 'step2QB' : 'step2QA');
+  }
+  // STEP 3: 전공 + 일정을 다 고르면 STEP 4(요청 내용) 로
+  function skkuStep3Check() {
+    skkuMark('step3QA', formData.step3);
+    skkuMark('step3QB', formData.step5);
+    if (formData.step3 && formData.step5) { updateSummary(); skkuChips(); goToStep(6); return; }
+    skkuScrollTo(formData.step3 ? 'step3QB' : 'step3QA');
+  }
+  // STEP 4: 요청 예시 칩(누르면 글 칸에 더해지고, 다시 누르면 빠짐)
+  var skkuChipData = {
+    '논문 컨설팅': ['심사 의견 반영', '목차 · 구성 점검', '통계 분석 · 결과 해석', '제출 전 최종 점검'],
+    '대학·대학원 과제': ['주제 잡기', '분량 · 형식 맞추기', '참고문헌 정리', '제출 전 최종 점검'],
+    'AI 작성률 검사·개선': ['AI 작성률 낮추기', '카피킬러 결과 확인', '문장 다듬기', '마감이 급해요'],
+    '문서 교정·교열': ['문장 다듬기', '오탈자 · 띄어쓰기', '형식 · 분량 맞추기', '번역 · 요약'],
+    '데이터·통계분석': ['분석 방법 상담', 'SPSS · R 분석', '결과 표 정리', '결과 해석'],
+    '설문조사·데이터 수집': ['설문 문항 만들기', '응답 모으기', '자료 정리 · 코딩', '분석까지 함께']
+  };
+  var skkuChipDefault = ['제출 전 최종 점검', '마감이 급해요', '자료를 먼저 보내고 싶어요'];
+  function skkuChips() {
+    var row = document.getElementById('step6Chips');
+    var ta = document.getElementById('step6RequestInput');
+    if (!row || !ta) return;
+    var list = skkuChipData[formData.step1] || skkuChipDefault;
+    row.innerHTML = '';
+    list.forEach(function(t) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'skku-chip';
+      b.textContent = '+ ' + t;
+      b.addEventListener('click', function() {
+        var parts = ta.value.split(/\s*,\s*/).filter(function(x) { return x.trim() !== ''; });
+        var at = parts.indexOf(t);
+        if (at >= 0) { parts.splice(at, 1); b.classList.remove('on'); b.textContent = '+ ' + t; }
+        else { parts.push(t); b.classList.add('on'); b.textContent = t; }
+        ta.value = parts.join(', ');
+      });
+      row.appendChild(b);
+    });
+  }
+  // STEP 5(연락처)에서 이전: 기타는 1단계로, 나머지는 요청 내용으로
+  window.goBackFromContact = function() {
+    goToStep(formData.step1 === '기타' ? 1 : 6);
+  };
+
+  // 전문가 정보 업데이트 (고정 텍스트 유지 - 더 이상 동적 변경 안 함)
+  function updateExpertInfo() {
+    // 매칭 기준 텍스트는 HTML에 고정되어 있으므로 별도 업데이트 불필요
+  }
+
+  // 요약 카드 토글 함수
+  window.toggleSummaryCard = function() {
+    const card = document.getElementById('summaryCard');
+    card.classList.toggle('open');
+  };
+
+  // 모달 관련 함수
+  window.openEditModal = function() {
+    const modal = document.getElementById('editModal');
+    modal.classList.add('active');
+    
+    // 현재 데이터 채우기
+    document.getElementById('modalStep1').value = formData.step1;
+    
+    // Step 2 옵션 동적 생성
+    const step2Select = document.getElementById('modalStep2');
+    const options = step2OptionsData[formData.step1] || [];
+    step2Select.innerHTML = options.map(opt => `<option value="${opt.value}">${opt.title}</option>`).join('');
+    step2Select.value = formData.step2;
+    
+    // Step 3
+    document.getElementById('modalStep3').value = formData.step3;
+    const step3OtherWrap = document.getElementById('modalStep3OtherWrap');
+    if (formData.step3 === '기타') {
+      step3OtherWrap.style.display = 'block';
+      document.getElementById('modalStep3Other').value = formData.step3Other;
+    } else {
+      step3OtherWrap.style.display = 'none';
+    }
+    
+    // Step 4
+    document.getElementById('modalStep4').value = formData.step4;
+    
+    // Step 5
+    document.getElementById('modalStep5').value = formData.step5;
+    const step5DateWrap = document.getElementById('modalStep5DateWrap');
+    if (formData.step5 === '특정 시점 지정') {
+      step5DateWrap.style.display = 'block';
+      document.getElementById('modalStep5Date').value = formData.step5Date;
+    } else {
+      step5DateWrap.style.display = 'none';
+    }
+    
+    // 모달 내 셀렉트 변경 이벤트 바인딩
+    document.getElementById('modalStep3').onchange = function() {
+      step3OtherWrap.style.display = this.value === '기타' ? 'block' : 'none';
+    };
+    document.getElementById('modalStep5').onchange = function() {
+      step5DateWrap.style.display = this.value === '특정 시점 지정' ? 'block' : 'none';
+    };
+  };
+
+  window.closeEditModal = function() {
+    document.getElementById('editModal').classList.remove('active');
+  };
+
+  window.saveEditModal = function() {
+    formData.step2 = document.getElementById('modalStep2').value;
+    formData.step3 = document.getElementById('modalStep3').value;
+    if (formData.step3 === '기타') {
+      formData.step3Other = document.getElementById('modalStep3Other').value;
+    }
+    formData.step4 = document.getElementById('modalStep4').value;
+    formData.step5 = document.getElementById('modalStep5').value;
+    if (formData.step5 === '특정 시점 지정') {
+      formData.step5Date = document.getElementById('modalStep5Date').value;
+    }
+    
+    updateSummary();
+    closeEditModal();
+    console.log('수정된 데이터:', formData);
+  };
+
+  // 매칭 애니메이션 타이머 저장
+  let matchingTimers = [];
+  let counterInterval = null;
+
+  // 카운터 애니메이션
+  function animateCounter(elementId, start, end, duration) {
+    const element = document.getElementById(elementId);
+    if (!element) return;
+
+    const startTime = performance.now();
+    const range = end - start;
+
+    function updateCounter(currentTime) {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+
+      // easeOutExpo 효과
+      const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+      const current = Math.floor(start + (range * easeProgress));
+
+      element.textContent = current;
+
+      if (progress < 1) {
+        requestAnimationFrame(updateCounter);
+      }
+    }
+
+    requestAnimationFrame(updateCounter);
+  }
+
+  // 매칭 애니메이션 (window에 직접 노출)
+  window.runMatchingAnimation = function() {
+    try {
+      console.log('매칭 애니메이션 시작');
+
+      // 이전 타이머 모두 클리어
+      for (var i = 0; i < matchingTimers.length; i++) {
+        clearTimeout(matchingTimers[i]);
+      }
+      matchingTimers = [];
+      if (counterInterval) {
+        clearInterval(counterInterval);
+        counterInterval = null;
+      }
+
+      // 카운터 초기화
+      var searchedEl = document.getElementById('searchedCount');
+      var matchedEl = document.getElementById('matchedCount');
+      if (searchedEl) searchedEl.textContent = '0';
+      if (matchedEl) matchedEl.textContent = '0';
+
+      // 전문가 도트 초기화
+      for (var i = 1; i <= 5; i++) {
+        var dot = document.getElementById('expertDot' + i);
+        if (dot) dot.classList.remove('found');
+      }
+
+      // 매칭 스텝 초기화
+      var step1 = document.getElementById('matchStep1');
+      var step2 = document.getElementById('matchStep2');
+      var step3 = document.getElementById('matchStep3');
+      var step4 = document.getElementById('matchStep4');
+      
+      console.log('매칭 스텝 요소 확인:', {step1: !!step1, step2: !!step2, step3: !!step3, step4: !!step4});
+
+      if (step1) {
+        step1.classList.remove('done');
+        step1.classList.add('active');
+        var icon1 = step1.querySelector('.skku-matching-step-icon');
+        if (icon1) icon1.innerHTML = '<div class="skku-spinner-small"></div>';
+      }
+      if (step2) {
+        step2.classList.remove('active', 'done');
+        var icon2 = step2.querySelector('.skku-matching-step-icon');
+        if (icon2) icon2.innerHTML = '';
+      }
+      if (step3) {
+        step3.classList.remove('active', 'done');
+        var icon3 = step3.querySelector('.skku-matching-step-icon');
+        if (icon3) icon3.innerHTML = '';
+      }
+      if (step4) {
+        step4.classList.remove('active', 'done');
+        var icon4 = step4.querySelector('.skku-matching-step-icon');
+        if (icon4) icon4.innerHTML = '';
+      }
+      
+      console.log('매칭 스텝 초기화 완료, 타이머 설정 시작');
+
+    // 랜덤 범위 헬퍼 (min~max 정수)
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    // 카운터 랜덤값 생성 (탐색: 점점 증가, 조건부합: 중간에 올랐다 최종 수렴)
+    var s1 = randInt(18, 32);
+    var s2 = randInt(55, 80);
+    var s3 = randInt(110, 150);
+    var s4 = randInt(190, 240);
+    var s5 = randInt(280, 350);
+
+    var m1 = 0;
+    var m2 = randInt(2, 5);
+    var m3 = randInt(6, 10);
+    var m4 = randInt(10, 15);
+    var m5 = randInt(3, 7);
+
+    // 카운터 애니메이션용 변수
+    var searchedTarget = 0;
+    var matchedTarget = 0;
+
+    // 카운터 스텝 1 (500ms)
+    matchingTimers.push(setTimeout(function() {
+      animateCounter('searchedCount', searchedTarget, s1, 800);
+      searchedTarget = s1;
+    }, 500));
+
+    // 카운터 스텝 2 (2000ms)
+    matchingTimers.push(setTimeout(function() {
+      animateCounter('searchedCount', searchedTarget, s2, 800);
+      animateCounter('matchedCount', matchedTarget, m2, 800);
+      searchedTarget = s2;
+      matchedTarget = m2;
+    }, 2000));
+
+    // 카운터 스텝 3 (4000ms)
+    matchingTimers.push(setTimeout(function() {
+      animateCounter('searchedCount', searchedTarget, s3, 800);
+      animateCounter('matchedCount', matchedTarget, m3, 800);
+      searchedTarget = s3;
+      matchedTarget = m3;
+    }, 4000));
+
+    // 카운터 스텝 4 (6000ms)
+    matchingTimers.push(setTimeout(function() {
+      animateCounter('searchedCount', searchedTarget, s4, 800);
+      animateCounter('matchedCount', matchedTarget, m4, 800);
+      searchedTarget = s4;
+      matchedTarget = m4;
+    }, 6000));
+
+    // 카운터 스텝 5 (8000ms)
+    matchingTimers.push(setTimeout(function() {
+      animateCounter('searchedCount', searchedTarget, s5, 800);
+      animateCounter('matchedCount', matchedTarget, m5, 800);
+    }, 8000));
+
+    // 전문가 도트 발견 애니메이션
+    matchingTimers.push(setTimeout(function() {
+      var d = document.getElementById('expertDot1');
+      if (d) d.classList.add('found');
+    }, 2500));
+    matchingTimers.push(setTimeout(function() {
+      var d = document.getElementById('expertDot2');
+      if (d) d.classList.add('found');
+    }, 3200));
+    matchingTimers.push(setTimeout(function() {
+      var d = document.getElementById('expertDot3');
+      if (d) d.classList.add('found');
+    }, 4500));
+    matchingTimers.push(setTimeout(function() {
+      var d = document.getElementById('expertDot4');
+      if (d) d.classList.add('found');
+    }, 5800));
+    matchingTimers.push(setTimeout(function() {
+      var d = document.getElementById('expertDot5');
+      if (d) d.classList.add('found');
+    }, 7000));
+
+    // 즉시 테스트 (0.5초 후)
+    console.log('타이머 테스트 시작 - 0.5초 후 콘솔에 메시지 출력 예정');
+    var testTimer = setTimeout(function() {
+      console.log('>>> 테스트 타이머 실행됨! setTimeout이 정상 동작함');
+    }, 500);
+    matchingTimers.push(testTimer);
+
+    // 매칭 단계 1 완료 (2초)
+    matchingTimers.push(setTimeout(function() {
+      console.log('매칭 단계 1 완료');
+      var el = document.getElementById('matchStep1');
+      var nextEl = document.getElementById('matchStep2');
+      if (el) {
+        el.classList.remove('active');
+        el.classList.add('done');
+        var icon = el.querySelector('.skku-matching-step-icon');
+        if (icon) icon.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>';
+      }
+      if (nextEl) {
+        nextEl.classList.add('active');
+        var nextIcon = nextEl.querySelector('.skku-matching-step-icon');
+        if (nextIcon) nextIcon.innerHTML = '<div class="skku-spinner-small"></div>';
+      }
+    }, 2000));
+
+    // 매칭 단계 2 완료 (4초)
+    matchingTimers.push(setTimeout(function() {
+      console.log('매칭 단계 2 완료');
+      var el = document.getElementById('matchStep2');
+      var nextEl = document.getElementById('matchStep3');
+      if (el) {
+        el.classList.remove('active');
+        el.classList.add('done');
+        var icon = el.querySelector('.skku-matching-step-icon');
+        if (icon) icon.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>';
+      }
+      if (nextEl) {
+        nextEl.classList.add('active');
+        var nextIcon = nextEl.querySelector('.skku-matching-step-icon');
+        if (nextIcon) nextIcon.innerHTML = '<div class="skku-spinner-small"></div>';
+      }
+    }, 4000));
+
+    // 매칭 단계 3 완료 (6초)
+    matchingTimers.push(setTimeout(function() {
+      console.log('매칭 단계 3 완료');
+      var el = document.getElementById('matchStep3');
+      var nextEl = document.getElementById('matchStep4');
+      if (el) {
+        el.classList.remove('active');
+        el.classList.add('done');
+        var icon = el.querySelector('.skku-matching-step-icon');
+        if (icon) icon.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>';
+      }
+      if (nextEl) {
+        nextEl.classList.add('active');
+        var nextIcon = nextEl.querySelector('.skku-matching-step-icon');
+        if (nextIcon) nextIcon.innerHTML = '<div class="skku-spinner-small"></div>';
+      }
+    }, 6000));
+
+    // 매칭 단계 4 완료 (8초)
+    matchingTimers.push(setTimeout(function() {
+      console.log('매칭 단계 4 완료');
+      var el = document.getElementById('matchStep4');
+      if (el) {
+        el.classList.remove('active');
+        el.classList.add('done');
+        var icon = el.querySelector('.skku-matching-step-icon');
+        if (icon) icon.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>';
+      }
+    }, 8000));
+
+    // 매칭 완료 후 다음 스텝으로 (10초)
+    matchingTimers.push(setTimeout(function() {
+      console.log('매칭 완료, 다음 단계로 이동');
+      goToStep('7_1');
+      updateExpertInfo();
+    }, 10000));
+    
+    console.log('모든 타이머 설정 완료, 총 타이머 수:', matchingTimers.length);
+    } catch (e) {
+      console.error('runMatchingAnimation 에러:', e);
+    }
+  };
+
+  // 기존 호출을 위한 alias
+  var runMatchingAnimation = window.runMatchingAnimation;
+
+  // 체크박스 아이템 설정
+  function setupCheckboxItems() {
+    const checkboxItems = document.querySelectorAll('.skku-checkbox-item');
+    const nextBtn = document.getElementById('step8Next');
+    
+    checkboxItems.forEach(item => {
+      item.addEventListener('click', function(e) {
+        if (e.target.tagName === 'INPUT') return; // 입력 필드 클릭 시 무시
+        
+        if (this.getAttribute('data-required') === '1' || this.getAttribute('data-open') === '1') { this.classList.add('checked'); var reqIn = this.querySelector('input'); if (reqIn) reqIn.focus(); updateStep8Button(); return; }   // 2026.12.12 휴대전화 번호는 필수(대표 '이메일만 말고 연락처도'): 끌 수 없음
+        this.classList.toggle('checked');
+        updateStep8Button();
+      });
+    });
+    
+    // 입력 필드 변경 감지
+    const phoneInput = document.getElementById('phoneInput');
+    const emailInput = document.getElementById('emailInput');
+    const emailError = document.getElementById('emailError');
+    
+    if (phoneInput) {
+      phoneInput.addEventListener('input', function() {
+        // 전화번호 자동 포맷팅
+        let value = this.value.replace(/[^0-9]/g, ''); // 숫자만 추출
+        
+        if (value.length > 11) {
+          value = value.slice(0, 11); // 최대 11자리
+        }
+        
+        // 010-1234-5678 형식으로 자동 변환
+        if (value.length > 7) {
+          this.value = value.slice(0, 3) + '-' + value.slice(3, 7) + '-' + value.slice(7);
+        } else if (value.length > 3) {
+          this.value = value.slice(0, 3) + '-' + value.slice(3);
+        } else {
+          this.value = value;
+        }
+        
+        formData.phone = this.value;
+        updateStep8Button();
+      });
+    }
+    
+    if (emailInput) {
+      emailInput.addEventListener('input', function() {
+        formData.email = this.value;
+        
+        // 이메일 형식 검사
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const isValid = emailRegex.test(this.value);
+        
+        if (this.value && !isValid) {
+          emailError.style.display = 'block';
+          this.style.borderColor = '#ef4444';
+        } else {
+          emailError.style.display = 'none';
+          this.style.borderColor = '';
+        }
+        
+        updateStep8Button();
+      });
+      
+      // 포커스 아웃 시에도 검사
+      emailInput.addEventListener('blur', function() {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const isValid = emailRegex.test(this.value);
+        
+        if (this.value && !isValid) {
+          emailError.style.display = 'block';
+          this.style.borderColor = '#ef4444';
+        }
+      });
+    }
+  }
+
+  // 개인정보처리방침 모달 함수 (전역 노출)
+  window.openPrivacyModal = function() {
+    console.log('개인정보처리방침 모달 열기');
+    var modal = document.getElementById('privacyModal');
+    if (modal) {
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+  };
+
+  window.closePrivacyModal = function() {
+    console.log('개인정보처리방침 모달 닫기');
+    var modal = document.getElementById('privacyModal');
+    if (modal) {
+      modal.style.display = 'none';
+      document.body.style.overflow = '';
+    }
+  };
+
+  // 모달 외부 클릭 시 닫기 (초기화 후 바인딩)
+  function bindPrivacyModalEvents() {
+    var privacyModal = document.getElementById('privacyModal');
+    if (privacyModal) {
+      privacyModal.addEventListener('click', function(e) {
+        if (e.target === privacyModal) {
+          window.closePrivacyModal();
+        }
+      });
+    }
+  }
+
+  // 페이지 로드 시 모달 이벤트 바인딩
+  setTimeout(bindPrivacyModalEvents, 100);
+
+  function updateStep8Button() {
+    const nextBtn = document.getElementById('step8Next');
+    const phoneChecked = document.querySelector('.skku-checkbox-item[data-type="phone"]').classList.contains('checked');
+    const emailChecked = document.querySelector('.skku-checkbox-item[data-type="email"]').classList.contains('checked');
+    const phoneValue = document.getElementById('phoneInput').value;
+    const emailValue = document.getElementById('emailInput').value;
+    const privacyChecked = document.getElementById('privacyAgree')?.checked || false;
+
+    // 이메일 유효성 검사
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const isEmailValid = !emailValue || emailRegex.test(emailValue);
+
+    // 전화번호 유효성 검사 (최소 10자리)
+    const phoneDigits = phoneValue.replace(/[^0-9]/g, '');
+    const isPhoneValid = phoneDigits.length >= 10;
+
+    const contactValid = !!(phoneValue && isPhoneValid) && (!emailChecked || !emailValue || isEmailValid);   // 2026.12.12 휴대전화 번호 필수 · 이메일은 선택(적었으면 형식 확인)
+    const isValid = contactValid;   // 2026.12.18 개인정보 동의 칸 대신 안내 한 줄(대표 승인)
+    nextBtn.disabled = !isValid;
+
+    const spinWrap = nextBtn.closest('.skku-btn-spin-wrap');
+    if (spinWrap) {
+      const dotsBorder = spinWrap.querySelector('.skku-dots-border');
+      if (dotsBorder) {
+        dotsBorder.style.opacity = isValid ? '0.85' : '0';
+      }
+    }
+  }
+
+  // STEP 1 기타 입력 후 다음 이동 → 8단계로 바로 이동
+  window.handleStep1Next = function() {
+    formData.step1Other = document.getElementById('step1OtherInput')?.value || '';
+    goToStep(8);
+  };
+
+  // STEP 2 기타 입력 후 다음 이동
+  window.handleStep2Next = function() {
+    const otherInput = document.getElementById('step2OtherInput');
+    if (otherInput) formData.step2Other = otherInput.value;
+    skkuStep2Check();
+  };
+
+  // STEP 3 기타 입력 후 다음 이동
+  window.handleStep3Next = function() {
+    formData.step3Other = document.getElementById('step3OtherInput')?.value || '';
+    skkuStep3Check();
+  };
+
+  // STEP 5 특정 시점 입력 후 다음 이동
+  window.handleStep5Next = function() {
+    formData.step5Date = document.getElementById('step5DateInput')?.value || '';
+    skkuStep3Check();
+  };
+
+  // 캘린더 관련 변수 및 함수
+  let calendarCurrentDate = new Date();
+  let calendarSelectedDate = null;
+
+  function initCalendar() {
+    const dateInput = document.getElementById('step5DateInput');
+    const calendar = document.getElementById('skkuCalendar');
+    const prevBtn = document.getElementById('calendarPrev');
+    const nextBtn = document.getElementById('calendarNext');
+    
+    if (!dateInput || !calendar) return;
+    
+    // 날짜 입력 필드 클릭 시 캘린더 토글
+    dateInput.addEventListener('click', function(e) {
+      e.stopPropagation();
+      calendar.classList.toggle('active');
+      if (calendar.classList.contains('active')) {
+        renderCalendar();
+      }
+    });
+    
+    // 이전 달 버튼
+    prevBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      calendarCurrentDate.setMonth(calendarCurrentDate.getMonth() - 1);
+      renderCalendar();
+    });
+    
+    // 다음 달 버튼
+    nextBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      calendarCurrentDate.setMonth(calendarCurrentDate.getMonth() + 1);
+      renderCalendar();
+    });
+    
+    // 외부 클릭 시 캘린더 닫기
+    document.addEventListener('click', function(e) {
+      if (!calendar.contains(e.target) && e.target !== dateInput) {
+        calendar.classList.remove('active');
+      }
+    });
+    
+    // 초기 렌더링
+    renderCalendar();
+  }
+
+  function renderCalendar() {
+    const calendar = document.getElementById('skkuCalendar');
+    const titleEl = document.getElementById('calendarTitle');
+    const daysEl = document.getElementById('calendarDays');
+    
+    if (!calendar || !titleEl || !daysEl) return;
+    
+    const year = calendarCurrentDate.getFullYear();
+    const month = calendarCurrentDate.getMonth();
+    
+    // 타이틀 업데이트
+    titleEl.textContent = `${year}년 ${month + 1}월`;
+    
+    // 해당 월의 첫째 날과 마지막 날
+    const firstDay = new Date(year, month, 1);
+    const lastDay = new Date(year, month + 1, 0);
+    const firstDayOfWeek = firstDay.getDay();
+    const daysInMonth = lastDay.getDate();
+    
+    // 오늘 날짜
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    
+    let html = '';
+    
+    // 빈 칸 (이전 달)
+    for (let i = 0; i < firstDayOfWeek; i++) {
+      html += '<button type="button" class="skku-calendar-day empty"></button>';
+    }
+    
+    // 날짜들
+    for (let day = 1; day <= daysInMonth; day++) {
+      const date = new Date(year, month, day);
+      const dayOfWeek = date.getDay();
+      
+      let classes = 'skku-calendar-day';
+      
+      // 일요일/토요일 클래스
+      if (dayOfWeek === 0) classes += ' sunday';
+      if (dayOfWeek === 6) classes += ' saturday';
+      
+      // 오늘 날짜
+      if (date.getTime() === today.getTime()) {
+        classes += ' today';
+      }
+      
+      // 선택된 날짜
+      if (calendarSelectedDate && 
+          date.getFullYear() === calendarSelectedDate.getFullYear() &&
+          date.getMonth() === calendarSelectedDate.getMonth() &&
+          date.getDate() === calendarSelectedDate.getDate()) {
+        classes += ' selected';
+      }
+      
+      // 과거 날짜 비활성화
+      if (date < today) {
+        classes += ' disabled';
+      }
+      
+      html += `<button type="button" class="${classes}" data-date="${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}">${day}</button>`;
+    }
+    
+    daysEl.innerHTML = html;
+    
+    // 날짜 클릭 이벤트
+    daysEl.querySelectorAll('.skku-calendar-day:not(.empty):not(.disabled)').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const dateStr = this.getAttribute('data-date');
+        const [y, m, d] = dateStr.split('-').map(Number);
+        calendarSelectedDate = new Date(y, m - 1, d);
+        
+        // 입력 필드에 날짜 표시
+        const dateInput = document.getElementById('step5DateInput');
+        dateInput.value = `${y}년 ${m}월 ${d}일`;
+        formData.step5Date = dateInput.value;
+        
+        // 캘린더 닫기
+        document.getElementById('skkuCalendar').classList.remove('active');
+        
+        // 캘린더 다시 렌더링 (선택 표시)
+        renderCalendar();
+      });
+    });
+  }
+
+  // 인트로 화면 시작 (타이핑 효과형)
+  function showIntroScreen() {
+    const introScreen = document.getElementById('introScreen');
+    if (!introScreen) {
+      console.log('introScreen not found');
+      return;
+    }
+    
+    // 인트로 중 스크롤 방지
+    document.body.classList.add('intro-active');
+    
+    const typingContent = document.getElementById('typingContent');
+    const introBadges = document.getElementById('introBadges');
+    const introProgress = document.getElementById('introProgress');
+    const introProgressFill = document.getElementById('introProgressFill');
+    const countdownFull = document.getElementById('introCountdownFull');
+    
+    const messages = [
+      '전공과 주제를 기준으로',
+      '전문가 매칭을 준비하고 있습니다...',
+      '카피킬러 유사도 15% 미만 관리',
+      '국내 최고 수준의 기준으로 운영됩니다'
+    ];
+    
+    let messageIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    let typingSpeed = 60;
+    let isCountdownStarted = false;
+    
+    function type() {
+      if (isCountdownStarted) return;
+      
+      const currentMessage = messages[messageIndex];
+      
+      if (!isDeleting) {
+        // 타이핑 중
+        typingContent.textContent = currentMessage.substring(0, charIndex + 1);
+        charIndex++;
+        
+        if (charIndex === currentMessage.length) {
+          // 타이핑 완료, 잠시 대기 후 삭제 시작
+          setTimeout(() => {
+            isDeleting = true;
+            type();
+          }, 1500);
+          return;
+        }
+      } else {
+        // 삭제 중
+        typingContent.textContent = currentMessage.substring(0, charIndex - 1);
+        charIndex--;
+        
+        if (charIndex === 0) {
+          isDeleting = false;
+          messageIndex++;
+          
+          // 모든 메시지 완료
+          if (messageIndex >= messages.length) {
+            startCountdown();
+            return;
+          }
+        }
+      }
+      
+      const speed = isDeleting ? 30 : typingSpeed;
+      setTimeout(type, speed);
+    }
+    
+    function startCountdown() {
+      if (isCountdownStarted) return;
+      isCountdownStarted = true;
+      
+      // 배지 숨기기
+      introBadges.classList.remove('show');
+      introProgress.classList.remove('show');
+      
+      // 타이핑 텍스트 변경
+      typingContent.textContent = '지금부터 시작합니다';
+      
+      setTimeout(() => {
+        // 카운트다운 표시
+        countdownFull.classList.add('active');
+        
+        let count = 3;
+        countdownFull.textContent = count;
+        
+        const countdownInterval = setInterval(() => {
+          count--;
+          if (count >= 1) {
+            countdownFull.textContent = count;
+          } else {
+            clearInterval(countdownInterval);
+            
+            setTimeout(() => {
+              introScreen.classList.add('hidden');
+              document.body.classList.remove('intro-active');
+              setTimeout(() => {
+                introScreen.style.display = 'none';
+              }, 600);
+            }, 300);
+          }
+        }, 1000);
+      }, 500);
+    }
+    
+    // 시작
+    setTimeout(() => {
+      introBadges.classList.add('show');
+      introProgress.classList.add('show');
+      
+      // 프로그레스 바 애니메이션
+      let progress = 0;
+      const progressInterval = setInterval(() => {
+        progress += 1;
+        introProgressFill.style.width = progress + '%';
+        if (progress >= 100) {
+          clearInterval(progressInterval);
+        }
+      }, 130); // 약 13초에 걸쳐 100% 도달 (타이핑 시간에 맞춤)
+      
+      type();
+    }, 500);
+  }
+
+  // 초기화
+  function init() {
+    // 중복 초기화 방지
+    if (initialized) return;
+    
+    var step1Container = document.getElementById('step1Options');
+    if (!step1Container) {
+      console.log('step1Options not found yet');
+      return;
+    }
+    
+    initialized = true;
+    console.log('Initializing SKKU Consulting Form...');
+    
+    // STEP 1 표시 (애니메이션 없이 바로 표시)
+    var step1El = document.getElementById('step1');
+    if (step1El) step1El.classList.add('active');
+    
+    // 초기 로딩 페이드인 효과
+    var formContainer = document.querySelector('.skku-form-container');
+    if (formContainer) {
+      setTimeout(function() {
+        formContainer.classList.add('skku-loaded');
+      }, 50);
+    }
+    
+    // 인트로 화면 시작 (비활성화)
+    // showIntroScreen();
+    
+    // STEP 1 - 선택 시 바로 다음으로 (특수 케이스 처리)
+    setupOptionCardsAutoNext('step1Options', 'step1', function() {
+      // 카피킬러·GPT킬러 유사도 개선 → 5단계로 바로 이동
+      if (formData.step1 === '카피킬러·GPT킬러 유사도 개선') {
+        goToStep(3);
+        return;
+      }
+      // 기타 → 8단계로 바로 이동
+      if (formData.step1 === '기타') {
+        formData.step1Other = document.getElementById('step1OtherInput')?.value || '';
+        goToStep(8);
+        return;
+      }
+      generateStep2Options();
+      goToStep(2);
+    });
+
+    // STEP 3 - 선택 시 바로 다음으로
+    setupOptionCardsAutoNext('step3Options', 'step3', function() {
+      if (formData.step3 === '기타') {
+        formData.step3Other = document.getElementById('step3OtherInput')?.value || '';
+      }
+      skkuStep3Check();
+    });
+
+    // STEP 4 - 선택 시 바로 다음으로
+    setupOptionCardsAutoNext('step4Options', 'step4', function() {
+      skkuStep2Check();
+    });
+
+    // STEP 5 - 선택 시 바로 다음으로
+    setupOptionCardsAutoNext('step5Options', 'step5', function() {
+      if (formData.step5 === '특정 시점 지정') {
+        formData.step5Date = document.getElementById('step5DateInput')?.value || '';
+      }
+      skkuStep3Check();
+    });
+
+    // STEP 6
+    document.getElementById('step6Next').addEventListener('click', function() {
+      const requestInput = document.getElementById('step6RequestInput');
+      const requestError = document.getElementById('step6RequestError');
+      const requestValue = requestInput?.value?.trim() || '';
+      
+      // 2026.12.17 세부 요청은 선택(비워도 넘어감)
+      
+      requestError.style.display = 'none';
+      requestInput.style.borderColor = '#e5e7eb';
+      
+      // 버튼 로딩 상태
+      const btn = this;
+      btn.classList.add('loading');
+      
+      formData.step6Request = requestValue;
+      
+      setTimeout(function() {
+        btn.classList.remove('loading');
+        goToStep(8);   // 2026.12.17 10초 '전문가 탐색' 화면 · '매칭 완료' 화면 없이 바로 연락처로
+      }, 300);
+    });
+
+    // STEP 8
+    setupCheckboxItems();
+
+    // 개인정보 동의 체크박스 이벤트
+    const privacyCheckbox = document.getElementById('privacyAgree');
+    if (privacyCheckbox) {
+      privacyCheckbox.addEventListener('change', function() {
+        updateStep8Button();
+      });
+    }
+
+    document.getElementById('step8Next').addEventListener('click', function() {
+      const btn = this;
+      if (btn.disabled) return;
+      
+      const sendData = {
+        step1: formData.step1 === '기타' ? (formData.step1Other || '기타') : formData.step1,
+        step2: formData.step2 === '기타' || formData.step2 === '기타 컨설팅 요청' ? (formData.step2Other || formData.step2) : formData.step2,
+        step3: formData.step3 === '기타' ? (formData.step3Other || '기타') : formData.step3,
+        step4: formData.step4,
+        step5: (formData.step5 === '원하는 완료일 직접 입력' || formData.step5 === '특정 시점 지정') ? (formData.step5Date || formData.step5) : formData.step5,   // 2026.12.12 수정 창의 옛 이름(특정 시점 지정)으로 고른 날짜도 보냄
+        step6Request: formData.step6Request,
+        phone: formData.phone,
+        email: formData.email
+      };
+      
+      console.log('최종 의뢰 데이터 전송 시작:', sendData);
+      
+      if (GOOGLE_SHEET_URL) {
+        btn.disabled = true;
+        btn.textContent = '전송 중...';
+        
+        fetch(GOOGLE_SHEET_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(sendData)
+        }).then(() => {
+          goToStep(9);
+        }).catch(err => {
+          console.error('전송 실패:', err);
+          goToStep(9);
+        });
+      } else {
+        goToStep(9);
+      }
+    });
+
+    // 캘린더 초기화
+    initCalendar();
+  }
+
+  // 모바일 placeholder 줄바꿈 대응
+  function updateMobilePlaceholders() {
+    var isMobile = window.innerWidth <= 640;
+    var els = document.querySelectorAll('[data-ph-desktop][data-ph-mobile]');
+    for (var i = 0; i < els.length; i++) {
+      els[i].placeholder = isMobile ? els[i].getAttribute('data-ph-mobile') : els[i].getAttribute('data-ph-desktop');
+    }
+  }
+  window.addEventListener('resize', updateMobilePlaceholders);
+  updateMobilePlaceholders();
+
+  // DOM 로드 후 초기화 (여러 방법으로 보장)
+  function safeInit() {
+    try {
+      init();
+      console.log('SKKU Consulting Form initialized');
+    } catch (e) {
+      console.error('Init error:', e);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', safeInit);
+  } else {
+    safeInit();
+  }
+  
+  // 아임웹 등 동적 로딩 환경 대비 지연 실행 (초기화 안 됐을 때만)
+  setTimeout(function() {
+    if (!initialized) safeInit();
+  }, 500);
+  setTimeout(function() {
+    if (!initialized) safeInit();
+  }, 1000);
+})();
+</script>
