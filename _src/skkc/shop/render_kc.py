@@ -75,9 +75,9 @@ h1 em{font-style:normal;color:#0b7a4b}
 </style></head><body><div class="g">
 <div class="hd">%s<div class="br"><b>카피클린</b><small>AI DETECTOR</small></div><span class="op">운영 성균관컨설팅</span></div>
 <h1>AI 작성률 자동 개선 <em>이용 안내</em></h1>
-<p class="sub">결제가 끝나면 결제한 창에서 문서 개선이 바로 시작돼요.<br>창을 닫았다면 결제 확인 메일의 <b>개선된 문서 받기</b> 단추를 눌러 주세요.</p>
+<p class="sub">결제가 끝나면 결제한 창에서 문서 개선이 바로 시작돼요.<br>창을 닫았다면 결제 확인 메일의 <b>개선된 문서 받기</b> 버튼을 눌러 주세요.</p>
 <div class="st">
- <div class="s"><em>STEP 01</em><b>결제 완료</b><p>결제가 확인되면 메일로도 이어서 받는 단추를 보내 드려요.</p></div>
+ <div class="s"><em>STEP 01</em><b>결제 완료</b><p>결제가 확인되면 메일로도 이어서 받는 버튼을 보내 드려요.</p></div>
  <div class="s"><em>STEP 02</em><b>자동 개선</b><p>검사한 문서의 AI 패턴 문장을 엔진이 바로 다듬어요. 보통 1~3분.</p></div>
  <div class="s"><em>STEP 03</em><b>파일 받기</b><p>올린 것과 같은 형식의 파일을 화면에서 내려받고 메일로도 받아요.</p></div>
  <div class="s"><em>STEP 04</em><b>한 번 더</b><p>더 낮추고 싶다면 한 번 더 낮추기를 눌러요. 1회가 들어 있어요.</p></div>

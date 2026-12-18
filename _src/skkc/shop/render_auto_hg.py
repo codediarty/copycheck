@@ -96,9 +96,9 @@ h1 em{font-style:normal;color:%(acc)s}
 </style></head><body><div class="g">
 <div class="hd">%(head)s<span class="op">%(op)s</span></div>
 <h1>AI 작성률 낮추기 <em>이용 안내</em></h1>
-<p class="sub">결제가 끝나면 결제한 창에서 문서 개선이 바로 시작돼요.<br>창을 닫았다면 결제 완료 메일의 <b>개선된 문서 받기</b> 단추를 눌러 주세요.</p>
+<p class="sub">결제가 끝나면 결제한 창에서 문서 개선이 바로 시작돼요.<br>창을 닫았다면 결제 완료 메일의 <b>개선된 문서 받기</b> 버튼을 눌러 주세요.</p>
 <div class="st">
- <div class="s"><em>STEP 01</em><b>결제 완료</b><p>결제가 확인되면 메일로도 이어서 받는 단추를 보내 드려요.</p></div>
+ <div class="s"><em>STEP 01</em><b>결제 완료</b><p>결제가 확인되면 메일로도 이어서 받는 버튼을 보내 드려요.</p></div>
  <div class="s"><em>STEP 02</em><b>문서 개선</b><p>검사한 문서의 AI 패턴 문장을 엔진이 바로 다듬어요. 보통 5분 이내.</p></div>
  <div class="s"><em>STEP 03</em><b>파일 받기</b><p>올린 것과 같은 형식의 파일을 화면에서 내려받고 메일로도 받아요.</p></div>
  <div class="s"><em>STEP 04</em><b>확인하기</b><p>개선 전후 AI 작성률을 보고, 숫자 · 인용 · 고유명사는 원문과 대조해요.</p></div>

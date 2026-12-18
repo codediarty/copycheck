@@ -767,13 +767,13 @@
       if (s === 'wait') {
         F.tries++;
         var el = Date.now() - F.t0;
-        if (el > 12 * 60000) { askMsg('redo', '결제 확인이 늦어지고 있어요', '결제가 끝났다면 잠시 뒤 다시 확인해 주세요. 메일의 단추로도 이어서 받을 수 있어요.', BTN_RETRY + btnChat('카피클린 자동 개선 결제 확인이 늦어요. 주문 번호 ' + F.no)); return; }
+        if (el > 12 * 60000) { askMsg('redo', '결제 확인이 늦어지고 있어요', '결제가 끝났다면 잠시 뒤 다시 확인해 주세요. 메일의 버튼으로도 이어서 받을 수 있어요.', BTN_RETRY + btnChat('카피클린 자동 개선 결제 확인이 늦어요. 주문 번호 ' + F.no)); return; }
         flowShow(1, '결제를 확인하고 있어요', el > 40000 ? '결제 확인이 조금 늦어지고 있어요. 잠시만 기다려 주세요.' : null);
         F.timer = setTimeout(flowGo, el < 60000 ? 2500 : 8000); return;
       }
-      if (s === 'dep') { askMsg('mail', '입금을 기다리고 있어요', '입금이 확인되면 메일로 단추를 보내 드려요. 이 창을 열어 두면 자동으로 시작돼요.', BTN_RETRY); F.timer = setTimeout(flowGo, 30000); return; }
+      if (s === 'dep') { askMsg('mail', '입금을 기다리고 있어요', '입금이 확인되면 메일로 버튼을 보내 드려요. 이 창을 열어 두면 자동으로 시작돼요.', BTN_RETRY); F.timer = setTimeout(flowGo, 30000); return; }
       if (s === 'mailed') {
-        flowAsk('<span class="kc-flow__ic">' + ico('mail') + '</span><b>주문할 때 적은 이메일을 넣어 주세요</b><p>결제 완료 안내 메일의 단추를 눌러도 돼요.</p>' +
+        flowAsk('<span class="kc-flow__ic">' + ico('mail') + '</span><b>주문할 때 적은 이메일을 넣어 주세요</b><p>결제 완료 안내 메일의 버튼을 눌러도 돼요.</p>' +
           '<div class="kc-flow__row"><input type="email" class="kc-flow__in" data-kc-fmailin placeholder="이메일" autocomplete="email" inputmode="email"><button type="button" class="kc-btn2 kc-btn2--g" data-kc-fmail>확인</button></div>');
         return;
       }
@@ -936,7 +936,7 @@
         return true;
       })
       .then(null, function () {
-        if (auto) toast('결과확인서 PDF는 아래 \'결과확인서 PDF 다운로드\' 단추로 받아 주세요.');
+        if (auto) toast('결과확인서 PDF는 아래 \'결과확인서 PDF 다운로드\' 버튼으로 받아 주세요.');
         else certPrint(cs);
         return false;
       })
@@ -959,7 +959,7 @@
   }
   function mailOk(fin) { return ico('check') + '<span><b>결과 파일을 이메일로 발송했습니다</b>' + (fin.to || fin.mc ? '<small>' + (fin.to ? esc(fin.to) : '') + (fin.to && fin.mc ? ' · ' : '') + (fin.mc ? '결과확인서 포함' : '') + '</small>' : '') + '</span>'; }
   function mailWait() { return ico('mail') + '<span><b>결과 파일을 이메일로 발송하고 있습니다</b><small>잠시만 기다려 주세요.</small></span>'; }
-  function mailBad(fin) { return ico('mail') + '<span><b>' + (fin && fin.mail === 'big' ? '파일이 커서 이메일로 보내지 못했습니다' : '이메일 발송이 지연되고 있습니다') + '</b><small>아래 단추로 바로 내려받아 주세요.</small></span>'; }
+  function mailBad(fin) { return ico('mail') + '<span><b>' + (fin && fin.mail === 'big' ? '파일이 커서 이메일로 보내지 못했습니다' : '이메일 발송이 지연되고 있습니다') + '</b><small>아래 버튼으로 바로 내려받아 주세요.</small></span>'; }
   function humRun(C) {
     if (F.busy) return; F.busy = true;
     var id = F.job.id, total = C.parts.length, done = {}, tn = 'auto', nDone = 0, saveT = 0, auto = 0;

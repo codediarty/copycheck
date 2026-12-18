@@ -452,7 +452,7 @@ if(p.indexOf('/shop_payment_complete')===0&&on('t1')){
   var put=function(){if(!D.body){setTimeout(put,100);return;}if(!again)bar.appendChild(sp);bar.appendChild(msg);if(again)bar.appendChild(a);D.body.appendChild(bar);};put();   /* 누르지 않아도 넘어감: 단추는 다시 들어왔을 때만 */
   if(again)return;
   var stop=function(t){sp.style.display='none';msg.textContent=t;};
-  var mailed=function(){stop('토큰 코드는 보통 1분 안에 주문서에 적은 이메일로 가요. 메일의 단추를 누르면 바로 이어서 할 수 있어요.');};
+  var mailed=function(){stop('토큰 코드는 보통 1분 안에 주문서에 적은 이메일로 가요. 메일의 버튼을 누르면 바로 이어서 할 수 있어요.');};
   var go=function(u){if(done)return;done=true;a.href=u;msg.textContent='토큰 코드를 넣고 '+TB1.n+' 화면을 여는 중이에요.';location.replace(u);};
   var ask=function(){
     if(done)return;
