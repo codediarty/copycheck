@@ -15,7 +15,11 @@
      결과(또는 개선 완료)가 나오면 그 자리를 '새 문서 검사' 단추로 바꿈(누르면 처음 화면). 자동 개선 중에는 '자동 진행'. tagSet()
    2026.12.02 대표 12:59 · 13:00: 자동 개선 결과 메일에 'AI 작성률 검사 결과확인서'(카피휴먼 · 형제와 같은 cert.js 문서)를 개선본 파일 다음에 함께 첨부.
      개선 뒤 검사 결과(문장 · 패턴)로 한 장짜리 HTML 을 만들어 am.kcsend 에 cert 로 보내면 서버가 PDF 로 바꿔 붙임(저장하지 않음). 끝난 화면에도 PDF 저장 단추.
-     받는 파일 이름은 '원본 이름_개선본.확장자'(12:43 대표, 카피휴먼 · 형제와 같게) */
+     받는 파일 이름은 '원본 이름_개선본.확장자'(12:43 대표, 카피휴먼 · 형제와 같게)
+   2026.12.18 밤 대표 22:34 '50만 자로 해줘 · 절대로 엔진의 성능은 건들지마' · '이 문서는 몇 자예요 저건 굳이 안 써도 돼':
+     한 문서 한도 20만 → 50만 자(MAXC). 50만 자 안의 문서는 지금처럼 전체를 개선하고 올린 형식 그대로 돌려줌(조각 6,000자 · 동시 4조각 · 엔진 그대로).
+     넘는 문서는 앞부분만 개선하지 않고, 검사 · 결제 전에 '한 번에 개선할 수 있는 분량을 넘었어요 · N개 파일로 나눠 올려 주세요'로 막음(overOn).
+     PDF 는 textin.js 가 끝까지 못 읽었으면(more) 넘은 것으로 봄. 붙여 넣은 글이 넘으면 오류 줄. 파일 칸의 '(앞 20만 자까지)'는 뺌 */
 (function () {
   'use strict';
   var CFG = window.KC_CFG || {};
@@ -32,7 +36,10 @@
       var s = document.createElement('script'); s.src = CFG.textin; s.async = true; document.head.appendChild(s);
     }
   }
-  var CHUNK = 6000, PAR = 4, MAXC = 200000, SHOW = 2, DAY = 864e5;
+  var CHUNK = 6000, PAR = 4, MAXC = 500000, SHOW = 2, DAY = 864e5;   /* 2026.12.18 한 문서 50만 자까지(넘으면 나눠 올리기 안내, 앞부분만 하지 않음) */
+  var OVER_T = '한 번에 개선할 수 있는 분량을 넘었어요';
+  function splitN(n) { return Math.max(2, Math.ceil((+n || 0) / (MAXC * 0.9))); }   /* 나눌 파일 수(한 파일이 한도의 90% 안쪽이 되게) */
+  function overMsg(n) { return '문서를 ' + splitN(n) + '개 파일로 나눠 올려 주세요. 나눈 파일마다 문서 전체를 개선하고, 올린 형식 그대로 돌려 드려요.'; }
   var COST = [100, 6, 30];   /* 개선에 드는 값(서버 표와 같음: 100자마다 6, 조각마다 적어도 30). 남은 분량으로 끝까지 할 수 있는지 미리 볼 때만 씀 */
   var J = { HI: 85, MID: 65, SHORT: 60, UNFIT_RATE: 40, RISK_RATE: 20, UNFIT_SEG: 50,
     B: { unfit: ['부적합', '부적합 · 개선 필요'], risk: ['고위험', '고위험 · 수정 권고'], safe: ['안전', '안전 · AI 패턴 적음'], short: ['판단 보류', '판단 보류 · 글이 짧음'] } };
@@ -471,12 +478,15 @@
       })();
     });
   }
-  /* 파일 → { name, kind, kindKo, text(20만 자까지), chars, cut, cutAt, hasDoc, file } */
+  /* 파일 → { name, kind, kindKo, text(50만 자까지 전체), chars, cut(늘 false), cutAt, over, est, hasDoc, file }
+     2026.12.18: 한도를 넘으면 앞부분만 쓰지 않고 over(나눠 올리기 안내). PDF 를 끝 쪽까지 못 읽었으면(textin more) 읽은 쪽 비율로 전체 분량(est)을 짐작 */
   function readFile(f) {
-    return textIn().then(function (T) { return T.read(f); }).then(function (r) {
-      var t = r.text || '', cut = 0;
-      if (t.length > MAXC) { var k = t.lastIndexOf('\n\n', MAXC); cut = k > MAXC * 0.6 ? k : MAXC; }
-      return { name: String(f.name || '파일').slice(0, 80), kind: r.kind || '', kindKo: r.kindKo || '', text: canon(cut ? t.slice(0, cut) : t), chars: t.length, cut: !!cut, cutAt: cut, hasDoc: !!r.doc, file: f };
+    return textIn().then(function (T) { return T.read(f).then(function (r) { return [T, r]; }); }).then(function (x) {
+      var T = x[0], r = x[1], t = canon(r.text || ''), n = t.length, more = !!r.more;
+      if (!more && r.kind === 'pdf' && !(T.MAXC >= MAXC) && t.replace(/\s+/g, '').length > 240000) more = true;   /* 예전 textin(PDF 를 빈칸 뺀 24만 자까지만 읽음)이 브라우저에 남아 있는 동안: 앞쪽만 읽혔으면 나눠 올리기 */
+      var est = more && r.pagesRead > 0 && r.pagesAll > r.pagesRead ? Math.round(n * r.pagesAll / r.pagesRead) : n;
+      var over = n > MAXC || more;
+      return { name: String(f.name || '파일').slice(0, 80), kind: r.kind || '', kindKo: r.kindKo || '', text: over ? '' : t, chars: (r.text || '').length, cut: false, cutAt: 0, over: over, est: Math.max(n, est), hasDoc: !!r.doc, file: f };
     });
   }
 
@@ -485,8 +495,18 @@
     var ta = $('[data-kc-ta]', tool), go = $('[data-kc-go]', tool), cnt = $('[data-kc-count]', tool), inp = $('[data-kc-in]', tool), pick = $('[data-kc-pick]', tool);
     var fileEl = $('[data-kc-file]', tool), busyEl = $('[data-kc-busy]', tool), errEl = $('[data-kc-err]', tool), runEl = $('[data-kc-run]', tool), doneEl = $('[data-kc-done]', tool), body = $('[data-kc-body]', tool);
     var resBox = document.getElementById(tool.getAttribute('data-kc-res') || 'kcRes');
-    var busy = false, src = null;
+    var busy = false, src = null, overEl = null;
     tagCss(); tagSet(tool, 'idle');
+    /* 2026.12.18 한도를 넘은 파일: 검사 단추 대신 나눠 올리기 안내(문서 글자 수는 쓰지 않음, 대표 22:34) */
+    function overOff() { if (overEl) { if (overEl.parentNode) overEl.parentNode.removeChild(overEl); overEl = null; } go.style.removeProperty('display'); }
+    function overOn(n) {
+      overOff();
+      overEl = document.createElement('div'); overEl.setAttribute('data-kc-over', ''); overEl.setAttribute('role', 'alert');
+      overEl.style.cssText = 'display:block!important;margin:0 0 12px!important;padding:16px 18px!important;border-radius:14px!important;background:#fff8eb!important;border:1px solid #f5d9a6!important;color:#3b2a0a!important;text-align:left!important';
+      overEl.innerHTML = '<b style="display:block!important;font-size:16.5px!important;font-weight:800!important;line-height:1.45!important;margin:0 0 6px!important;color:#3b2a0a!important">' + esc(OVER_T) + '</b>' +
+        '<span style="display:block!important;margin:0!important;font-size:14px!important;line-height:1.65!important;font-weight:550!important;color:#57411a!important">' + esc(overMsg(n)) + '</span>';
+      go.insertAdjacentElement('beforebegin', overEl); go.style.setProperty('display', 'none', 'important');
+    }
     tool.addEventListener('keydown', function (e) { var n = e.target && e.target.closest ? e.target.closest('.kc-tool__tag[data-kc-new]') : null; if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); reset(); } });
     function err(m) { if (!errEl) return; errEl.textContent = m || ''; errEl.hidden = !m; }
     function count() {
@@ -499,23 +519,24 @@
       if (!fileEl) return;
       if (!src) { fileEl.hidden = true; fileEl.innerHTML = ''; return; }
       fileEl.hidden = false;
-      fileEl.innerHTML = '<span class="kc-file__ic">' + ico('file') + '</span><span class="kc-file__nm"><b>' + esc(src.name) + '</b><small>' + esc(src.kindKo || '파일') + ' · ' + n2(src.chars) + '자' + (src.cut ? '(앞 20만 자까지)' : '') + '</small></span><button type="button" class="kc-file__x" data-kc-unfile aria-label="올린 파일 빼기">' + ico('x') + '</button>';
+      fileEl.innerHTML = '<span class="kc-file__ic">' + ico('file') + '</span><span class="kc-file__nm"><b>' + esc(src.name) + '</b><small>' + esc(src.kindKo || '파일') + (src.over ? '' : ' · ' + n2(src.chars) + '자') + '</small></span><button type="button" class="kc-file__x" data-kc-unfile aria-label="올린 파일 빼기">' + ico('x') + '</button>';
     }
     function takeFile(f) {
       if (!f || busy) return;
-      err('');
+      err(''); overOff();
       busyEl.hidden = false; $('span', busyEl).textContent = '“' + String(f.name || '파일').slice(0, 30) + '”에서 글을 꺼내는 중';
       readFile(f).then(function (s) {
         busyEl.hidden = true;
+        if (s.over) { ta.value = ''; src = s; ST.name = s.name; chip(); count(); overOn(s.est); return; }   /* 2026.12.18 한도를 넘으면 검사 · 결제 전에 안내 */
         ta.value = s.text; src = s; ST.name = s.name; chip(); count();
         if (canon(ta.value).length >= J.SHORT) start();   /* 파일을 올리면 바로 검사 */
       }).catch(function (e) { busyEl.hidden = true; err((e && e.message) || '파일에서 글을 꺼내지 못했어요. 글을 복사해 붙여 넣어 주세요.'); });
     }
-    ta.addEventListener('input', function () { if (src && !ta.value) { src = null; ST.name = ''; chip(); } count(); });
+    ta.addEventListener('input', function () { if (overEl) { overOff(); if (src && src.over) { src = null; ST.name = ''; chip(); } } if (src && !ta.value) { src = null; ST.name = ''; chip(); } count(); });
     if (pick) pick.addEventListener('change', function () { takeFile(pick.files && pick.files[0]); pick.value = ''; });
     tool.addEventListener('click', function (e) {
-      if (e.target.closest('[data-kc-unfile]')) { src = null; ST.name = ''; ta.value = ''; chip(); count(); ta.focus(); }
-      if (e.target.closest('[data-kc-sample]')) { src = null; ST.name = '예시 글(논문 서론 · 일기)'; chip(); ta.value = SAMPLE; count(); }
+      if (e.target.closest('[data-kc-unfile]')) { overOff(); src = null; ST.name = ''; ta.value = ''; chip(); count(); ta.focus(); }
+      if (e.target.closest('[data-kc-sample]')) { overOff(); src = null; ST.name = '예시 글(논문 서론 · 일기)'; chip(); ta.value = SAMPLE; count(); }
       if (e.target.closest('[data-kc-new]')) { reset(); }
       if (e.target.closest('[data-kc-view]') && resBox) { scrollToEl(resBox); }
     });
@@ -525,7 +546,7 @@
     if (resBox) resBox.addEventListener('click', function (e) { if (e.target.closest('[data-kc-again]')) { reset(); scrollToEl(tool, true); } });
 
     function reset() {
-      ST.res = null; ST.text = ''; ST.src = null; src = null; ST.name = ''; ta.value = ''; chip(); err(''); jobDrop();
+      ST.res = null; ST.text = ''; ST.src = null; src = null; ST.name = ''; ta.value = ''; overOff(); chip(); err(''); jobDrop();
       var fn0 = lget('kc_fin'); if (fn0 && !fn0.hide) { fn0.hide = 1; lset('kc_fin', fn0); }
       if (doneEl) doneEl.hidden = true; if (body) body.hidden = false;
       var fl = $('[data-kc-flow]', tool); if (fl) fl.hidden = true; flowHead(false); tagSet(tool, 'idle');
@@ -574,7 +595,7 @@
       var t = canon(ta.value);
       if (busy || t.length < J.SHORT) return;
       if (!API) { err('검사 서버 주소가 없어요.'); return; }
-      if (t.length > MAXC) { var k = t.lastIndexOf('\n\n', MAXC); t = t.slice(0, k > MAXC * 0.6 ? k : MAXC); }
+      if (t.length > MAXC) { err(OVER_T + '. 글을 ' + splitN(t.length) + '번에 나눠 넣어 주세요.'); return; }   /* 2026.12.18 앞부분만 검사 · 개선하지 않음 */
       busy = true; err(''); go.disabled = true;
       var parts = chunk(t).parts, s0 = src;
       runStart(parts.length);
@@ -796,6 +817,10 @@
     var er = $('[data-kc-ferr]', F.el); if (er) { er.hidden = true; }
     flowShow(1, '문서를 읽고 있어요', '');
     readFile(f).then(function (s) {
+      if (s.over) {   /* 2026.12.18 한도를 넘은 문서: 앞부분만 개선하지 않고 나눠 올리기 안내 */
+        askMsg('file', OVER_T, esc(overMsg(s.est)), '<label class="kc-btn2 kc-btn2--g kc-flow__pick">' + ico('up') + '나눈 파일 올리기<input type="file" data-kc-fpick accept=".hwp,.hwpx,.docx,.pdf,.txt,.md"></label>' + btnChat('문서가 길어 나눠 올려야 한다고 나와요.' + (F.no ? ' 주문 번호 ' + F.no : '')));
+        return;
+      }
       if (s.text.length < J.SHORT) throw new Error('글이 너무 짧아요. 다른 파일을 올려 주세요.');
       F.src = s; F.text = s.text; ST.name = s.name;
       F.job = { v: 1, id: 'kc' + hstr(s.text) + s.text.length.toString(36), at: Date.now(), name: s.name, chars: s.text.length, kind: s.kind, hasDoc: s.hasDoc, cut: s.cut, cutAt: s.cutAt, file: true, rate: null, band: '', slim: null };
