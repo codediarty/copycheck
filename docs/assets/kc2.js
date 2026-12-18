@@ -1161,3 +1161,16 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
+
+/* 2026.12.18 대표: 손님 화면의 '단추'는 '버튼'으로. 아임웹 코드 위젯(카피클린 /ai-humanizer · /ai-detector 자주 묻는 질문)에 남은 옛 문구 '메일의 단추로'를 화면에서 '메일의 버튼으로'로 바꿔 보여 줌.
+   위젯 원본(_src/skkc/dist/kc_ai-*_widget.html)은 이미 고쳤고, 다음에 위젯 코드를 아임웹에 다시 넣으면 이 줄은 할 일이 없어짐 */
+(function () {
+  function fixWord() {
+    try {
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, list = [];
+      while ((n = w.nextNode())) if (n.nodeValue.indexOf('메일의 단추로') >= 0) list.push(n);
+      list.forEach(function (t) { t.nodeValue = t.nodeValue.split('메일의 단추로').join('메일의 버튼으로'); });
+    } catch (e) { /* 그대로 */ }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fixWord); else fixWord();
+})();
