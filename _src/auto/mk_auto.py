@@ -35,12 +35,12 @@ rep("M.critName = String(M.critName || '').replace(/AIMarker/g, '카피클린');
 assert js.count("(wasN() ? '<p class=\"kc-was\"><span>정가</span><s>' + n2(wasN()) + '원</s><em>' + offPct() + '% 할인</em></p>' : '')") == 1
 assert js.count("esc(CFG.priceNote || '문서 1건')") == 1
 # 2026.12.12 15:18 대표 표: 카피클린 결제 칸 네 줄을 바꾸면서 kc-check.js 가 CFG.inc 를 직접 씀(형제는 예전처럼 CFG.inc). 예전 바꿔 넣기 대신 있는지만 봄
-assert js.count("'<ul class=\"kc-inc\">' + (CFG.inc || ['원문 유지 AI 패턴 개선', '원본 파일 형식 유지', 'AI 작성률 결과확인서 제공', '결제 즉시 자동 개선·이메일 발송']).map(function (x) { return '<li>' + ico('check') + esc(x) + '</li>'; }).join('') + '</ul>' +") == 1
+assert js.count("'<ul class=\"kc-inc\">' + (CFG.inc || ['원문 의미는 그대로, AI 패턴만 정밀 개선', '원본 파일 형식 유지', 'AI 작성률 결과확인서 제공', '결제 즉시 시작 · 평균 5분 안에 이메일로 받기']).map(function (x) { return '<li>' + ico('check') + esc(x === '블라인드된 문장까지 문서 전체 개선' ? '가려진 문장까지 문서 전체 개선' : x) + '</li>'; }).join('') + '</ul>' +") == 1   # 2026.12.19 대표 22:56 문구
 # 2026.12.12 15:41 대표: 결과 칸 맨 아래 프리미엄 링크를 kc-check.js 에서 뺐으므로 형제판 바꿔 넣기도 없음(없는지만 봄)
 assert js.count('data-kc-chat=\"prem\"') == 0
 # 12.01 12:21 대표 '성균관컨설팅으로 갑자기 보이니까 쿠션멘트': 결제 단추 아래 작은 글을 형제는 '결제는 ○○ 운영사 성균관컨설팅의 안전결제로 진행돼요.'(CFG.fine)
-rep("'<p class=\"kc-cta__fine\">결과 파일은 화면과 메일로 받아요.</p>' +",
-    "'<p class=\"kc-cta__fine\">' + esc(CFG.fine || '결과 파일은 화면과 메일로 받아요.') + '</p>' +")
+# 2026.12.19 대표 23:00 '성균관컨설팅 안전결제를 통해 진행되며, 결제 완료 즉시 자동 개선이 시작됩니다. 이렇게 해줘': 다섯 곳 모두 같은 글(CFG.fine 은 안 씀)
+assert js.count("'<p class=\"kc-cta__fine\">성균관컨설팅 안전결제를 통해 진행되며, 결제 완료 즉시 자동 개선이 시작됩니다.</p>' +") == 1
 rep("L.push('[카피클린 검사 결과] AI 작성률 '", "L.push('[' + BN() + ' 검사 결과] AI 작성률 '")
 rep("    L.push('전문 에디터 직접 첨삭(프리미엄) 견적을 받고 싶어요.');", "    L.push(PREM() ? '전문 에디터 직접 첨삭(프리미엄) 견적을 받고 싶어요.' : '자동 개선 문의예요.');")
 rep("    if (!ok) { copyText(m); window.open(CFG.chatUrl || 'https://skcdesk.channel.io/home', '_blank', 'noopener'); }",
@@ -49,7 +49,7 @@ n = js.count("'카피클린 자동 개선")
 assert n == 10, n
 js = js.replace("'카피클린 자동 개선", "BN() + ' 자동 개선")
 # 2026.12.02 받는 파일 이름은 카피클린 · 형제 모두 '원본 이름_개선본.확장자'(대표 12:43). kc-check.js 에서 바꿨으므로 여기서는 그대로인지만 봄(CFG.fileTag 는 안 씀)
-assert js.count("var name = function (ext) { return base + '_개선본.' + ext; };") == 1
+assert js.count("var name = function (ext) { return kcOutName(job.name || '문서', ext); };") == 1   # 2026.12.19: 차수 이름(_개선본 · _2차개선본)
 rep("</button><a href=\"' + esc(CFG.chatUrl || 'https://skcdesk.channel.io/home') + '\" target=\"_blank\" rel=\"noopener\" data-kc-chat=\"fin\" data-kc-msg=\"전문 에디터 직접 첨삭(프리미엄) 견적을 받고 싶어요.\">전문 에디터 직접 첨삭 · 프리미엄' + ico('arrow') + '</a></div>' +",
     "</button>' + (PREM() ? '<a href=\"' + esc(CFG.chatUrl || 'https://skcdesk.channel.io/home') + '\" target=\"_blank\" rel=\"noopener\" data-kc-chat=\"fin\" data-kc-msg=\"전문 에디터 직접 첨삭(프리미엄) 견적을 받고 싶어요.\">전문 에디터 직접 첨삭 · 프리미엄' + ico('arrow') + '</a>' : '') + '</div>' +")
 # 남은 '카피클린' 은 주석과 BN() 기본값뿐이어야 함
@@ -70,9 +70,8 @@ DEST = {"hm": os.path.join(CODE, "humani"), "ah": os.path.join(CODE, "aihuman"),
 # 2026.12.07 한국휴머나이징(hg) 더함(대표 17:26 '자동화로 전환 · 19000원'). 형제 셋의 auto.js · auto.css · auto_kc.json 은 예전과 한 글자도 다르지 않게,
 #   hg 는 손님 글에 '자동'이 없는 auto.js(아래 HG_JS)와 hg 만의 auto_kc.json 을 받음
 DEST_HG = {"hg": os.path.join(CODE, "humanizing")}
-HG_JS = [("'결제 즉시 자동 개선·이메일 발송'", "'결제 즉시 개선·이메일 발송'", 1),   # 2026.12.12 카피클린 기본 네 줄(한국휴머나이징은 CFG.inc 를 써서 보이지 않지만 '자동' 검사에 걸리지 않게)
-         ("BN() + ' 자동 개선", "BN() + ' 문서 개선", 10), ("'자동 개선 문의예요.'", "'문서 개선 문의예요.'", 1), ("'자동 진행'", "'개선 진행 중'", 3),
-         ("'자동 개선 주문을 찾지 못했어요'", "'문서 개선 주문을 찾지 못했어요'", 1), ("이 창을 열어 두면 자동으로 시작돼요.", "이 창을 열어 두면 바로 시작돼요.", 1)]
+HG_JS = [("BN() + ' 자동 개선", "BN() + ' 문서 개선", 10), ("'자동 개선 문의예요.'", "'문서 개선 문의예요.'", 1), ("'자동 진행'", "'개선 진행 중'", 2),
+         ("'자동 개선 주문을 찾지 못했어요'", "'문서 개선 주문을 찾지 못했어요'", 1)]   # 2026.12.19 기본 네 줄 · 입금 대기 글은 kc-check.js 에서 바뀌어 뺌
 
 
 def hg_js(t):
@@ -84,7 +83,8 @@ def hg_js(t):
     for ln in code.split("\n"):
         if ln.strip().startswith("//"):
             continue
-        assert not re.search(r"'[^'\n]*자동[^'\n]*'", ln), ln[:160]
+        ln2 = re.sub(r"자동 삭제|자동 발송|자동 개선이 시작|<br>자동 개선</span>", "", ln)   # 2026.12.19 대표가 직접 쓴 문구(문서 보안 및 자동 삭제 · 이메일 자동 발송 · 결제 완료 즉시 자동 개선이 시작 · 결제 즉시 자동 개선)는 그대로
+        assert not re.search(r"'[^'\n]*자동[^'\n]*'", ln2), ln[:160]
     return "/* '자동' 글 뺀 판(2026.12.07 한국휴머나이징, 12.14 형제 넷 모두): 손님에게 보이는 '자동' 글만 바꿈(문서 개선 · 바로). 동작은 형제판과 같음 */\n" + t
 SHOP = os.path.join(REPO, "_src", "skkc", "shop", "auto")
 sha8 = lambda t: hashlib.sha256(t.encode("utf-8")).hexdigest()[:8]
