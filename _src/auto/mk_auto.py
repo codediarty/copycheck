@@ -141,3 +141,7 @@ for k, repo in DEST_HG.items():
     json.dump(meta_hg, open(os.path.join(repo, "_src", "auto_kc.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     shutil.copyfile(os.path.join(SHOP, k + "-auto-0.jpg"), os.path.join(repo, "docs", "assets", "img", "auto-card.jpg"))
     print(k, repo, "js", len(js_hg), meta_hg["js_ver"], "css", len(css_hg[k]), meta_hg["css_ver"][k])
+
+# 2026.12.20 손님에게 나가는 스크립트는 마지막에 줄여서 내보냄(동작 · 속도 그대로, 크기 약 30% 줄어듦)
+import subprocess, sys
+subprocess.run([sys.executable, os.path.join(HERE, "min_js.py")], check=True)
