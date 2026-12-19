@@ -30,7 +30,7 @@
 - [AI 판별 · AI 패턴 문장 개선 기술 원리](https://copycheck.skkc.co.kr/technology/): 카피체크의 AI 판별과 AI 패턴 문장 개선 원리. 문장마다 AI 패턴을 판별하고, 원문의 의미를 지키며 걸린 패턴만 바꾼 뒤 같은 기준으로 다시 측정하는 4단계와 실제 측정 예시를 정리했습니다.
 - [서비스 소개 · 엔진](https://copycheck.skkc.co.kr/about/): 카피체크(CopyCheck)의 판별 엔진, 인간화 엔진, 보존 시험 결과와 운영사 성균관컨설팅 정보를 안내합니다.
 - [이용약관](https://copycheck.skkc.co.kr/terms/): 카피체크(CopyCheck) 서비스 이용약관(토큰 · 환불 · 책임의 제한).
-- [개인정보처리방침](https://copycheck.skkc.co.kr/privacy/): 카피체크(CopyCheck) 개인정보처리방침. 넣은 글과 파일은 저장하지 않습니다.
+- [개인정보처리방침](https://copycheck.skkc.co.kr/privacy/): 카피체크(CopyCheck) 개인정보처리방침. 넣은 글과 파일은 처리 뒤 자동 삭제합니다.
 - [커뮤니티 · AI 검사 사례와 대비법](https://copycheck.skkc.co.kr/board/): 자기소개서 AI 판정, 대학 레포트 AI 적발, 학위논문 AI 유사도 반려, AI 워터마크까지. AI 검사에 걸린 사례와 대비법을 정리한 카피체크 커뮤니티입니다.
 - [자기소개서 AI 판별에서 걸리면 무슨 일이 생길까: 채용 서류 AI 판정 사례](https://copycheck.skkc.co.kr/board/cover-ai-screening.html): 자소서 AI 판별에 걸리는 문장의 공통점과 채용 AI 스크리닝에서 벌어지는 일, 그리고 제출 전 대비 방법을 정리했습니다.
 - [대학 레포트 AI 적발, 0점 처리까지: 과제 AI 판별에 걸리는 전형적 패턴](https://copycheck.skkc.co.kr/board/report-ai-detection.html): 레포트 AI 판별에서 적발되는 과제의 전형적 패턴과 0점·징계로 이어지는 절차, 제출 전 점검 방법을 정리했습니다.
