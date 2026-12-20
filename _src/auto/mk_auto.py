@@ -35,7 +35,7 @@ rep("M.critName = String(M.critName || '').replace(/AIMarker/g, '카피클린');
 assert js.count("(wasN() ? '<p class=\"kc-was\"><span>정가</span><s>' + n2(wasN()) + '원</s><em>' + offPct() + '% 할인</em></p>' : '')") == 1
 assert js.count("esc(CFG.priceNote || '문서 1건')") == 1
 # 2026.12.12 15:18 대표 표: 카피클린 결제 칸 네 줄을 바꾸면서 kc-check.js 가 CFG.inc 를 직접 씀(형제는 예전처럼 CFG.inc). 예전 바꿔 넣기 대신 있는지만 봄
-assert js.count("'<ul class=\"kc-inc\">' + (CFG.inc || ['원문 의미는 그대로, AI 패턴만 정밀 개선', '원본 파일 형식 유지', 'AI 작성률 결과확인서 제공', '결제 즉시 시작 · 평균 5분 안에 이메일로 받기']).map(function (x) { return '<li>' + ico('check') + esc(x === '블라인드된 문장까지 문서 전체 개선' ? '가려진 문장까지 문서 전체 개선' : x) + '</li>'; }).join('') + '</ul>' +") == 1   # 2026.12.19 대표 22:56 문구
+assert js.count("'<ul class=\"kc-inc\">' + (CFG.inc || ['원문 의미는 그대로, AI 패턴만 정밀 개선', '카피킬러에서도 AI 작성률 감소', '원본 파일 형식 유지', 'AI 작성률 결과확인서 제공', '결제 즉시 시작 · 평균 5분 안에 이메일로 받기']).map(function (x) { return '<li>' + ico('check') + esc(x === '블라인드된 문장까지 문서 전체 개선' ? '가려진 문장까지 문서 전체 개선' : x) + '</li>'; }).join('') + '</ul>' +") == 1   # 2026.12.19 대표 22:56 문구
 # 2026.12.12 15:41 대표: 결과 칸 맨 아래 프리미엄 링크를 kc-check.js 에서 뺐으므로 형제판 바꿔 넣기도 없음(없는지만 봄)
 assert js.count('data-kc-chat=\"prem\"') == 0
 # 12.01 12:21 대표 '성균관컨설팅으로 갑자기 보이니까 쿠션멘트': 결제 단추 아래 작은 글을 형제는 '결제는 ○○ 운영사 성균관컨설팅의 안전결제로 진행돼요.'(CFG.fine)

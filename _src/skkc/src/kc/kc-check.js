@@ -42,7 +42,7 @@
   function overMsg(n) { return '문서를 ' + splitN(n) + '개 파일로 나눠 올려 주세요. 나눈 파일마다 문서 전체를 개선하고, 올린 형식 그대로 돌려 드려요.'; }
   var COST = [100, 6, 30];   /* 개선에 드는 값(서버 표와 같음: 100자마다 6, 조각마다 적어도 30). 남은 분량으로 끝까지 할 수 있는지 미리 볼 때만 씀 */
   var J = { HI: 85, MID: 65, SHORT: 60, UNFIT_RATE: 40, RISK_RATE: 20, UNFIT_SEG: 50,
-    B: { unfit: ['부적합', '부적합 · 개선 필요'], risk: ['고위험', '고위험 · 수정 권고'], safe: ['안전', '안전 · AI 패턴 적음'], short: ['판단 보류', '판단 보류 · 글이 짧음'] } };
+    B: { unfit: ['부적합', '부적합 · 개선 필요'], risk: ['고위험', '고위험 · 수정 필요'], safe: ['안전', '안전 · AI 패턴 적음'], short: ['판단 보류', '판단 보류 · 글이 짧음'] } };
   var SAMPLE = '본 연구는 생성형 인공지능의 확산이 대학 교육 현장에 미치는 영향을 분석하는 것을 목적으로 한다. 이를 위해 국내 대학생 312명을 대상으로 설문조사를 실시하였으며, 수집된 자료는 구조방정식 모형을 활용하여 분석하였다. 분석 결과, 생성형 인공지능의 활용 빈도는 학업 효능감에 유의미한 정적 영향을 미치는 것으로 나타났다. 또한 학업 효능감은 학습 몰입을 매개하여 학업 성취에 긍정적인 영향을 미치는 것으로 확인되었다. 이러한 결과는 대학 교육 현장에서 생성형 인공지능을 체계적으로 활용하기 위한 교육적 시사점을 제공한다는 점에서 의의가 있다.\n\n지난 학기에 나는 조별 과제를 하면서 처음으로 챗봇을 써 봤다. 솔직히 처음엔 신기했는데, 막상 답을 받아 보니 우리 조 주제랑 안 맞는 얘기가 많아서 결국 도서관에서 책을 다시 찾았다. 그래도 목차를 잡을 때는 꽤 도움이 됐다.';
   var ICO = {
     file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 13H8"/><path d="M16 17H8"/>',
@@ -63,7 +63,8 @@
     copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
     scan: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="m8 11 2 2 4-4"/>',
     spark: '<path d="M12 3l1.8 5.4a2 2 0 0 0 1.3 1.3L20.5 11.5l-5.4 1.8a2 2 0 0 0-1.3 1.3L12 20l-1.8-5.4a2 2 0 0 0-1.3-1.3L3.5 11.5l5.4-1.8a2 2 0 0 0 1.3-1.3z"/>',
-    rpt: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/>'
+    rpt: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/>',
+    trdn: '<path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/>'   /* 2026.12.20 내려가는 선(카피킬러에서도 낮아지는 AI 작성률) */
   };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var n2 = function (n) { return Number(n || 0).toLocaleString('ko-KR'); };
@@ -231,7 +232,7 @@
       M.crit = d.crit || M.crit; M.critName = d.critName || M.critName;
     });
     M.rate = M.chars ? Math.round(M.aiChars / M.chars * 100) : 0;
-    if (one && one.band) M.band = { key: one.band.key, ko: one.band.ko, label: one.band.label, why: (one.band.why || []).map(whyFix) };
+    if (one && one.band) M.band = { key: one.band.key, ko: one.band.ko, label: String(one.band.label || '').replace('고위험 · 수정 권고', '고위험 · 수정 필요'), why: (one.band.why || []).map(whyFix) };   /* 2026.12.20 대표 '고위험도 수정 권고가 아니라 수정 필요'(서버 판정 글도 화면에서 같게) */
     else M.band = judge({ chars: M.chars, rate: M.rate, segN: M.segN, segAi: M.segAi, chat: M.chat, hi: M.lv.hi, mid: M.lv.mid });
     M.band = rateBand(M);   /* 2026.12.03 대표: 판정은 AI 작성률로만(20% 미만 안전 · 20~39% 고위험 · 40% 이상 부적합) */
     var open = [];   /* 무료: 글 전체에서 가장 뚜렷한 2개만 열고 나머지는 블라인드 */
@@ -317,10 +318,10 @@
                 (wasN() ? '<p class="kc-was"><span>정가</span><s>' + n2(wasN()) + '원</s><em>' + offPct() + '% 할인</em></p>' : '') +
                 '<b>' + n2(CFG.price || 39000) + '<i>원</i></b><span>' + esc(CFG.priceNote || '문서 1건') + '</span>' +   /* 2026.12.12 15:33 대표 표: '문서 1건 · 20만 자까지' → '문서 1건'(형제는 CFG.priceNote) */
                 '</div>' +   /* 2026.12.12 15:18 대표 표: '60,000원 할인 혜택' 줄 삭제 */
-              '<ul class="kc-inc">' + (CFG.inc || ['원문 의미는 그대로, AI 패턴만 정밀 개선', '원본 파일 형식 유지', 'AI 작성률 결과확인서 제공', '결제 즉시 시작 · 평균 5분 안에 이메일로 받기']).map(function (x) { return '<li>' + ico('check') + esc(x === '블라인드된 문장까지 문서 전체 개선' ? '가려진 문장까지 문서 전체 개선' : x) + '</li>'; }).join('') + '</ul>' +   /* 2026.12.12 15:18 · 15:33 대표 표(카피클린 네 줄). 형제는 CFG.inc */
+              '<ul class="kc-inc">' + (CFG.inc || ['원문 의미는 그대로, AI 패턴만 정밀 개선', '카피킬러에서도 AI 작성률 감소', '원본 파일 형식 유지', 'AI 작성률 결과확인서 제공', '결제 즉시 시작 · 평균 5분 안에 이메일로 받기']).map(function (x) { return '<li>' + ico('check') + esc(x === '블라인드된 문장까지 문서 전체 개선' ? '가려진 문장까지 문서 전체 개선' : x) + '</li>'; }).join('') + '</ul>' +   /* 2026.12.12 15:18 · 15:33 대표 표(카피클린 네 줄). 형제는 CFG.inc */
               docLine() + payBtn('cta', '지금 AI 작성률 낮추기') +
               '<p class="kc-cta__fine">성균관컨설팅 안전결제를 통해 진행되며, 결제 완료 즉시 자동 개선이 시작됩니다.</p>' +
-              '<div class="kc-cta__as" style="grid-template-columns:repeat(2,minmax(0,1fr))"><span>' + ico('shield') + '성균관컨설팅<br>안전결제</span><span>' + ico('bolt') + '결제 즉시<br>자동 개선</span><span>' + ico('user') + '회원가입<br>없이</span><span>' + ico('lock') + '철저한 문서 보안<br>및 자동 삭제</span></div>' +
+              '<div class="kc-cta__as" style="grid-template-columns:repeat(2,minmax(0,1fr))"><span>' + ico('shield') + '성균관컨설팅<br>안전결제</span><span>' + ico('bolt') + '결제 즉시<br>자동 개선</span><span>' + ico('user') + '회원가입<br>없이</span><span>' + ico('lock') + '철저한 문서 보안<br>및 자동 삭제</span>' + (CFG.brand ? '' : '<span>' + ico('trdn') + '카피킬러에서도<br>낮아지는 AI 작성률</span><span>' + ico('rpt') + '원문의 의미<br>그대로 유지</span>') + '</div>' +   /* 2026.12.20 대표 '여기 공간이 남는데 아래 2개 잘 추가해서': 카피클린(세 칸 줄)의 빈 두 자리에 더함. 형제(CFG.brand, 두 칸 줄)는 네 개 그대로 */
               ''   /* 2026.12.12 15:41 대표 '전문 에디터 ~ 별도 견적 여기 멘트들은 지워줘' → 결과 칸 맨 아래 프리미엄 링크 뺌(끝난 화면 링크는 그대로) */
               : '<button type="button" class="kc-cta__go" data-kc-again>' + ico('redo') + '<span>다시 검사하기</span></button>') +
           '</aside>' +
