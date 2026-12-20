@@ -68,6 +68,10 @@
   };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var n2 = function (n) { return Number(n || 0).toLocaleString('ko-KR'); };
+  /* 결제 칸 체크 줄. 2026.12.20 대표 10:01 카피클린 둘째 줄 '카피킬러에서도 AI 작성률 감소' · 10:28 형제도 같은 자리에(형제 목록 CFG.inc 는 쪽 글에 그대로 두고 화면에서만 더함:
+     형제 첫 화면 글에는 검사기 이름을 쓰지 않는 규칙(12.14)이 있어서, 검사한 뒤 나오는 결제 칸에서만 보임) */
+  var KK_LINE = '카피킬러에서도 AI 작성률 감소';
+  function incList() { var a = (CFG.inc || ['원문 의미는 그대로, AI 패턴만 정밀 개선', KK_LINE, '원본 파일 형식 유지', 'AI 작성률 결과확인서 제공', '결제 즉시 시작 · 평균 5분 안에 이메일로 받기']).slice(); if (a.indexOf(KK_LINE) < 0) a.splice(Math.min(1, a.length), 0, KK_LINE); return a; }
   function ico(n) { return '<svg class="kc-ico" viewBox="0 0 24 24" aria-hidden="true">' + (ICO[n] || '') + '</svg>'; }
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -318,10 +322,10 @@
                 (wasN() ? '<p class="kc-was"><span>정가</span><s>' + n2(wasN()) + '원</s><em>' + offPct() + '% 할인</em></p>' : '') +
                 '<b>' + n2(CFG.price || 39000) + '<i>원</i></b><span>' + esc(CFG.priceNote || '문서 1건') + '</span>' +   /* 2026.12.12 15:33 대표 표: '문서 1건 · 20만 자까지' → '문서 1건'(형제는 CFG.priceNote) */
                 '</div>' +   /* 2026.12.12 15:18 대표 표: '60,000원 할인 혜택' 줄 삭제 */
-              '<ul class="kc-inc">' + (CFG.inc || ['원문 의미는 그대로, AI 패턴만 정밀 개선', '카피킬러에서도 AI 작성률 감소', '원본 파일 형식 유지', 'AI 작성률 결과확인서 제공', '결제 즉시 시작 · 평균 5분 안에 이메일로 받기']).map(function (x) { return '<li>' + ico('check') + esc(x === '블라인드된 문장까지 문서 전체 개선' ? '가려진 문장까지 문서 전체 개선' : x) + '</li>'; }).join('') + '</ul>' +   /* 2026.12.12 15:18 · 15:33 대표 표(카피클린 네 줄). 형제는 CFG.inc */
+              '<ul class="kc-inc">' + incList().map(function (x) { return '<li>' + ico('check') + esc(x === '블라인드된 문장까지 문서 전체 개선' ? '가려진 문장까지 문서 전체 개선' : x) + '</li>'; }).join('') + '</ul>' +   /* 2026.12.12 15:18 · 15:33 대표 표(카피클린 네 줄). 형제는 CFG.inc */
               docLine() + payBtn('cta', '지금 AI 작성률 낮추기') +
               '<p class="kc-cta__fine">성균관컨설팅 안전결제를 통해 진행되며, 결제 완료 즉시 자동 개선이 시작됩니다.</p>' +
-              '<div class="kc-cta__as" style="grid-template-columns:repeat(2,minmax(0,1fr))"><span>' + ico('shield') + '성균관컨설팅<br>안전결제</span><span>' + ico('bolt') + '결제 즉시<br>자동 개선</span><span>' + ico('user') + '회원가입<br>없이</span><span>' + ico('lock') + '철저한 문서 보안<br>및 자동 삭제</span>' + (CFG.brand ? '' : '<span>' + ico('trdn') + '카피킬러에서도<br>낮아지는 AI 작성률</span><span>' + ico('rpt') + '원문의 의미<br>그대로 유지</span>') + '</div>' +   /* 2026.12.20 대표 '여기 공간이 남는데 아래 2개 잘 추가해서': 카피클린(세 칸 줄)의 빈 두 자리에 더함. 형제(CFG.brand, 두 칸 줄)는 네 개 그대로 */
+              '<div class="kc-cta__as" style="grid-template-columns:repeat(2,minmax(0,1fr))"><span>' + ico('shield') + '성균관컨설팅<br>안전결제</span><span>' + ico('bolt') + '결제 즉시<br>자동 개선</span><span>' + ico('user') + '회원가입<br>없이</span><span>' + ico('lock') + '철저한 문서 보안<br>및 자동 삭제</span><span>' + ico('trdn') + '카피킬러에서도<br>낮아지는 AI 작성률</span><span>' + ico('rpt') + '원문의 의미<br>그대로 유지</span></div>' +   /* 2026.12.20 대표 10:01 빈 두 자리에 두 개 더함(세 칸 줄은 3 x 2) · 10:28 형제도 같게(두 칸 줄은 2 x 3) */
               ''   /* 2026.12.12 15:41 대표 '전문 에디터 ~ 별도 견적 여기 멘트들은 지워줘' → 결과 칸 맨 아래 프리미엄 링크 뺌(끝난 화면 링크는 그대로) */
               : '<button type="button" class="kc-cta__go" data-kc-again>' + ico('redo') + '<span>다시 검사하기</span></button>') +
           '</aside>' +
