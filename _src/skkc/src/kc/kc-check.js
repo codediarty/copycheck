@@ -1087,6 +1087,10 @@
       .then(function (h) { return h && h.length < 3800000 ? h : ''; }, function () { return ''; });
   }
   function kcRound(name) { var b = String(name || '').replace(/\.[^.]+$/, ''), m = /_(\d{1,2})차개선본$/.exec(b), k = 0; if (m) return +m[1]; while (/_개선본$/.test(b)) { b = b.replace(/_개선본$/, ''); k++; } return k; }
+  /* 2026.12.20 대표 '2회는 더 강력하게 3회 4회도 더 확장해서': 개선본을 다시 올린 '이 문서 더 낮추기'(2차부터)는 형제 사이트 '더 줄이기'와 같은
+     강하게 줄이기(엔진 HUM 2.6, strong:1)로, 3차부터는 다른 버전(variant 1, 2 …)도 함께. 엔진 코드는 그대로이고 처음 올린 문서(1차)는 지금과 한 글자도 같음.
+     창을 닫아 서버가 이어받아도 같은 값으로 돌게 am.kcwatch 에 st · vr 로 함께 보냄(서버 KC 3.5.2) */
+  function kcHumOpt(name) { var r = kcRound(name); return { st: r >= 1 ? 1 : 0, vr: r >= 2 ? Math.min(9, r - 1) : 0 }; }
   function kcBase0(name) { return String(name || '').replace(/\.[^.]+$/, '').replace(/_\d{1,2}차개선본$/, '').replace(/(_개선본)+$/, ''); }
   function kcOutName(name, ext) { var r = kcRound(name), b = kcBase0(name).replace(/[\\\/:*?"<>|]/g, ' ').trim().slice(0, 60) || '문서'; return b + (r ? '_' + (r + 1) + '차개선본.' : '_개선본.') + ext; }
   function certName(name) { var r = kcRound(name), b = kcBase0(name).trim() || '문서'; return b + (r >= 2 ? '_' + r + '차' : '') + '_AI작성률검사_결과확인서.pdf'; }
@@ -1161,6 +1165,7 @@
       var job = F.job, kind = job.file ? (job.kind || '') : '', same = !!(job.file && job.hasDoc && (kind === 'hwp' || kind === 'hwpx' || kind === 'docx'));
       var body = { action: 'am.kcwatch', _o: location.hostname, cid: cid(), pass: F.pass, id: job.id, parts: C.parts, seps: C.seps, kind: kind, name: job.name || '', before: typeof job.rate === 'number' ? job.rate : null, en: EN_DOC ? 1 : 0,
         hasDoc: job.hasDoc ? 1 : 0, hasFile: 0, brand: CFG.brand || '', root: CFG.root || '', order: F.no || '' };
+      var HO = kcHumOpt(job.name); if (HO.st) { body.st = 1; body.vr = HO.vr; }   /* 2026.12.20: 2차부터 서버 이어받기도 화면과 같은 강하게 줄이기 · 다른 버전 */
       if (F.mail) body.mail = F.mail;
       var send = function () { if (BG.on) post(body, 360000).then(null, function () { /* 그대로: 이어받기는 덤이라 화면 흐름과 상관없음 */ }); };
       if (!job.file) { send(); return; }
@@ -1177,14 +1182,15 @@
   function humRun(C) {
     if (F.busy) return; F.busy = true;
     bgStart(C);
-    var id = F.job.id, total = C.parts.length, done = {}, tn = 'auto', nDone = 0, saveT = 0, auto = 0;
+    var id = F.job.id, total = C.parts.length, done = {}, tn = 'auto', nDone = 0, saveT = 0, auto = 0, HO = kcHumOpt(F.job.name);
+    var hum = function (text, rid) { var b = { action: 'am.humanize', _o: location.hostname, cid: cid(), text: text, tone: tn, variant: HO.vr, pass: F.pass, rid: rid }; if (HO.st) b.strong = 1; return b; };   /* 2026.12.20: 2차부터 강하게 줄이기 · 3차부터 다른 버전(1차는 예전과 같은 요청) */
     var paint = function () { P.target = Math.max(P.target, 10 + 78 * nDone / total); flowShow(3, 'AI 작성률을 낮추고 있어요', null, total > 1 ? nDone + '/' + total : ''); };
     var save = function (now) { clearTimeout(saveT); var w = function () { dbPut('out', { id: id, pass: F.pass, tn: tn, done: done, at: Date.now() }); }; if (now) w(); else saveT = setTimeout(w, 400); };
     var run = function () {
       paint();
       return parTone(C.parts, function (part, i) {
         if (done[i]) return Promise.resolve(done[i]);
-        var body = { action: 'am.humanize', _o: location.hostname, cid: cid(), text: part, tone: tn, variant: 0, pass: F.pass, rid: id + '.' + i };
+        var body = hum(part, id + '.' + i);
         return hedge(body, 150000).then(function (r) {
           if (!r || !r.ok) throw r || { message: '' };
           if (tn === 'auto' && r.tone) tn = r.tone;
@@ -1207,7 +1213,7 @@
         P.target = Math.max(P.target, 89); flowShow(4, '최종 품질을 검수하고 있어요', null, '');
         return parTone(pick, function (i) {
           var keep = function () { rs[i].p2 = 1; done[i] = rs[i]; save(false); };
-          return hedge({ action: 'am.humanize', _o: location.hostname, cid: cid(), text: rs[i].text, tone: tn, variant: 0, pass: F.pass, rid: id + '.' + i + '.b' }, 150000).then(function (r) {
+          return hedge(hum(rs[i].text, id + '.' + i + '.b'), 150000).then(function (r) {
             if (r && r.ok && r.text != null) { var nb = aiSlim(r.aiAfter); if (nb.chars && rateOf(nb) < rateOf(rs[i].b)) { rs[i].text = String(r.text); rs[i].b = nb; rs[i].c = certSlim(r.aiAfter); } }
             keep();
           }, keep);
