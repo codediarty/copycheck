@@ -723,6 +723,7 @@
       if (e.target.closest('[data-kc-fretry]')) { flowGo(); }
       if (e.target.closest('[data-kc-fmail]')) { var i = $('[data-kc-fmailin]', d), v = i ? String(i.value || '').trim().toLowerCase() : ''; if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { F.mail = v; flowGo(); } else if (i) i.focus(); }
       if (e.target.closest('[data-kc-fexit]')) { flowExit(); }
+      if (e.target.closest('[data-kc-fuse]')) { flowGo(); }   /* 2026.12.22 이용권: 지난 문서로 */
       if (e.target.closest('[data-kc-fxgo]')) { fixGo(); }
       if (e.target.closest('[data-kc-fmedit]')) { mailRow(true); }
       if (e.target.closest('[data-kc-fmcancel]')) { mailRow(false); }
@@ -893,6 +894,7 @@
       if (t === null) return;
       if (F.job && t && t.length === F.job.chars) { F.text = t; ST.name = F.job.name || ''; }
       else F.job = null;
+      if (F.text && giftNo(F.no)) { askPick(); return; }   /* 2026.12.22 이용권: 남은 문서를 저절로 쓰지 않음 */
       /* 메일 단추로 왔는데 이 주소에 검사한 문서가 없으면, www 가 붙은(또는 빠진) 주소에 있을 수 있어 한 번 넘어가 봄 */
       if (!F.text && F.no && F.k && !hopped && /^(www\.)?skkc\.co\.kr$/.test(location.hostname)) {
         var other = location.hostname.indexOf('www.') === 0 ? location.hostname.slice(4) : 'www.' + location.hostname;
@@ -943,8 +945,16 @@
       F.timer = setTimeout(flowGo, 4000);
     });
   }
+  function giftNo(no) { return /^8\d{12,}$/.test(String(no || '')); }   /* 2026.12.22 이용권(보상 · 선물) 주문 번호는 8로 시작(아임웹 주문 번호는 2026…) */
+  function askPick() {   /* 2026.12.22 대표: 이용권으로 왔는데 이 브라우저에 지난 문서가 남아 있으면 바로 쓰지 않고 고르게 함(이 문서로 · 다른 파일 올리기) */
+    flowAsk('<span class="kc-flow__ic">' + ico('up') + '</span><b>어떤 문서를 개선할까요?</b><p>이 브라우저에 지난번에 올린 문서가 남아 있어요. 그 문서로 하거나 다른 파일을 올려 주세요.</p>' +
+      '<div style="display:flex !important;align-items:center !important;gap:10px !important;max-width:420px !important;margin:4px auto 16px !important;padding:11px 14px !important;border:1px solid #e3e8ef !important;border-radius:12px !important;background:#f8fafc !important;text-align:left !important">' +
+        ico('file').replace('<svg ', '<svg style="display:block !important;flex:none !important;width:20px !important;height:20px !important;margin:0 !important;color:#475569 !important" ') + '<div style="min-width:0 !important"><b style="display:block !important;color:#0f172a !important;font-size:14px !important;font-weight:700 !important;line-height:1.4 !important;overflow-wrap:anywhere !important">' + esc(ST.name || '지난번 문서') + '</b><span style="display:block !important;color:#64748b !important;font-size:12.5px !important;line-height:1.4 !important">' + n2(F.text.length) + '자</span></div></div>' +
+      '<div class="kc-flow__row"><button type="button" class="kc-btn2 kc-btn2--g" data-kc-fuse>' + ico('check') + '이 문서로 개선하기</button>' +
+      '<label class="kc-btn2 kc-btn2--w kc-flow__pick">' + ico('up') + '다른 파일 올리기<input type="file" data-kc-fpick accept=".hwp,.hwpx,.docx,.pdf,.txt,.md,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label></div><p class="kc-flow__err" data-kc-ferr hidden></p>');
+  }
   function askFile() {
-    flowAsk('<span class="kc-flow__ic">' + ico('up') + '</span><b>개선할 문서를 올려 주세요</b><p>결제할 때 검사한 파일을 올리면 바로 시작돼요.</p>' +
+    flowAsk('<span class="kc-flow__ic">' + ico('up') + '</span><b>개선할 문서를 올려 주세요</b><p>' + (giftNo(F.no) ? '개선할 파일을 올리면 바로 시작돼요.' : '결제할 때 검사한 파일을 올리면 바로 시작돼요.') + '</p>' +
       '<div class="kc-flow__row"><label class="kc-btn2 kc-btn2--g kc-flow__pick">' + ico('up') + '파일 올리기<input type="file" data-kc-fpick accept=".hwp,.hwpx,.docx,.pdf,.txt,.md,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label></div><p class="kc-flow__err" data-kc-ferr hidden></p>');
   }
   /* 서버 보관함: 입금을 기다리는 주문은 검사한 문서를 맡겨 두고, 이 브라우저에 문서가 없으면 맡긴 문서로 이어서 함 */
